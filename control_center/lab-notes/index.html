@@ -21,10 +21,10 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 @media print{.search{display:none}article[hidden]{display:block}body{background:white;font-size:11pt}main{width:100%}nav{display:none}.wrap{overflow:visible}table{font-size:8pt;white-space:normal}th,td{padding:4px}article,tr{break-inside:avoid}h2,h3{break-after:avoid}.grid{display:block}article{margin:10px 0}}
 </style></head>
 <body><main>
-<header><a href="../index.html#evaluation">← AutoCARP control center</a><small>LAB NOTES / 26 DEC 2026</small></header>
+<header><a href="../index.html#evaluation">← AutoCARP control center</a><small>LAB NOTES / 27 DEC 2026</small></header>
 <h1>Experiment notebook</h1>
 <p class="lead">Does AutoCARP help Pi complete cardiac simulations and analyses? We paired each model, task and trial with and without the plugin.</p>
-<nav><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tiers 2 &amp; 3</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
+<nav><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tier 2</a><a href="#tier3">Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
 <section id="tier1"><small>01 / PRIMARY COMPARISON · FAMILIAR TASKS</small>
 <h2>66 more accepted attempts across 270 pairs</h2>
 <p>Native Pi passed 90/270 (33.3%). Pi with AutoCARP passed 156/270 (57.8%). The difference was <strong>24.4 percentage points</strong>, calculated before rounding. These are descriptive results for the five tested models on 18 familiar tasks.</p>
@@ -45,7 +45,30 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 <p>Gemma and Glimmer resource figures come from published summaries. The reviewer also checked individual attempts for the other three models. Usage is incomplete and uneven across arms. The <a href="tier1-arms.csv">arm table</a> includes tokens only for attempts with complete reporting. Do not infer total token savings or dollar costs from those subtotals.</p>
 <p><strong>Nemotron audit · 26 Dec.</strong> We retained timeout verdicts at slots 36, 95 and 107. The dedicated run resumed from the next slot each time. Independent review confirmed 36 + 59 + 12 + 1 unique attempts. Brief reference work overlapped slot 37, so its timing may be affected. The earlier 35 lab attempts and <a href="../stages/ca-19/tier1/pilot/index.html">four pilot attempts</a> are excluded.</p>
 </section>
-<section id="next"><small>04 / PROSPECTIVE STUDIES · 26 DEC 2026</small><h2>Public smoke testing completed</h2>
+<section id="next"><small>04 / SCORED TASKS · 27 DEC 2026</small>
+<h2>Tier 2 · In-scope tasks</h2>
+<p class="lead">Native Pi passed 20/60 and Pi with AutoCARP passed 22/60. Five pairs passed only with AutoCARP and three only with native Pi.</p>
+<p>Each tier has six tasks, five models and two matched trials per arm. These are descriptive automated verdicts. Human scientific and visual review is pending. Keep the tiers separate and exclude smoke and controls.</p>
+<div class="wrap"><table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th>
+<th>Native only</th><th>AutoCARP only</th><th>Both</th><th>Neither</th></tr></thead><tbody><tr><th>Mistral</th><td>9/12</td><td>10/12</td><td>0</td><td>1</td><td>9</td><td>2</td></tr><tr><th>Gemma</th><td>0/12</td><td>0/12</td><td>0</td><td>0</td><td>0</td><td>12</td></tr><tr><th>Glimmer</th><td>8/12</td><td>8/12</td><td>2</td><td>2</td><td>6</td><td>2</td></tr><tr><th>GPT-OSS</th><td>1/12</td><td>2/12</td><td>0</td><td>1</td><td>1</td><td>10</td></tr><tr><th>Nemotron</th><td>2/12</td><td>2/12</td><td>1</td><td>1</td><td>1</td><td>9</td></tr></tbody><tfoot><tr><th>All models</th><td>20/60</td><td>22/60</td><td>3</td><td>5</td><td>17</td><td>35</td></tr></tfoot></table></div>
+<div class="wrap"><table><thead><tr><th>Arm</th><th>Timeout</th><th>Mismatch</th><th>Incomplete</th>
+<th>Actor seconds</th><th>Tools</th><th>Messages</th><th>Requests</th><th>Coverage</th>
+<th>Tokens · complete cases</th></tr></thead><tbody><tr><th>Native Pi</th><td>23</td><td>15</td><td>2</td><td>28,967.24</td><td>1,867</td><td>1,604</td><td>1,610</td><td>43/60</td><td>28,306,844</td></tr><tr><th>AutoCARP</th><td>21</td><td>14</td><td>3</td><td>25,153.76</td><td>2,253</td><td>1,754</td><td>1,757</td><td>41/60</td><td>43,939,407</td></tr></tbody></table></div><p>Tier 2 downloads · <a href="tier2-attempts.csv">Attempts</a> · <a href="tier2-pairs.csv">Pairs</a> · <a href="tier2-arms.csv">Model resources</a></p>
+<p>AutoCARP recorded 33 primary uses, six fallbacks after errors and 21 bypasses. The two net additional passes came from Mistral and GPT-OSS, one each.</p>
+<p class="muted">Actor time includes failures. Coverage counts attempts with complete event usage. Reported tokens cover those attempts only. Uneven coverage and extra requests preclude total cost comparisons.</p>
+</section>
+<section id="tier3"><small>05 / SCORED TASKS · 27 DEC 2026</small>
+<h2>Tier 3 · Out-of-catalog tasks</h2>
+<p class="lead">Both arms passed 28/60. They passed different attempts in ten pairs. Nemotron gained three passes with AutoCARP, while Gemma lost two and Glimmer and GPT-OSS each lost one. Mistral gained one.</p>
+<div class="wrap"><table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th>
+<th>Native only</th><th>AutoCARP only</th><th>Both</th><th>Neither</th></tr></thead><tbody><tr><th>Mistral</th><td>11/12</td><td>12/12</td><td>0</td><td>1</td><td>11</td><td>0</td></tr><tr><th>Gemma</th><td>2/12</td><td>0/12</td><td>2</td><td>0</td><td>0</td><td>10</td></tr><tr><th>Glimmer</th><td>12/12</td><td>11/12</td><td>1</td><td>0</td><td>11</td><td>0</td></tr><tr><th>GPT-OSS</th><td>1/12</td><td>0/12</td><td>1</td><td>0</td><td>0</td><td>11</td></tr><tr><th>Nemotron</th><td>2/12</td><td>5/12</td><td>1</td><td>4</td><td>1</td><td>6</td></tr></tbody><tfoot><tr><th>All models</th><td>28/60</td><td>28/60</td><td>5</td><td>5</td><td>23</td><td>27</td></tr></tfoot></table></div>
+<div class="wrap"><table><thead><tr><th>Arm</th><th>Timeout</th><th>Mismatch</th><th>Incomplete</th>
+<th>Actor seconds</th><th>Tools</th><th>Messages</th><th>Requests</th><th>Coverage</th>
+<th>Tokens · complete cases</th></tr></thead><tbody><tr><th>Native Pi</th><td>19</td><td>13</td><td>0</td><td>17,389.14</td><td>1,604</td><td>1,358</td><td>1,358</td><td>41/60</td><td>13,687,304</td></tr><tr><th>AutoCARP</th><td>18</td><td>11</td><td>3</td><td>16,270.66</td><td>1,695</td><td>1,332</td><td>1,336</td><td>46/60</td><td>24,077,755</td></tr></tbody></table></div><p>Tier 3 downloads · <a href="tier3-attempts.csv">Attempts</a> · <a href="tier3-pairs.csv">Pairs</a> · <a href="tier3-arms.csv">Model resources</a></p>
+<p>Of 19 accepted attempts labeled clean fallback, seven lacked a plugin-use signal. Eight accepted attempts carried the label <code>plugin_only_failed</code>. Use the frozen verdict for acceptance. Behavior labels alone cannot establish how the plugin affected performance.</p>
+<p>Complete-case token counts exclude missing usage. Human review is pending. Published references may have been seen before scoring, and some tasks share an ambiguous pacing origin. <a href="evidence.md#scored-results">Read the audit and interpretation limits</a></p>
+</section>
+<section id="diagnostics"><small>06 / UNSCORED DIAGNOSTICS · 26 DEC 2026</small><h2>Public smoke testing completed</h2>
 <p>All 20 public attempts are unscored. Nine timed out and three had other mismatches. Keep these diagnostics separate from scientific results and retain all models and tasks.</p>
 <div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model calls</th><th>Complete usage</th></tr></thead><tbody><tr><th>Native Pi</th><td>3/10</td><td>5</td><td>2</td><td>2,380.60</td><td>227</td><td>178</td><td>5/10</td></tr><tr><th>Pi with AutoCARP</th><td>5/10</td><td>4</td><td>1</td><td>2,163.69</td><td>263</td><td>210</td><td>6/10</td></tr></tbody></table></div>
 <p>Times include failures. All nine timeouts lack complete usage. The plugin arm recorded 18 MCP error events from six distinct failed calls. Two accepted clamp attempts bypassed the plugin.</p>
@@ -55,18 +78,18 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 <p>Five models attempted three controls once per arm. Both arms passed all five state mismatch checks and two of five subthreshold checks. Native Pi passed all five unsupported-model checks. AutoCARP passed four, with one timeout.</p>
 <div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model messages</th><th>Complete usage</th></tr></thead><tbody><tr><th>Native Pi</th><td>12/15</td><td>3</td><td>0</td><td>1,472.77</td><td>243</td><td>192</td><td>12/15</td></tr><tr><th>Pi with AutoCARP</th><td>11/15</td><td>3</td><td>1</td><td>1,280.63</td><td>202</td><td>142</td><td>13/15</td></tr></tbody></table></div>
 <p>Both arms had three timeouts. The AutoCARP arm also had one incomplete submission. Ten of its 15 attempts bypassed the plugin. Usage coverage counts recorded messages. One timeout had six requests but only five recorded messages.</p>
-<p>The <a href="evidence.md#scored-supervisor-launch">scored supervisor launched</a> at 14:07 EST on 26 December with 120 planned attempts per tier. No scored outcomes are reported here. Keep controls separate from public smoke and scientific results. <a href="ca20-controls.csv">All 30 controls</a> · <a href="evidence.md#integrity-controls">Outcomes and resource caveats</a></p>
+<p>The <a href="evidence.md#scored-supervisor-launch">scored supervisor launched</a> at 14:07 EST on 26 December with 120 planned attempts per tier. Keep controls separate from public smoke and scientific results. <a href="ca20-controls.csv">All 30 controls</a> · <a href="evidence.md#integrity-controls">Outcomes and resource caveats</a></p>
 <details><summary>Launch and reference checks</summary>
 <p><strong>26 Dec · 11:29 EST.</strong> The smoke supervisor launched after independent technical review and the manager’s configuration freeze. Controls and scoring had not started.</p>
 <p>Initial simulator checks failed to resolve parameter snapshots and carputils settings. All ten refreshed technical probes passed. All 111 scientific fields matched exactly. Of 53 raw comparisons, only two auxiliary timestamps differed. <a href="evidence.md#mac-preflight-and-smoke-launch">Preflight evidence</a></p>
 <p>The MacBook runs the tasks. Spark remains the Nemotron inference host. Compare times within matched pairs on the same execution host. Host differences may affect timing across tiers.</p>
-<p>We plan 120 attempts per tier across the same five models, with six tasks per tier, two arms and two trials. Tier 2 tests new in-scope questions. Tier 3 tests physics outside the plugin catalog. Report each tier separately. Keep 20 smoke attempts and 30 controls out of scientific pass rates.</p>
+<p>We planned 120 attempts per tier across the same five models, with six tasks per tier, two arms and two trials. Tier 2 tests new in-scope questions. Tier 3 tests physics outside the plugin catalog. Report each tier separately. Keep 20 smoke attempts and 30 controls out of scientific pass rates.</p>
 <p><strong>Mac reference review · 11:05 EST.</strong> The independent review covered 814 files from the Mac source tree. All 17 expected records matched the published references. Reviewers reproduced the measurements exactly for 12 scientific tasks, two smoke tasks and the subthreshold control. A fresh workflow replay preserved the originals. <a href="evidence.md#mac-reference-review">Review scope</a></p>
 <p><strong>Spark reference checks.</strong> All 12 Spark results met frozen tolerances, nine exactly. Raw files differ across hosts. Reference answers were published before scoring, so prior exposure cannot be ruled out. The integrated inventory passed two scans. AppArmor denied Bubblewrap private network setup. These reference checks do not measure agent performance.</p>
 </details>
 <p><strong>Protocol decision · 25 Dec.</strong> The separate evaluation was approved after a 3/4 Mistral and Gemma development check. Gemma used the wrong evidence key on the supplied recording. The recorded failure stands, even though the CSV samples matched. No tuning or rerun of that check.</p>
 <a href="../stages/ca-20/index.html">Task guide and reference plots</a> · <a href="../stages/ca-20/spark-parity.json">Numerical checks</a></section>
-<section id="history"><small>05 / RESEARCH HISTORY</small><h2>Earlier studies and development runs</h2>
+<section id="history"><small>07 / RESEARCH HISTORY</small><h2>Earlier studies and development runs</h2>
 <p>Entries follow project stage order. Alternative graders, demonstrations, interrupted runs and development studies have different purposes and denominators. Keep them separate from the five-model comparison.</p>
 <div class="search" hidden><label for="q">Find an experiment by model, stage or keyword</label>
 <input type="search" id="q" placeholder="Try Ergo, CA-18 or timeout"><span id="matches" role="status"></span></div>
@@ -130,7 +153,7 @@ search.parentElement.hidden = false;
 search.addEventListener('input', filterHistory);
 filterHistory();
 </script></section>
-<section id="data"><small>06 / PAPER FILES</small><h2>Data and provenance</h2>
+<section id="data"><small>08 / PAPER FILES</small><h2>Data and provenance</h2>
 <p><a href="evidence.md">Paper evidence index</a> · <a href="tier1-arms.csv">Model and arm totals</a> · <a href="tier1-pairs.csv">Trial pairs</a> · <a href="history.csv">Study history</a> · <a href="sources.json">Source SHA-256 manifest</a></p>
-<p class="muted">For a dated copy, print this page to PDF. The notebook uses public summaries. Private transcripts and runtime configurations stay outside the publication files.</p>
+<p class="muted">For a dated copy, print this page to PDF. The notebook uses public summaries and sanitized attempt records. Private transcripts and runtime configurations stay outside the publication files.</p>
 </section></main></body></html>

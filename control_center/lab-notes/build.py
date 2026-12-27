@@ -4,7 +4,9 @@ import csv
 import hashlib
 import io
 import json
+from collections import Counter
 from html import escape
+from itertools import product
 from pathlib import Path
 from string import Template
 
@@ -26,6 +28,74 @@ def csv_text(rows):
     writer.writeheader()
     writer.writerows(rows)
     return output.getvalue()
+
+
+SCORED = {
+    2: ("36e22071e4ab7d6f7101e4d858e6c519a48eec46564f93194faa0f4009f9df84", (17, 35, 3, 5)),
+    3: ("cfb7f71ee1553727e6129fb77360a5f51d287cbd11d4ad75e448d2d37fbac244", (23, 27, 5, 5)),
+}
+
+
+def scored_tables(tier, data, exports):
+    digest, expected = SCORED[tier]
+    if hashlib.sha256(data).hexdigest() != digest:
+        raise ValueError(f"Tier {tier} differs from the reviewed ledger")
+    rows = list(csv.DictReader(io.StringIO(data.decode())))
+    models = ("Mistral", "Gemma", "Glimmer", "GPT-OSS", "Nemotron")
+    tasks = sorted({r["task"] for r in rows})
+    keys = {(r["model"], r["task"], r["trial"], r["arm"]): r for r in rows}
+    arms = ("native", "autocarp")
+    if len(rows) != 120 or len(tasks) != 6 or set(keys) != set(product(models, tasks, ("1", "2"), arms)):
+        raise ValueError(f"Incomplete Tier {tier} pairs")
+    pairs = []
+    for model, task, trial in product(models, tasks, ("1", "2")):
+        n, p = (keys[model, task, trial, arm] for arm in arms)
+        pairs.append(dict(model=model, task=task, trial=trial, native_slot=n["slot"],
+                          autocarp_slot=p["slot"], native_pass=int(n["passed"]),
+                          autocarp_pass=int(p["passed"])))
+    exports[f"tier{tier}-pairs.csv"] = csv_text(pairs)
+    comparisons, resources, totals = [], [], []
+    for model in (*models, "All models"):
+        overall = model == "All models"
+        subset = [p for p in pairs if overall or p["model"] == model]
+        counts = Counter((p["native_pass"], p["autocarp_pass"]) for p in subset)
+        both, neither, native, plugin = (counts[k] for k in ((1, 1), (0, 0), (1, 0), (0, 1)))
+        if overall and (both, neither, native, plugin) != expected:
+            raise ValueError(f"Tier {tier} discordance differs from the independent review")
+        size = len(subset)
+        comparisons.append(f"<tr><th>{model}</th><td>{both+native}/{size}</td>"
+                           f"<td>{both+plugin}/{size}</td><td>{native}</td><td>{plugin}</td>"
+                           f"<td>{both}</td><td>{neither}</td></tr>")
+        for arm, label in zip(arms, ("Native Pi", "AutoCARP")):
+            cases = [r for r in rows if r["arm"] == arm and (overall or r["model"] == model)]
+            outcomes = Counter(r["outcome"] for r in cases)
+            fields = ("tool_calls", "model_messages", "requests", "usage_complete", "skill_reads",
+                      "cli_calls", "mcp_calls", "mcp_error_events", "unique_failed_mcp_calls")
+            sums = {k: sum(int(r[k]) for r in cases) for k in fields}
+            tokens = sum(int(r[k]) for r in cases if r["usage_complete"] == "1"
+                         for k in ("input", "output", "cacheRead", "cacheWrite"))
+            seconds = round(sum(float(r["actor_seconds"]) for r in cases), 2)
+            timeout, mismatch, incomplete = (outcomes[k] for k in (
+                "timed_out", "scientific_or_deliverable_mismatch", "agent_incomplete"))
+            record = dict(model=model, arm=arm, attempts=size, accepted=outcomes["accepted"],
+                          timeout=timeout, mismatch=mismatch, incomplete=incomplete,
+                          actor_seconds=seconds, **sums, tokens_complete_cases_only=tokens)
+            if overall:
+                totals.append(f"<tr><th>{label}</th><td>{timeout}</td><td>{mismatch}</td>"
+                              f"<td>{incomplete}</td><td>{seconds:,.2f}</td><td>{sums['tool_calls']:,}</td>"
+                              f"<td>{sums['model_messages']:,}</td><td>{sums['requests']:,}</td>"
+                              f"<td>{sums['usage_complete']}/{size}</td><td>{tokens:,}</td></tr>")
+            else:
+                resources.append(record)
+    exports[f"tier{tier}-arms.csv"] = csv_text(resources)
+    return ("""<div class="wrap"><table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th>
+<th>Native only</th><th>AutoCARP only</th><th>Both</th><th>Neither</th></tr></thead><tbody>"""
+            + "".join(comparisons[:-1]) + "</tbody><tfoot>" + comparisons[-1] + """</tfoot></table></div>
+<div class="wrap"><table><thead><tr><th>Arm</th><th>Timeout</th><th>Mismatch</th><th>Incomplete</th>
+<th>Actor seconds</th><th>Tools</th><th>Messages</th><th>Requests</th><th>Coverage</th>
+<th>Tokens · complete cases</th></tr></thead><tbody>""" + "".join(totals) + "</tbody></table></div>"
+            + f'<p>Tier {tier} downloads · <a href="tier{tier}-attempts.csv">Attempts</a> · '
+            + f'<a href="tier{tier}-pairs.csv">Pairs</a> · <a href="tier{tier}-arms.csv">Model resources</a></p>')
 
 
 def generate():
@@ -152,10 +222,13 @@ def generate():
     smoke = diagnostic_table("smoke", ("smoke-cell-rate", "smoke-vclamp-pair"))
     controls = diagnostic_table("controls", ("ctrl-state-mismatch", "ctrl-subthreshold-capture",
                                              "ctrl-unsupported-model"))
+    exports = {}
+    scored = {f"tier{t}": scored_tables(t, evidence(f"lab-notes/tier{t}-attempts.csv"), exports)
+              for t in SCORED}
     page = Template((HERE / "template.html").read_text()).substitute(
-        smoke=smoke, controls=controls, results="".join(comparisons), resources="".join(resources),
+        **scored, smoke=smoke, controls=controls, results="".join(comparisons), resources="".join(resources),
         matrix="".join(matrix), history="\n".join(records))
-    return {"index.html": page, "tier1-pairs.csv": csv_text(pairs),
+    return {**exports, "index.html": page, "tier1-pairs.csv": csv_text(pairs),
             "tier1-arms.csv": csv_text(arms), "history.csv": csv_text(entries),
             "sources.json": json.dumps(sources, indent=2, sort_keys=True) + "\n"}
 
