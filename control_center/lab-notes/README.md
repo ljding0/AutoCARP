@@ -8,6 +8,8 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 | [Study history](history.csv) | One prior experiment or related series, including exclusions and links relative to control_center |
 | [Tier 1 comparisons](tier1-pairs.csv) | One matched model, task and trial. A 1 denotes acceptance under the frozen grader and a 0 denotes failure. |
 | [Tier 1 resources](tier1-arms.csv) | One model and arm. Minutes and calls include failures. Token counts include only complete cases. |
+| Tier 2 · [Attempts](tier2-attempts.csv) · [Pairs](tier2-pairs.csv) · [Resources](tier2-arms.csv) | In-scope tasks. 120 attempts, 60 matched pairs and 10 model–arm summaries. |
+| Tier 3 · [Attempts](tier3-attempts.csv) · [Pairs](tier3-pairs.csv) · [Resources](tier3-arms.csv) | Out-of-catalog tasks. 120 attempts, 60 matched pairs and 10 model–arm summaries. |
 | [CA-20 public smoke](ca20-smoke.csv) | One unscored attempt per model, task and arm. Includes failures, adoption, usage coverage and separate MCP event and call counts. |
 | [CA-20 integrity controls](ca20-controls.csv) | One unscored attempt per model, control and arm. Includes failed checks, requests, recorded model messages and usage coverage. |
 | [Source manifest](sources.json) | SHA-256 of each indexed source file, with paths relative to control_center |
@@ -22,9 +24,12 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 - **2026-12-26, 11:02 EST** · Spark again denied sandbox setup. Before scoring, the owner authorized a MacBook fallback for Tier 2 and Tier 3. The [host decision](evidence.md#planned-host-change) leaves the design unchanged. macOS preflight is pending.
 - **2026-12-26, 11:05 EST** · Independent [Mac reference review](evidence.md#mac-reference-review) passed. All 17 expected records matched the published references exactly. Execution preflight remains separate. Neither tier has scored attempts.
 - **2026-12-26, 11:29 EST** · The smoke supervisor launched after independent [Mac preflight review](evidence.md#mac-preflight-and-smoke-launch) and the manager’s configuration freeze. Only smoke testing began. Controls and both scored tiers remained pending.
-- **2026-12-26** · [Public smoke completed](evidence.md#public-smoke-results) after continuation at 12:39 EST without retries. Of 20 attempts, eight passed, nine timed out and three had other mismatches. Retain all models and tasks. The control plan is frozen pending independent review. Neither scientific tier has started.
+- **2026-12-26** · [Public smoke completed](evidence.md#public-smoke-results) after continuation at 12:39 EST without retries. Of 20 attempts, eight passed, nine timed out and three had other mismatches. Retain all models and tasks. At that point controls awaited review and neither scientific tier had started.
 - **2026-12-26** · [Integrity controls completed](evidence.md#integrity-controls). Native Pi passed 12/15 and Pi with AutoCARP passed 11/15. All 30 receipts were verified. Keep these results separate from smoke and scientific outcomes. At control completion the scored plan awaited independent review.
-- **2026-12-26, 14:07 EST** · The [scored supervisor launched](evidence.md#scored-supervisor-launch) with 120 planned attempts per tier. No scored outcomes are reported here.
+- **2026-12-26, 14:07 EST** · The [scored supervisor launched](evidence.md#scored-supervisor-launch) with 120 planned attempts per tier.
+- **2026-12-27** · [Independent terminal review](evidence.md#scored-results) verified the frozen scored ledger. Tier 2 acceptance was 20/60 native and 22/60 with AutoCARP. Tier 3 was 28/60 in each arm. Preserve all failures and report tiers separately. Human scientific and visual review remains pending.
+
+The sanitized attempt files are frozen inputs to `build.py`. It validates their digests and regenerates paired verdicts, model resources, the offline page and source manifest. Use [the field definitions](evidence.md#reading-the-scored-exports) before interpreting usage or adoption.
 
 ## Research handoff
 

@@ -1,6 +1,6 @@
 # Paper evidence index
 
-**CA-20 · 26 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 · 27 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 ## Which records belong together?
 
@@ -13,8 +13,8 @@
 | CA-20 Mac preflight | Technical review passed, smoke supervisor launched | [Setup diagnostics](#mac-preflight-and-smoke-launch). Exclude both probe rounds from all attempt counts. |
 | CA-20 public smoke | 20/20 receipts verified, unscored | [Results and limitations](#public-smoke-results) · [Attempt records](ca20-smoke.csv). Exclude from scientific comparisons and model or task selection. |
 | CA-20 integrity controls | 30/30 receipts verified, unscored | [Control outcomes](#integrity-controls) · [Attempt records](ca20-controls.csv). Retain all assigned arms regardless of plugin use. |
-| CA-20 Tier 2 | 120 planned, [supervisor launched](#scored-supervisor-launch) | [In-scope tasks](../stages/ca-20/index.html). Acceptance pending. |
-| CA-20 Tier 3 | 120 planned, [supervisor launched](#scored-supervisor-launch) | [Out-of-catalog tasks](../stages/ca-20/index.html). Acceptance pending. |
+| CA-20 Tier 2 | 120 verified attempts, 20/60 native, 22/60 AutoCARP | [In-scope results](index.html#next) · [Scored review](#scored-results). Human review pending. |
+| CA-20 Tier 3 | 120 verified attempts, 28/60 in each arm | [Out-of-catalog results](index.html#tier3) · [Scored review](#scored-results). Human review pending. |
 
 ## Tier 1 reconstruction
 
@@ -168,12 +168,74 @@ The [source manifest](sources.json) pins the sanitized export. The completion re
 | Scored plan | `a4dd1231cc3c075ec33f7c183eef9a20faf6e01cfe8f799cce9d78e8537b31cb` |
 | Scored release | `bfa1cd741c8a336bd05308c4ebaddbc4f6b76bae6a4418a0b3a6cbaace27055a` |
 
+## Scored results
+
+**27 December 2026.** Independent terminal review verified the ordered chain of 240 attempts under the [frozen plan and release](#scored-supervisor-launch). All nine release evidence records matched. The notebook export checked the completion digest, every receipt and event digest, and verdicts and resources against the reviewed ledger. No retries, regrading, tuning or selection. These are automated outcomes. Human scientific and visual review remains pending for every attempt.
+
+Each tier has five models, six tasks, two trials and two arms. Pair within tier by model, task and trial. Retain assignment regardless of plugin use. Trials share tasks and models, so report repeated measures descriptively. Do not pool tiers or include diagnostics. The failed 3/4 gate stands. Public reference exposure is possible. Preserve the [beat-origin ambiguity](#interpretation-before-scoring) wherever tasks share that rule. Execution hosts differ from Tier 1.
+
+### Tier 2 · In-scope tasks
+
+[Attempts](tier2-attempts.csv) · [Pairs](tier2-pairs.csv) · [Resources by model](tier2-arms.csv)
+
+| Model | Native | AutoCARP | Native only | AutoCARP only | Both | Neither |
+|---|---:|---:|---:|---:|---:|---:|
+| Mistral | 9/12 | 10/12 | 0 | 1 | 9 | 2 |
+| Gemma | 0/12 | 0/12 | 0 | 0 | 0 | 12 |
+| Glimmer | 8/12 | 8/12 | 2 | 2 | 6 | 2 |
+| GPT-OSS | 1/12 | 2/12 | 0 | 1 | 1 | 10 |
+| Nemotron | 2/12 | 2/12 | 1 | 1 | 1 | 9 |
+| **Tier 2** | **20/60** | **22/60** | **3** | **5** | **17** | **35** |
+
+The difference was +3.3 percentage points. AutoCARP-arm behavior labels included 33 `plugin_primary` (17 accepted), six `plugin_error_then_fallback` (none accepted) and 21 `bypassed_plugin` (five accepted). Skill reads occurred in 27 attempts. Among 319 MCP calls, 138 raw error events represented 46 distinct failed calls.
+
+### Tier 3 · Out-of-catalog tasks
+
+[Attempts](tier3-attempts.csv) · [Pairs](tier3-pairs.csv) · [Resources by model](tier3-arms.csv)
+
+| Model | Native | AutoCARP | Native only | AutoCARP only | Both | Neither |
+|---|---:|---:|---:|---:|---:|---:|
+| Mistral | 11/12 | 12/12 | 0 | 1 | 11 | 0 |
+| Gemma | 2/12 | 0/12 | 2 | 0 | 0 | 10 |
+| Glimmer | 12/12 | 11/12 | 1 | 0 | 11 | 0 |
+| GPT-OSS | 1/12 | 0/12 | 1 | 0 | 0 | 11 |
+| Nemotron | 2/12 | 5/12 | 1 | 4 | 1 | 6 |
+| **Tier 3** | **28/60** | **28/60** | **5** | **5** | **23** | **27** |
+
+The arms tied despite ten discordant pairs. AutoCARP-arm labels included 19 `clean_fallback_pass` (all accepted), 18 `bypassed_plugin` (one accepted), 14 `plugin_only_failed` (eight accepted) and nine `fallback_failed` (none accepted). Skill reads occurred in 24 attempts. Among 79 MCP calls, six raw error events represented two distinct failed calls.
+
+The [behavior classifier](../../evaluation/unseen/adoption.py) assigns `clean_fallback_pass` on acceptance with a detected direct openCARP call. Seven such cases lacked a plugin-use signal. Its `plugin_only_failed` branch can fire on recognized use without a detected direct call even when the grader accepted the attempt. Preserve these labels and use `passed` for verdicts. Behavior categories depend partly on outcomes and cannot establish causal effects.
+
+### Resources and incomplete records
+
+| Tier | Arm | Timeouts | Mismatches | Incomplete | Actor seconds | Tools | Messages | Requests | Usage coverage | Complete-case tokens |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | Native | 23 | 15 | 2 | 28,967.24 | 1,867 | 1,604 | 1,610 | 43/60 | 28,306,844 |
+| 2 | AutoCARP | 21 | 14 | 3 | 25,153.76 | 2,253 | 1,754 | 1,757 | 41/60 | 43,939,407 |
+| 3 | Native | 19 | 13 | 0 | 17,389.14 | 1,604 | 1,358 | 1,358 | 41/60 | 13,687,304 |
+| 3 | AutoCARP | 18 | 11 | 3 | 16,270.66 | 1,695 | 1,332 | 1,336 | 46/60 | 24,077,755 |
+
+All timeouts reached their time limit. Reviewers matched 80 broken pipes to final requests at timeout. Slot 148 timed out during message updates without that signature. The eight incomplete attempts exited zero without recognized completion or a valid answer. Slots 022, 036 and 146 had provider or decoding errors, 083 reached the length limit, and 058, 064, 180 and 187 ended without final text.
+
+### Reading the scored exports
+
+- Global slot numbers link attempts to the private receipt chain. Preserve leading zeros. The task and trial identify a repeated problem within each model. Failed checks are separated by vertical bars. Budget and actor duration are in seconds. Time and tool totals include failures. Round after summing.
+- `usage_complete` measures event coverage. The 69 incomplete attempts have blank token fields. Complete-case totals sum input, output, cache reads and cache writes. Reasoning is shown separately and excluded from that sum. Do not impute missing usage. An extra request beyond recorded model messages occurred despite complete coverage in six Tier 2 native, three Tier 2 AutoCARP and four Tier 3 AutoCARP attempts. Twelve of these 13 timed out. Total provider costs cannot be inferred.
+- Count failed MCP calls by distinct `toolCallId` per case at erroneous `tool_execution_end` events. Keep raw event counts separate. The native Tier 2 slots 011, 094 and 107 triggered `recognized_plugin_use` solely through replay metadata filenames. They remain `native_only` with no recorded plugin CLI calls, MCP calls or skill reads. Reviewers found no evidence of plugin access.
+- The [source manifest](sources.json) pins sanitized inputs. Private evidence digests below use SHA-256.
+
+| Record | Digest |
+|---|---|
+| Completion | `c3c4a38b1bdfb9f17d199756c228098480114cf4cd00d8abb00fe9731426b57c` |
+| Reviewed ledger | `396f36d57b99f61fb7204e0401d8c3743f721dcec32955f835aa7178dfd2ad73` |
+| Independent terminal review | `5a8488517f679dcc6538c0fc101799d25ff51adabf13c2d29b738629b1f0d429` |
+
 ## Open reporting questions
 
 | Before reporting | Evidence still needed |
 |---|---|
 | Reproducing individual Tier 1 cohorts | The [dedicated Nemotron plan](../stages/ca-19/tier1/pilot/spark-plan.json) supplies the plugin revision used in the arm export. Map each other source key to its own verified model, evaluator, task, budget and execution-order record. The comparison’s summary hashes alone do not establish those settings. |
-| Explaining why acceptance changed | The pair export contains verdicts only. Obtain reviewed helper-use and failure categories by attempt before attributing changes to a mechanism. Arm totals cannot identify which pairs timed out. |
+| Explaining why Tier 1 acceptance changed | The pair export contains verdicts only. Obtain reviewed helper-use and failure categories by attempt before attributing changes to a mechanism. Arm totals cannot identify which pairs timed out. |
 | Reporting new scientific outcomes | Record the frozen task and input hashes, simulator and carputils versions, resolved configurations, reference revision, tolerances and independent checks. Link the isolation, live Pi, smoke and control reviews before adding scored results. |
 
 Append dated changes with a source revision and review status. Preserve prior versions and denominators when correcting a record. Link only shareable summaries here.

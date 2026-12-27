@@ -1,0 +1,11 @@
+model,arm,attempts,accepted,timeout,mismatch,incomplete,actor_seconds,tool_calls,model_messages,requests,usage_complete,skill_reads,cli_calls,mcp_calls,mcp_error_events,unique_failed_mcp_calls,tokens_complete_cases_only
+Mistral,native,12,11,0,1,0,1043.93,329,197,197,12,0,0,0,0,0,3491525
+Mistral,autocarp,12,12,0,0,0,1279.3,432,228,228,12,25,5,40,0,0,7925125
+Gemma,native,12,2,8,2,0,5094.84,286,279,279,4,0,0,0,0,0,1744470
+Gemma,autocarp,12,0,10,0,2,4605.41,316,285,286,3,1,0,19,6,2,515822
+Glimmer,native,12,12,0,0,0,2788.72,221,198,198,12,0,0,0,0,0,3534734
+Glimmer,autocarp,12,11,1,0,0,3132.02,277,234,235,12,14,0,13,0,0,7056861
+GPT-OSS,native,12,1,3,8,0,3720.32,381,393,393,9,0,0,0,0,0,3674882
+GPT-OSS,autocarp,12,0,1,10,1,2740.5,298,310,311,12,0,0,7,0,0,4391829
+Nemotron,native,12,2,8,2,0,4741.33,387,291,291,4,0,0,0,0,0,1241693
+Nemotron,autocarp,12,5,6,1,0,4513.43,372,275,276,7,0,0,0,0,0,4188118
