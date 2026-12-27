@@ -72,6 +72,7 @@
       main { padding: 20px 14px 40px; }
       .panel { padding: 20px; }
     }
+  @media(max-width:540px){#results .rule-grid td,#results .rule-grid th{padding:7px 3px;font-size:12px}}
   </style>
 </head>
 <body>
@@ -86,11 +87,15 @@
   <section class="panel hero">
     <p class="eyebrow">CA-20 · Five-model benchmark</p>
     <h1>30 tasks across three tiers</h1>
-    <p class="lead">
-      CA-20 adds <strong>12 new scientific tasks</strong> (6 in-scope harder problems + 6 out-of-catalog openCARP physics problems) alongside <strong>3 separate integrity controls</strong> and <strong>2 disjoint smoke tasks</strong>. Tracks are scored and reported separately—never pooled with historical CA-16 or CA-18 scores.
-    </p>
+    <p class="lead">AutoCARP gained two passes on in-scope tasks and tied native Pi on tasks outside the catalog. The larger gain on familiar Tier 1 tasks did not carry over to these new studies.</p>
+    <div class="rule-grid">
+      <div class="tier-card t2"><strong>Tier 2 · In scope</strong><div class="metric">33.3% → 36.7%</div>Native 20/60 · AutoCARP 22/60<br>5 pairs favored AutoCARP, 3 favored native Pi.</div>
+      <div class="tier-card t3"><strong>Tier 3 · Outside the catalog</strong><div class="metric">46.7% → 46.7%</div>Native 28/60 · AutoCARP 28/60<br>5 pairs favored each arm.</div>
+    </div>
     <div class="actions">
-      <a class="button" href="#ladder">See the 30-task ladder</a>
+      <a class="button" href="#results">Compare results</a>
+      <a class="button secondary" href="demo/index.html">See paired simulations</a>
+      <a class="button secondary" href="#ladder">See the 30-task ladder</a>
       <a class="button secondary" href="#figures">Inspect reference plots</a>
       <a class="button secondary" href="#tier2">Tier 2 tasks (6)</a>
       <a class="button secondary" href="#tier3">Tier 3 tasks (6)</a>
@@ -100,19 +105,38 @@
       <span class="chip">17/17 pinned openCARP v20.0 references verified</span>
       <span class="chip">17/17 grader pass &amp; 17/17 corruption rejects</span>
       <span class="chip">0 imports from src/autocarp (AST-enforced)</span>
-      <span class="chip">Tier 2 and 3 agent scores pending</span>
+      <span class="chip">240/240 scored attempts audited</span>
     </div>
     <p class="small">
-      <strong>Tier 1 is complete. Tier 2 has 120/120 records. Tier 3 has 8/120 as of December 27 at 06:41 EST.</strong> The five models each attempt 12 tasks twice with native Pi and twice with AutoCARP. That gives 120 attempts per tier. The 20 smoke attempts and 30 integrity checks stay separate.
+      <strong>All three tiers finished by December 27.</strong> The five models each attempt 12 tasks twice with native Pi and twice with AutoCARP. That gives 120 attempts per tier. The 20 smoke attempts and 30 integrity checks stay separate.
     </p>
     <p class="small"><strong>12/12 Spark reference checks passed.</strong> Independent review verified 814 files against the Spark manifest. Nine task results matched macOS exactly and three fell within the original tolerances. All five smoke and control records matched exactly. Some raw files differed, including four voltage arrays with a maximum difference of 2.98 × 10<sup>−8</sup> mV. <a href="spark-parity.json">Check results by task</a>.
     </p>
     <p class="small"><strong>Mac reference review passed.</strong> The reviewer checked 814 files and matched all 17 expected records. The measurements for the 12 scientific tasks, two smoke tasks and the subthreshold control reproduced exactly. A fresh workflow replay preserved the originals. <a href="../../lab-notes/index.html#next">Read the experiment notes</a>.</p>
-    <p class="small"><strong>All 20 public smoke tests finished December 26.</strong> All ten Mac model and arm combinations passed live technical checks. The private single-process MPI build reproduced 111 scientific fields exactly. Two auxiliary state files differed only in timestamp bytes. Both graded tables matched byte for byte. Smoke and control runs stay outside the pass rates. Results will be reported separately by tier after verification. The Mistral/Gemma development check remains at 3/4. Reference answers were public before scoring, so prior exposure cannot be ruled out.</p>
+    <p class="small"><strong>All 20 public smoke tests finished December 26.</strong> All ten Mac model and arm combinations passed live technical checks. The private single-process MPI build reproduced 111 scientific fields exactly. Two auxiliary state files differed only in timestamp bytes. Both graded tables matched byte for byte. Smoke and control runs stay outside the pass rates. Automated verdicts await human scientific and visual review. The Mistral/Gemma development check remains at 3/4. Reference answers were public before scoring, so prior exposure cannot be ruled out.</p>
     <p class="small"><strong>All 30 integrity controls finished.</strong> Native Pi passed 12/15 and Pi with AutoCARP available passed 11/15. Each passed 2/5 noncapture checks. Seven accepted plugin-arm attempts bypassed AutoCARP. <a href="../../lab-notes/ca20-controls.csv">Download the 30 control records</a>. In the separate public smoke tests, native Pi passed 3/10 and Pi with AutoCARP available passed 5/10. Two of the latter successes bypassed the plugin. <a href="../../lab-notes/ca20-smoke.csv">Download the 20 smoke records</a>.</p>
     <p class="small"><strong>How to interpret the first smoke result.</strong> Native Mistral generated valid cell traces and a figure. It counted complete beats from the stimulus at 1 ms, giving 3 and 5 beats. The grader starts at the first sample at 0 ms, giving 4 and 6. The prompt leaves the starting point ambiguous. We retained the measurement failure and will flag this convention in tasks that share the rule.</p>
   </section>
 
+  <section class="panel" id="results">
+    <p class="eyebrow">December 27 · Verified run records</p>
+    <h2>Which models and tasks changed?</h2>
+    <p>Each model had two trials on each of six tasks per tier. The AutoCARP arm measures what happened when Pi had the plugin available, including attempts that bypassed it.</p>
+    <div class="actions"><a class="button secondary" href="../../lab-notes/index.html">Experiment notebook</a><a class="button secondary" href="../../lab-notes/tier2-attempts.csv">Tier 2 CSV</a><a class="button secondary" href="../../lab-notes/tier3-attempts.csv">Tier 3 CSV</a></div>
+    <p class="small">Pass counts per model, out of 12 per arm and tier. Each bar shows the share accepted.</p>
+    <div class="scroll"><table><thead><tr><th>Model</th><th>Tier 2 · Native</th><th>Tier 2 · AutoCARP</th><th>Tier 3 · Native</th><th>Tier 3 · AutoCARP</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash</th><td>9<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:75.00%"></div></div></td><td>10<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:83.33%"></div></div></td><td>11<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:91.67%"></div></div></td><td>12<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:100.00%"></div></div></td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>1<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:8.33%"></div></div></td><td>2<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:16.67%"></div></div></td><td>1<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:8.33%"></div></div></td><td>0<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:0.00%"></div></div></td></tr>
+<tr><th scope="row">Gemma 4 31B</th><td>0<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:0.00%"></div></div></td><td>0<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:0.00%"></div></div></td><td>2<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:16.67%"></div></div></td><td>0<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:0.00%"></div></div></td></tr>
+<tr><th scope="row">Muse Glimmer 1.5</th><td>8<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:66.67%"></div></div></td><td>8<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:66.67%"></div></div></td><td>12<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:100.00%"></div></div></td><td>11<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:91.67%"></div></div></td></tr>
+<tr><th scope="row">Nemotron 3.5 Super VL</th><td>2<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:16.67%"></div></div></td><td>2<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:16.67%"></div></div></td><td>2<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#57728b;width:16.67%"></div></div></td><td>5<div aria-hidden="true" style="background:#e7ede9;margin-top:5px;border-radius:4px"><div style="height:7px;border-radius:4px;background:#13776b;width:41.67%"></div></div></td></tr>
+</tbody></table></div><h3>Passes per task</h3><div class="rule-grid"><div><table style="min-width:0"><thead><tr><th>Tier 2</th><th>Native</th><th>AutoCARP</th></tr></thead><tbody><tr><td>Rate adaptation</td><td>2/10</td><td>4/10</td></tr><tr><td>Restitution slope</td><td>5/10</td><td>6/10</td></tr><tr><td>Niederer convergence</td><td>5/10</td><td>5/10</td></tr><tr><td>Ventricular initialization</td><td>3/10</td><td>4/10</td></tr><tr><td>Two-probe conduction speed</td><td>5/10</td><td>3/10</td></tr><tr><td>Equilibration and replay</td><td>0/10</td><td>0/10</td></tr></tbody></table></div><div><table style="min-width:0"><thead><tr><th>Tier 3</th><th>Native</th><th>AutoCARP</th></tr></thead><tbody><tr><td>hERG block</td><td>3/10</td><td>3/10</td></tr><tr><td>Atrial restitution</td><td>4/10</td><td>5/10</td></tr><tr><td>Voltage clamp</td><td>6/10</td><td>5/10</td></tr><tr><td>Conductive heterogeneity</td><td>5/10</td><td>4/10</td></tr><tr><td>Repolarization dispersion</td><td>6/10</td><td>5/10</td></tr><tr><td>Extracellular electrogram</td><td>4/10</td><td>6/10</td></tr></tbody></table></div></div>
+    <h3>Resources and failures</h3>
+    <div class="scroll"><table><thead><tr><th>Tier and arm</th><th>Agent hours</th><th>Tool calls</th><th>Timeouts</th><th>Mismatches</th><th>Incomplete</th><th>Full token records</th></tr></thead><tbody>
+<tr><th>2 · Native</th><td>8.05</td><td>1867</td><td>23</td><td>15</td><td>2</td><td>43/60</td></tr><tr><th>2 · AutoCARP</th><td>6.99</td><td>2253</td><td>21</td><td>14</td><td>3</td><td>41/60</td></tr><tr><th>3 · Native</th><td>4.83</td><td>1604</td><td>19</td><td>13</td><td>0</td><td>41/60</td></tr><tr><th>3 · AutoCARP</th><td>4.52</td><td>1695</td><td>18</td><td>11</td><td>3</td><td>46/60</td></tr></tbody></table></div>
+    <p class="small">Agent hours sum attempt durations, excluding supervisor setup and verification. Missing usage prevents a reliable token cost comparison. All failures remain in the denominators.</p>
+    <div class="note">The five models repeated the same tasks. These differences are descriptive. Reference answers were published before the evaluation. Automated checks cannot establish prior exposure or replace human review of figures and scientific conclusions.</div>
+  </section>
   <section class="panel" id="ladder">
     <h2>How the 30-task benchmark ladder works</h2>
     <p>Each tier answers a distinct scientific question, so strong-model saturation on familiar tasks does not hide generalization or out-of-catalog failures.</p>
