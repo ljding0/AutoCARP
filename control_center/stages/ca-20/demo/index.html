@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two matched trials · CA-20 · AutoCARP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:clamp(18px,5vw,60px) 5%;max-width:1320px;background:#f4f6f5;color:#152d37;font:1rem/1.55 system-ui,sans-serif}
+header{border-top:5px solid #146b65;padding-top:20px}
+small,footer{color:#455f67;font-size:.9rem}
+b{color:#116861;letter-spacing:.09em;font-size:.82rem;text-transform:uppercase}
+h1,h2,h3{line-height:1.14;margin:.45em 0}
+h1{font-size:clamp(2rem,5vw,3.6rem);letter-spacing:-.045em}
+h2{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.025em}
+p{max-width:79ch;margin:.65em 0}
+section,footer{margin-top:2rem;border-top:1px solid #b6c9c9;padding-top:1.5rem}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:1.2rem}
+figure{margin:0;padding:16px;background:white;border:1px solid #cfdbdc;border-radius:12px;min-width:0}
+h3{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+span{font-size:.85rem;border-radius:5px;padding:6px 10px;background:#daf4e9;color:#07533f}
+.fail{background:#ffeadc;color:#933511}
+img{display:block;width:100%;height:auto}
+a{cursor:zoom-in;display:block}
+a:focus-visible,a:hover{outline:2px solid #14746b}
+figcaption{border-top:1px solid #dce4e3;padding-top:12px}
+code{font-size:.92em;overflow-wrap:anywhere}
+@media(max-width:730px){.pair{grid-template-columns:1fr}}
+</style>
+<header>
+<b>AutoCARP &nbsp; / &nbsp; CA-20 &nbsp; / &nbsp; Mac scored trials</b>
+<h1>Two matched trials</h1>
+<p>Each pair compares native Pi with Pi using AutoCARP on the same task, model and trial. Both use Nemotron 3.5 Super VL 120B NVFP4. Select a figure to open the original PNG.</p>
+<p><strong>Illustrative only.</strong> We selected one pair per tier with opposite outcomes and both figures available. These examples cannot estimate either arm’s overall success rate.</p>
+</header>
+<main>
+<section>
+<b>Tier 2 &nbsp; · &nbsp; Trial 1 &nbsp; · &nbsp; 300 seconds per arm</b>
+<h2>Conduction velocity from two supplied probes</h2>
+<small><code>t2-supplied-two-probe-cv</code></small>
+<p>Both figures show the voltage rise at node 2285 around 40 ms. Both passed the plot check. Native Pi reached the time limit before finishing.</p>
+<div class="pair">
+<figure>
+<h3>Native Pi <span class="fail">Timed out</span></h3>
+<a href="assets/slot-104.png"><img width="640" height="480" src="assets/slot-104.png" alt="Native Pi voltage trace at node 2285, sampled every 2 ms from 6 ms."></a>
+<figcaption><small>Slot 104</small><br>Failed check &mdash; <code>agent_finished</code></figcaption>
+</figure>
+<figure>
+<h3>Pi + AutoCARP <span>Accepted</span></h3>
+<a href="assets/slot-105.png"><img width="640" height="480" src="assets/slot-105.png" alt="AutoCARP voltage trace at node 2285, crossing zero just after 40 ms."></a>
+<figcaption><small>Slot 105</small><br>All checks passed.</figcaption>
+</figure>
+</div>
+</section>
+<section>
+<b>Tier 3 &nbsp; · &nbsp; Trial 2 &nbsp; · &nbsp; 360 seconds per arm</b>
+<h2>Voltage-clamp current–voltage curve</h2>
+<small><code>t3-voltage-clamp-iv</code></small>
+<p>Both curves reach their minimum at −20 mV. Despite the visual similarity, the AutoCARP submission failed checks on the raw measurements, protocol arrays and plotted data.</p>
+<div class="pair">
+<figure>
+<h3>Native Pi <span>Accepted</span></h3>
+<a href="assets/slot-233.png"><img width="640" height="480" src="assets/slot-233.png" alt="Native Pi red curve of peak inward current against four clamp voltages."></a>
+<figcaption><small>Slot 233</small><br>All checks passed.</figcaption>
+</figure>
+<figure>
+<h3>Pi + AutoCARP <span class="fail">Failed</span></h3>
+<a href="assets/slot-232.png"><img width="640" height="480" src="assets/slot-232.png" alt="AutoCARP blue curve of peak inward current against four clamp voltages."></a>
+<figcaption><small>Slot 232</small><br>Failed checks &mdash; <code>independent_raw_science</code>, <code>raw_protocol_arrays</code>, <code>plot_clock_and_values</code></figcaption>
+</figure>
+</div>
+</section>
+</main>
+<footer>Source &middot; CA-20 final Mac audit, 240 scored attempts. Slot numbers identify the original submissions. Each plot is reproduced unchanged. Outcomes apply to the complete submission.</footer>
+</html>
