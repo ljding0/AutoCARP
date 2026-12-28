@@ -638,7 +638,7 @@ globalThis.autocarpRoadmap = {
       "title": "Test routing, native fallback and artifact checks",
       "status": "in_progress",
       "area": "Plugin reliability and development replication",
-      "summary": "December 28, 11:04 EST. Tier 2 has 114/120 sealed attempts. Six Gemma attempts remain before Tier 3. Two Spark reboots interrupted both arms of one Nemotron pair. Both attempts are retained without retries. The remaining Nemotron Tier 2 attempts finished after service recovery.",
+      "summary": "December 28, 12:32 EST. All 120 Tier 2 receipts verified. Tier 3 is running in two queues. The native and plugin attempts in one Nemotron pair were interrupted by Spark reboots and remain in the results. No attempts repeated.",
       "depends_on": [
         "CA-17"
       ],
