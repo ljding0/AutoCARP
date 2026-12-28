@@ -10,5 +10,10 @@
 <h2>What the plugin did</h2>
 <p>The test harness selected the nearest mesh vertices. Given those nodes, the recording, mesh coordinates, units and threshold, <code>probe_recording</code> extracted both traces and calculated the delay. The CLI and MCP produced identical CSV and PNG files. All 60 samples and both arrival times matched the archived reference. The researcher must confirm a common beat and propagation direction.</p>
 <p>Candidate <code>2df0429</code> also checks declared protocol constraints, inspects saved state identity before simulation and flags contradictory managed run records. It cannot infer omitted constraints or prove inactivity from missing records.</p>
+<h2>Where the next comparisons will run</h2>
+<p>Both arms of every pair stay on the same machine. The proposed 240-attempt layout keeps the original trial order for each model. It has not been launched.</p>
+<ul><li><strong>Ana · 144 attempts.</strong> Mistral and Glimmer share one queue. GPT-OSS runs independently.</li>
+<li><strong>Mac · 96 attempts.</strong> Gemma and Spark-hosted Nemotron use separate queues. These queues need the Mac awake.</li></ul>
+<p>Ana reproduced the single-cell outputs across four simultaneous runs and the tissue voltage recording across two. In a separate live Pi test Mistral reproduced the two probe measurements. GPT-OSS hit the request cap after a Python imaging import failed and submitted no answer. These checks are separate from the scored benchmark.</p>
 <h2>Next experiment</h2><p id="state">An eight-attempt development check will compare native Pi and AutoCARP on two models with one supplied recording and one weak stimulus. This demonstration measures the helper alone. It supplies no agent scores.</p>
 </section></main></html>

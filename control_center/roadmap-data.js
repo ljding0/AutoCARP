@@ -658,7 +658,7 @@ globalThis.autocarpRoadmap = {
       "title": "Protect requested protocols and measure recorded wave speed",
       "status": "in_progress",
       "area": "Scientific integrity and analysis",
-      "summary": "Offline CLI and MCP results match both reference traces. A small matched experiment will test whether agents use these checks correctly.",
+      "summary": "Offline CLI and MCP results match both reference traces. The proposed split keeps Mistral, Glimmer and GPT-OSS on Ana, with Gemma and Nemotron on the Mac. The first Ana pilot had one complete answer in two attempts.",
       "depends_on": [
         "CA-17"
       ],
