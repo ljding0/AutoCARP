@@ -2,6 +2,8 @@
 
 **CA-20 · 27 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
+> **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
 ## Which records belong together?
 
 | Evidence | Unit and status | Source and permitted use |
@@ -168,7 +170,56 @@ The [source manifest](sources.json) pins the sanitized export. The completion re
 | Scored plan | `a4dd1231cc3c075ec33f7c183eef9a20faf6e01cfe8f799cce9d78e8537b31cb` |
 | Scored release | `bfa1cd741c8a336bd05308c4ebaddbc4f6b76bae6a4418a0b3a6cbaace27055a` |
 
+## Grading erratum
+
+**27 December 2026 · Frozen evaluation at `62e3afc`.** The saved check details for all 20 Tier 2 equilibration workflow attempts record `ModuleNotFoundError` for `pypdf`. The [import at line 421](../../evaluation/unseen/verify.py#L421) occurs before the grader opens the report specification or PDF. The recorded failures provide no evidence about report quality or even file presence.
+
+| Arm | Slots where the report check alone failed | At original inspection |
+|---|---|---|
+| AutoCARP | 010, 023, 082, 095 | Four unknown |
+| Native Pi | 011, 059, 070, 094 | Four unknown |
+
+The other 12 attempts also failed at least one separate check. Keep all original verdicts, including these eight failures, in the frozen tables. No passes were imputed. The independent diagnostic replay below leaves the original tables unchanged.
+
+### Tier 3 discordant pairs
+
+- **Nemotron voltage clamp, trial 2.** AutoCARP slot 232 failed while native slot 233 passed. [Line 271](../../evaluation/unseen/verify.py#L271) excluded permitted `_trace_header.txt` files. The grader found no eligible header for the first step and recorded raw-science, protocol-array and plot failures. See the separate replay for the content-based header check.
+- **Mistral hERG block, trial 2.** Native slot 133 failed only reported measurements while AutoCARP slot 132 passed. The [prompt](../../evaluation/unseen/catalog.py#L193) requested peak membrane voltage without specifying the time window. The native answer used whole-trace peaks. The [grader](../../evaluation/unseen/verify.py#L262) used the final complete beat. The native raw-science check passed. Preserve both verdicts without choosing a new convention retrospectively.
+
+### Raw science and completion
+
+| Tier | Native raw check | AutoCARP raw check | Raw check passed among timeouts | Losing arm timed out among discordant pairs |
+|---|---:|---:|---:|---:|
+| 2 | 45/60 | 46/60 | 29/44 | 8/8 |
+| 3 | 55/60 | 52/60 | 36/37 | 6/10 |
+
+The frozen `independent_raw_science` check evaluates the raw protocol and recomputed measurements. Tier 2 includes ten supplied-data checks per arm, all passing, so these counts cannot be interpreted as successful new simulations. A raw check can pass even when the agent times out or misses a deliverable. Timeout fractions use both arms within each tier. Discordant pairs match model, task and trial with exactly one accepted arm. The remaining four Tier 3 discordances involved mismatches, including 133 and 232. See the [manager’s failure analysis](../stages/ca-20/failures/index.html).
+
+## Diagnostic replay
+
+**27 December 2026 · Secondary analysis of saved attempts.** The independent reviewer repeated selected checks for every equilibration workflow and voltage-clamp attempt, 20 per task. The 40 receipt identifiers and original check outcomes matched the frozen ledger. The table applies only the observed changes to the original 60 attempts per arm in each tier. No new attempts, imputation or changes to the primary exports.
+
+| Tier | Arm | Frozen passes | Diagnostic passes | Newly passing slots |
+|---|---|---:|---:|---|
+| 2 | Native Pi | 20/60 | 22/60 | 011, 094 |
+| 2 | AutoCARP | 22/60 | 26/60 | 010, 023, 082, 095 |
+| 3 | Native Pi | 28/60 | 28/60 | None |
+| 3 | AutoCARP | 28/60 | 29/60 | 232 |
+
+- **Workflow reports.** With pypdf 6.14.2 available, six of the eight previously unresolved attempts met all machine checks. Native slots 059 and 070 still failed report inspection. Slot 118 passed the report check but retained other failures, so its verdict did not change.
+- **Voltage clamp.** The reviewer selected a unique header by its Vm, t and Iion fields. Slot 232 then passed the raw-science, protocol-array and plot checks. No other voltage-clamp verdict changed.
+- **Scope.** Slot 133 and its peak-window ambiguity were outside the replay. Human scientific and visual review remains pending. The original discordance, adoption and resource tables describe the frozen evaluation.
+
+The private replay record references the original completion digest below. Python 3.12.11, NumPy 2.5.5 and Pillow 13.0.0 were recorded alongside pypdf.
+
+| Private record | SHA-256 |
+|---|---|
+| Independent diagnostic replay | `01b2cd7f07a68a7606a1ad919ddfc4dc38d7add9413ddfbc8bcd3d7c393eda16` |
+| Replay script | `258fab83e6eef958c55918a7e938137a4bac4137ff88ce5a9a5727bdfff39186` |
+
 ## Scored results
+
+**Frozen automated verdicts.** Read the [grading erratum](#grading-erratum) before using these tables.
 
 **27 December 2026.** Independent terminal review verified the ordered chain of 240 attempts under the [frozen plan and release](#scored-supervisor-launch). All nine release evidence records matched. The notebook export checked the completion digest, every receipt and event digest, and verdicts and resources against the reviewed ledger. No retries, regrading, tuning or selection. These are automated outcomes. Human scientific and visual review remains pending for every attempt.
 
