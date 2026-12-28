@@ -1,6 +1,6 @@
 # Paper evidence index
 
-**CA-20 · 27 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 and CA-21 · 27 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
 
@@ -17,6 +17,36 @@
 | CA-20 integrity controls | 30/30 receipts verified, unscored | [Control outcomes](#integrity-controls) · [Attempt records](ca20-controls.csv). Retain all assigned arms regardless of plugin use. |
 | CA-20 Tier 2 | 120 verified attempts, 20/60 native, 22/60 AutoCARP | [In-scope results](index.html#next) · [Scored review](#scored-results). Human review pending. |
 | CA-20 Tier 3 | 120 verified attempts, 28/60 in each arm | [Out-of-catalog results](index.html#tier3) · [Scored review](#scored-results). Human review pending. |
+| CA-21 | [Development replication](#ca-21-development-replication), planned | Compare each tier with its corrected CA-20 baseline. No follow-up results yet. |
+
+## CA-21 development replication
+
+**Preregistered 27 December 2026 against revision `a162ec8`.** The owner authorized plugin revisions and a matched rerun. Developers have inspected the tasks and earlier failures. This study measures performance on those same tasks after development. It cannot establish generalization to unseen tasks. No CA-21 performance claim is available.
+
+### Design and comparison
+
+Repeat the same 12 tasks with Mistral 5 Flash, Gemma 4 31B, Muse Glimmer 1.5, GPT-OSS 120B and Nemotron 3.5 Super VL. Run native Pi and Pi with revised AutoCARP twice per model and task. Each tier contains six tasks × five models × two trials, yielding 60 matched pairs and 120 attempts. Keep Tier 2 and Tier 3 separate. Tier 1 is outside this replication. Record unscored smoke and integrity controls separately from each other and from both scientific tiers.
+
+| Tier | Corrected CA-20 native | Corrected CA-20 AutoCARP | Planned CA-21 denominator |
+|---|---:|---:|---|
+| 2 · In scope | 22/60 | 26/60 | 60 per arm |
+| 3 · Out of catalog | 28/60 | 29/60 | 60 per arm |
+
+These counts are **historical baselines only**. Use `diagnostic_pass` in the [CA-20 attempt record](../stages/ca-20/failures/attempts.csv) at `a162ec8`. The [40 saved submissions rechecked](../stages/ca-20/failures/replay.csv) account for the seven changes described in the [diagnostic replay](#diagnostic-replay). Preserve the original automated verdicts and all CA-20 exports. The [worker repair](../stages/ca-20/failures/index.html#runtime) was a technical check with no new agent outcomes.
+
+### Reporting rules fixed before the rerun
+
+- Match by tier, model, task and trial within the rerun. Report acceptance by arm and model, both passes, neither pass and each direction of discordance. Compare each arm with its corrected CA-20 counterpart using the same keys plus arm. Show the native arm alongside the revised plugin so that changes across runs remain visible.
+- Retain both trials and every assigned arm, including plugin bypasses. No retries, best-run selection or replacement of failures. Preserve timeouts, interruptions and incomplete attempts. Identify any unrun slots explicitly. Do not treat repeated trials as independent tasks.
+- Report elapsed time, tool use, adoption and usage coverage with each tier. Keep missing usage unknown. Document changes to the runtime, grader and protocol before interpreting differences.
+- Record the final plugin and evaluator revisions, task and input digests, budgets, order and release evidence with the execution plan when available. Store follow-up outputs separately and label preliminary observations until independent verification.
+
+Baseline SHA-256 at `a162ec8`
+
+| File | Digest |
+|---|---|
+| CA-20 attempts | `2526d8cb314b21d0506ee14cda90cde0d6a7896b3b736c96874bdb3cdeefe4aa` |
+| CA-20 replay | `dbae6c08643fd3fafaae7ff69850f01bc3975d840a23cc939215d3c1846f29a1` |
 
 ## Tier 1 reconstruction
 
