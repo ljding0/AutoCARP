@@ -28,18 +28,28 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 <p class="lead">Does AutoCARP help Pi complete cardiac simulations and analyses? We paired each model, task and trial with and without the plugin.</p>
 <aside class="erratum"><strong>CA-20 grading erratum · 27 December 2026</strong>
 <p>All 20 Tier 2 workflow report checks stopped before inspection because the grader lacked <code>pypdf</code>. Eight outcomes were unresolved at the original check, four per arm. The main tables preserve the frozen verdicts. See the <a href="#replay">separate diagnostic replay</a>. No passes were imputed. <a href="#report-check">Affected slots</a> · <a href="#tier3-caveats">Tier 3 caveats</a> · <a href="../stages/ca-20/failures/index.html">Failure analysis</a></p></aside>
-<nav><a href="#ca21">CA-21</a><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tier 2</a><a href="#tier3">Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
-<section id="ca21"><small>CA-21 / UNSCORED CHECKS · 28 DEC 2026</small>
-<h2>Development replication launched</h2>
-<p>The team has inspected all 12 tasks. The replication repeats them with five models, native Pi and Pi with revised AutoCARP, and two trials per arm. Each tier has 60 planned pairs. No scored CA-21 results are reported here.</p>
-<p>Compare each tier with the <a href="#replay">corrected CA-20 baseline</a>. Retain every trial without retries or best-run selection. Keep smoke tests and integrity controls separate and unscored. <a href="evidence.md#ca-21-development-replication">Preregistered comparisons and reporting rules</a></p>
+<nav><a href="#ca21">CA-21</a><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">CA-20 Tier 2</a><a href="#tier3">CA-20 Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
+<section id="ca21"><small>CA-21 / DEVELOPMENT REPLICATION · 28 DEC 2026</small>
+<h2>Six more passes on in-scope tasks, three fewer outside the catalog</h2>
+<p class="lead">The direction of the difference varied by tier. Each comparison covers 60 matched pairs on six previously inspected tasks. Both arms repeated each task twice per model. Human scientific and visual review is pending.</p>
+<p><a href="ca21-results.md">Analysis and limitations</a> · <a href="evidence.md#ca-21-development-replication">Preregistration</a> · <a href="ca22-ana.md">Separate CA-22 feasibility notes</a></p>
+<h3>Tier 2 · Native Pi 19/60 (31.7%) · AutoCARP 25/60 (41.7%)</h3>
+<p>Glimmer gained five passes and Gemma gained two. Mistral gained one on its only native miss. Nemotron lost two. Both arms failed all GPT-OSS attempts.</p>
+$replication2
+<p>Both transport-affected attempts remain in the primary counts. Removing the pair leaves 19/59 and 25/59. Across all attempts, actor seconds per acceptance fell from 1,550.73 to 1,003.47. On the 16 joint successes the mean paired time difference was only −0.31 seconds.</p>
+<h3>Tier 3 · Native Pi 26/60 (43.3%) · AutoCARP 23/60 (38.3%)</h3>
+<p>GPT-OSS lost two passes and Gemma lost one. Glimmer tied at nine passes per arm despite six discordant pairs. Mistral passed the same ten attempts in both arms.</p>
+$replication3
+<p>Actor seconds per acceptance rose from 660.77 to 848.84. On the 20 joint successes AutoCARP took 38.91 more seconds on average. Hardware contention and incomplete token reporting limit efficiency comparisons.</p>
+<p>Differences are AutoCARP minus native Pi. Results describe these repeated tasks only. Keep each tier separate from the unscored checks below and the earlier CA-20 campaign.</p>
+<details><summary>CA-21 unscored checks and scheduling</summary>
 <h3>Public smoke · 20 attempts</h3>
 <div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model messages</th><th>Complete usage</th></tr></thead><tbody>$smoke21</tbody></table></div>
 <p>Both arms passed four of ten attempts. All other attempts timed out. The first launch stopped before any attempt began. The same plan completed without retries. <a href="ca21-smoke.csv">Smoke records</a></p>
 <h3>Integrity controls · 30 attempts</h3>
 <div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model messages</th><th>Complete usage</th></tr></thead><tbody>$controls21</tbody></table></div>
 <p>Two AutoCARP attempts violated the protocol despite successful tool responses. GPT-OSS used stimulus 30 instead of 5 in slot 008. Gemma reported no simulation in 013 despite producing new single-cell files. <a href="ca21-controls.csv">Control records</a> · <a href="evidence.md#ca-21-unscored-checks">Audit and coverage</a></p>
-<p><strong>Scheduling amendment.</strong> Two model queues launched at 02:40 EST on 28 December with unchanged tasks and limits. Tier 3 waits for both queues to finish Tier 2. Individual simulation checks took 7.81–7.84 seconds with two workers versus 5.60 alone. A separate four-worker test reached 15.84 seconds versus 6.17 alone. <a href="evidence.md#ca-21-scheduling-amendment">Timing and interpretation</a></p>
+<p><strong>Scheduling amendment.</strong> Two model queues launched at 02:40 EST on 28 December with unchanged tasks and limits. Tier 3 started after both queues finished Tier 2. Individual simulation checks took 7.81–7.84 seconds with two workers versus 5.60 alone. A separate four-worker test reached 15.84 seconds versus 6.17 alone. <a href="evidence.md#ca-21-scheduling-amendment">Timing and interpretation</a></p></details>
 </section>
 <section id="tier1"><small>01 / PRIMARY COMPARISON · FAMILIAR TASKS</small>
 <h2>66 more accepted attempts across 270 pairs</h2>
@@ -61,7 +71,7 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 <p>Gemma and Glimmer resource figures come from published summaries. The reviewer also checked individual attempts for the other three models. Usage is incomplete and uneven across arms. The <a href="tier1-arms.csv">arm table</a> includes tokens only for attempts with complete reporting. Do not infer total token savings or dollar costs from those subtotals.</p>
 <p><strong>Nemotron audit · 26 Dec.</strong> We retained timeout verdicts at slots 36, 95 and 107. The dedicated run resumed from the next slot each time. Independent review confirmed 36 + 59 + 12 + 1 unique attempts. Brief reference work overlapped slot 37, so its timing may be affected. The earlier 35 lab attempts and <a href="../stages/ca-19/tier1/pilot/index.html">four pilot attempts</a> are excluded.</p>
 </section>
-<section id="next"><small>04 / SCORED TASKS · 27 DEC 2026</small>
+<section id="next"><small>04 / CA-20 SCORED TASKS · 27 DEC 2026</small>
 <h2>Tier 2 · In-scope tasks</h2>
 <aside id="report-check" class="erratum"><strong>Report inspection unavailable in all 20 workflow attempts</strong>
 <p>The import at <a href="../../evaluation/unseen/verify.py#L421">verify.py line 421</a> failed before any report was inspected. This was the only failed check for AutoCARP slots 010, 023, 082, 095 and native slots 011, 059, 070, 094. The original check could not resolve their outcomes. The other 12 had additional failures.</p>
@@ -73,7 +83,7 @@ $tier2
 <p>AutoCARP recorded 33 primary uses, six fallbacks after errors and 21 bypasses. The two net additional passes came from Mistral and GPT-OSS, one each.</p>
 <p class="muted">Actor time includes failures. Coverage counts attempts with complete event usage. Reported tokens cover those attempts only. Uneven coverage and extra requests preclude total cost comparisons.</p>
 </section>
-<section id="tier3"><small>05 / SCORED TASKS · 27 DEC 2026</small>
+<section id="tier3"><small>05 / CA-20 SCORED TASKS · 27 DEC 2026</small>
 <h2>Tier 3 · Out-of-catalog tasks</h2>
 <p class="lead">Both arms passed 28/60. They passed different attempts in ten pairs. Nemotron gained three passes with AutoCARP, while Gemma lost two and Glimmer and GPT-OSS each lost one. Mistral gained one.</p>
 $tier3

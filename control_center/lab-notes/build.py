@@ -8,6 +8,7 @@ from collections import Counter
 from html import escape
 from itertools import product
 from pathlib import Path
+from runpy import run_path
 from string import Template
 
 HERE = Path(__file__).resolve().parent
@@ -229,6 +230,9 @@ def generate():
     exports = {}
     scored = {f"tier{t}": scored_tables(t, evidence(f"lab-notes/tier{t}-attempts.csv"), exports)
               for t in SCORED}
+    render = run_path(str(HERE / "replication.py"))["render"]
+    for tier in (2, 3):
+        scored[f"replication{tier}"] = render(tier, evidence, exports, csv_text)
     page = Template((HERE / "template.html").read_text()).substitute(
         **scored, smoke21=smoke21, controls21=controls21, smoke=smoke, controls=controls, results="".join(comparisons), resources="".join(resources),
         matrix="".join(matrix), history="\n".join(records))

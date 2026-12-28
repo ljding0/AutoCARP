@@ -1,6 +1,6 @@
 # Paper evidence index
 
-**CA-20 and CA-21 · 28 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-22 · 28 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
 
@@ -17,12 +17,17 @@
 | CA-20 integrity controls | 30/30 receipts verified, unscored | [Control outcomes](#integrity-controls) · [Attempt records](ca20-controls.csv). Retain all assigned arms regardless of plugin use. |
 | CA-20 Tier 2 | 120 verified attempts, 20/60 native, 22/60 AutoCARP | [In-scope results](index.html#next) · [Scored review](#scored-results). Human review pending. |
 | CA-20 Tier 3 | 120 verified attempts, 28/60 in each arm | [Out-of-catalog results](index.html#tier3) · [Scored review](#scored-results). Human review pending. |
-| CA-21 | [Development replication](#ca-21-development-replication), launched | Compare each tier with its corrected CA-20 baseline. No scored results reported. |
+| CA-21 | [Development replication](#ca-21-development-replication), completed | [Terminal results](ca21-results.md) against corrected CA-20. Human review pending. |
 | CA-21 diagnostics | [Smoke and controls](#ca-21-unscored-checks) | Separate unscored cohorts of 20 and 30 attempts. |
+
+## Terminal records · 28 December 2026
+
+- [CA-21 development replication](ca21-results.md) · 120 attempts per tier across two ordered queues. Includes the prespecified transport sensitivity, native ceilings and joint-success resource comparisons.
+- [CA-22 Ana feasibility and directed pilots](ca22-ana.md) · Separate from CA-21 and every scored denominator. The initial GPT-OSS failure is preserved.
 
 ## CA-21 development replication
 
-**Preregistered 27 December 2026 against revision `a162ec8`.** The owner authorized plugin revisions and a matched rerun. Developers have inspected the tasks and earlier failures. This study measures performance on those same tasks after development. It cannot establish generalization to unseen tasks. No CA-21 performance claim is available.
+**Preregistered 27 December 2026 against revision `a162ec8`.** The owner authorized plugin revisions and a matched rerun. Developers have inspected the tasks and earlier failures. This study measures performance on those same tasks after development. It cannot establish generalization to unseen tasks. See the [terminal analysis](ca21-results.md) for the subsequent results.
 
 ### Design and comparison
 
