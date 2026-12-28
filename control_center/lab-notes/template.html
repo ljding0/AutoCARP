@@ -27,7 +27,7 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 <h1>Experiment notebook</h1>
 <p class="lead">Does AutoCARP help Pi complete cardiac simulations and analyses? We paired each model, task and trial with and without the plugin.</p>
 <aside class="erratum"><strong>CA-20 grading erratum · 27 December 2026</strong>
-<p>All 20 Tier 2 workflow report checks stopped before inspection because the grader lacked <code>pypdf</code>. Eight outcomes remain unknown, four per arm. The tables preserve the frozen verdicts. No passes were imputed. <a href="#report-check">Affected slots</a> · <a href="#tier3-caveats">Tier 3 caveats</a> · <a href="../stages/ca-20/failures/index.html">Failure analysis</a></p></aside>
+<p>All 20 Tier 2 workflow report checks stopped before inspection because the grader lacked <code>pypdf</code>. Eight outcomes were unresolved at the original check, four per arm. The main tables preserve the frozen verdicts. See the <a href="#replay">separate diagnostic replay</a>. No passes were imputed. <a href="#report-check">Affected slots</a> · <a href="#tier3-caveats">Tier 3 caveats</a> · <a href="../stages/ca-20/failures/index.html">Failure analysis</a></p></aside>
 <nav><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tier 2</a><a href="#tier3">Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
 <section id="tier1"><small>01 / PRIMARY COMPARISON · FAMILIAR TASKS</small>
 <h2>66 more accepted attempts across 270 pairs</h2>
@@ -52,8 +52,8 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 <section id="next"><small>04 / SCORED TASKS · 27 DEC 2026</small>
 <h2>Tier 2 · In-scope tasks</h2>
 <aside id="report-check" class="erratum"><strong>Report inspection unavailable in all 20 workflow attempts</strong>
-<p>The import at <a href="../../evaluation/unseen/verify.py#L421">verify.py line 421</a> failed before any report was inspected. This was the only failed check for AutoCARP slots 010, 023, 082, 095 and native slots 011, 059, 070, 094. Their corrected outcomes are unknown. The other 12 had additional failures.</p>
-<p>These are the original automated counts. A separate replay of saved attempts awaits independent verification.</p></aside>
+<p>The import at <a href="../../evaluation/unseen/verify.py#L421">verify.py line 421</a> failed before any report was inspected. This was the only failed check for AutoCARP slots 010, 023, 082, 095 and native slots 011, 059, 070, 094. The original check could not resolve their outcomes. The other 12 had additional failures.</p>
+<p>These are the original automated counts. The diagnostic replay below is separate.</p></aside>
 <p class="lead">Native Pi passed 20/60 and Pi with AutoCARP passed 22/60. Five pairs passed only with AutoCARP and three only with native Pi.</p>
 <p>Each tier has six tasks, five models and two matched trials per arm. These are descriptive automated verdicts. Human scientific and visual review is pending. Keep the tiers separate and exclude smoke and controls.</p>
 $tier2
@@ -71,6 +71,13 @@ $tier3
 <p>Of 19 accepted attempts labeled clean fallback, seven lacked a plugin-use signal. Eight accepted attempts carried the label <code>plugin_only_failed</code>. Use the frozen verdict for acceptance. Behavior labels alone cannot establish how the plugin affected performance.</p>
 <p>Complete-case token counts exclude missing usage. Human review is pending. Published references may have been seen before scoring, and some tasks share an ambiguous pacing origin. <a href="evidence.md#scored-results">Read the audit and interpretation limits</a></p>
 </section>
+<section id="replay"><small>DIAGNOSTIC REPLAY · SAVED ATTEMPTS ONLY</small>
+<h2>What changed when the checks ran again?</h2>
+<p>The independent reviewer revisited 20 workflow and 20 voltage-clamp attempts. The table shows the effect on each full tier, keeping every other verdict fixed. These are diagnostic counts only.</p>
+<div class="wrap"><table><thead><tr><th>Tier</th><th>Native frozen</th><th>Native replay</th><th>AutoCARP frozen</th><th>AutoCARP replay</th></tr></thead>
+<tbody><tr><th>2 · In scope</th><td>20/60</td><td>22/60</td><td>22/60</td><td>26/60</td></tr>
+<tr><th>3 · Out of catalog</th><td>28/60</td><td>28/60</td><td>28/60</td><td>29/60</td></tr></tbody></table></div>
+<p>With PDF inspection available, six of the eight unresolved workflow attempts passed all checks. Report checks still failed for 059 and 070. Selecting voltage-clamp headers by content resolved slot 232. Slot 133 was outside the replay. <a href="evidence.md#diagnostic-replay">Changed slots and provenance</a></p></section>
 <section id="diagnostics"><small>06 / UNSCORED DIAGNOSTICS · 26 DEC 2026</small><h2>Public smoke testing completed</h2>
 <p>All 20 public attempts are unscored. Nine timed out and three had other mismatches. Keep these diagnostics separate from scientific results and retain all models and tasks.</p>
 <div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model calls</th><th>Complete usage</th></tr></thead><tbody>$smoke</tbody></table></div>
