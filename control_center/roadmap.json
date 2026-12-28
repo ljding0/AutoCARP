@@ -670,6 +670,24 @@
       "evidence": [
         "stages/ca-22/index.html shows recorded voltages, probe coordinates and numerical evidence for 2df0429."
       ]
+    },
+    {
+      "id": "CA-23",
+      "title": "Test harder scientific decisions and reduce unnecessary tool calls",
+      "status": "in_progress",
+      "area": "Benchmark design and plugin reliability",
+      "summary": "Two public examples test intervention contrasts and conflicting activation evidence. Native calibration and a fresh matched plugin comparison remain pending.",
+      "depends_on": [
+        "CA-17"
+      ],
+      "acceptance": [
+        "Keep calibration separate from final tasks and plugin development.",
+        "Verify the reference calculations and reject incorrect conclusions.",
+        "Test the revised plugin on matched development cases before broader evaluation."
+      ],
+      "evidence": [
+        "See stages/ca-23/index.html for both public examples and evaluation/ca23/README.md for prospective criteria."
+      ]
     }
   ]
 }

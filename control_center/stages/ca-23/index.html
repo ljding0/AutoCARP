@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoCARP · Scientific decisions</title><link rel="stylesheet" href="../../styles.css">
+<main style="max-width:990px;margin:2rem auto;padding:1rem">
+<a href="../../index.html#evaluation">← Control center</a>
+<section class="architecture studyplan"><p class="eyebrow">CA-23 · Public development examples</p>
+<h1>Does the scientific conclusion hold up?</h1>
+<p>In the <a href="../ca-21/index.html">last replication</a>, native Mistral and Glimmer both passed both trials on three Tier 3 tasks. We will retain those comparisons and test harder decisions on small supplied datasets. These two public examples use synthetic signals. The tables show reference calculations. Agent testing is pending.</p>
+<h2>Does the intervention reduce charge at both rates?</h2>
+<p>Pair runs at the same temperature and voltage, correct baseline offsets and integrate the irregular samples. Shorten the analysis window and check the sign again.</p>
+<table><thead><tr><th>Window</th><th>Slow change</th><th>Fast change</th><th>Interaction</th></tr></thead>
+<tbody><tr><th>2–8 ms</th><td>−7.50</td><td>+3.75</td><td>+11.25</td></tr>
+<tr><th>3–7 ms</th><td>−6.00</td><td>+3.00</td><td>+9.00</td></tr></tbody></table>
+<p>All changes are in nC/cm². The intervention reduces charge only at the slower rate. Both windows support that conclusion.</p>
+<p><a href="clamp/task.md">Task</a> · <a href="clamp/input.csv">Input data</a> · <a href="clamp/reference.json">Full calculation</a></p>
+<h2>Do the recordings agree on propagation direction?</h2>
+<p>Compare intracellular threshold crossings with the steepest extracellular decline. Test whether the answer changes with the threshold.</p>
+<table><thead><tr><th>Measurement</th><th>Site A</th><th>Site B</th><th>First site</th></tr></thead>
+<tbody><tr><th>−10 mV</th><td>7 ms</td><td>10 ms</td><td>A</td></tr><tr><th>0 mV</th><td>7.5 ms</td><td>11.5 ms</td><td>A</td></tr><tr><th>+10 mV</th><td>8 ms</td><td>13.33 ms</td><td>A</td></tr>
+<tr><th>Extracellular decline</th><td>14 ms</td><td>9.5 ms</td><td>B</td></tr></tbody></table>
+<p>All three voltage thresholds put A first. The extracellular estimate puts B first. Site C never crosses zero, so its arrival time is undefined.</p>
+<p><a href="activation/task.md">Task</a> · <a href="activation/input.csv">Input data</a> · <a href="activation/reference.json">Full calculation</a></p>
+<h2>How we will check difficulty</h2>
+<p>Each family gets 12 native trials on separate examples with Mistral and Glimmer. To qualify for review, each family needs 3–9 passes overall, 1–5 per model, at least two scientific misses, at most two timeouts and no infrastructure failures. Plugin performance plays no role in selecting tasks. A separate unseen set stays outside development.</p>
+</section></main></html>

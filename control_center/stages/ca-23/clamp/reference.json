@@ -1,0 +1,37 @@
+{
+  "windows": [
+    {
+      "start_ms": 2,
+      "end_ms": 8,
+      "charge_nc_cm2": {
+        "F2": 15.0,
+        "S1": 15.0,
+        "S2": 7.5,
+        "F1": 11.25
+      },
+      "slow_delta_nc_cm2": -7.5,
+      "fast_delta_nc_cm2": 3.75,
+      "interaction_nc_cm2": 11.25,
+      "reduces_both": false
+    },
+    {
+      "start_ms": 3,
+      "end_ms": 7,
+      "charge_nc_cm2": {
+        "F2": 12.0,
+        "S1": 12.0,
+        "S2": 6.0,
+        "F1": 9.0
+      },
+      "slow_delta_nc_cm2": -6.0,
+      "fast_delta_nc_cm2": 3.0,
+      "interaction_nc_cm2": 9.0,
+      "reduces_both": false
+    }
+  ],
+  "sign_robust": true,
+  "excluded_ids": [
+    "F3",
+    "S3"
+  ]
+}

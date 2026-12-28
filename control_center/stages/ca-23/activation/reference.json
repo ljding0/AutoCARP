@@ -1,0 +1,45 @@
+{
+  "thresholds": [
+    {
+      "threshold_mv": -10,
+      "arrival_ms": [
+        7.0,
+        10.0,
+        null
+      ],
+      "delay_ms": 3.0,
+      "speed_m_per_s": 4.0,
+      "direction": "A_to_B"
+    },
+    {
+      "threshold_mv": 0,
+      "arrival_ms": [
+        7.5,
+        11.5,
+        null
+      ],
+      "delay_ms": 4.0,
+      "speed_m_per_s": 3.0,
+      "direction": "A_to_B"
+    },
+    {
+      "threshold_mv": 10,
+      "arrival_ms": [
+        8.0,
+        13.333333333333334,
+        null
+      ],
+      "delay_ms": 5.333333333333333,
+      "speed_m_per_s": 2.25,
+      "direction": "A_to_B"
+    }
+  ],
+  "phie_midpoints_ms": [
+    14.0,
+    9.5
+  ],
+  "phie_direction": "B_to_A",
+  "vm_robust": true,
+  "both_support_a_to_b": false,
+  "all_sites_at_zero": false
+}
