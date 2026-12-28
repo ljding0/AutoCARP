@@ -21,7 +21,11 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 On 27 December 2026 the owner authorized plugin revisions and a matched rerun of the inspected CA-20 tasks. The [preregistration](evidence.md#ca-21-development-replication) fixes the comparison to the corrected original results. [View the planned design](index.html#ca21). [Public smoke](ca21-smoke.csv) and [integrity controls](ca21-controls.csv) are independently verified, unscored diagnostics. [Read the two protocol failures and resource caveats](evidence.md#ca-21-unscored-checks).
 
-**28 December 2026, 02:40 EST** · The manager launched [two scored queues](evidence.md#ca-21-scheduling-amendment). The schedule changed before scoring. All 240 slot definitions and limits match CA-20. No scored results are reported here.
+**28 December 2026, 02:40 EST** · The manager launched [two scored queues](evidence.md#ca-21-scheduling-amendment). The schedule changed before scoring. All 240 slot definitions and limits match CA-20. The independent review verified both receipt chains.
+
+**28 December 2026 · [Terminal analysis and downloads](ca21-results.md).** Tier 2 passed 19/60 native versus 25/60 AutoCARP. Tier 3 passed 26/60 versus 23/60. Human scientific and visual review remains pending. The builder uses `replication.py` and the two `ca21-tier*-attempts.csv` inputs to produce the separate pairs, tasks, arms and summary exports. Unprefixed tier files remain the historical results.
+
+[CA-22 Ana feasibility and directed pilots](ca22-ana.md) are separate off-score records.
 
 ## Dated decisions
 

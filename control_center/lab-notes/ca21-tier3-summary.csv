@@ -1,0 +1,7 @@
+group,model,pairs,native_only,autocarp_only,both,neither,net,delta_pp,native_only_with_timeout,autocarp_only_with_timeout,seconds_native_mean,seconds_autocarp_mean,seconds_usable,seconds_missing,seconds_mean_delta,seconds_median_delta,seconds_lower,seconds_tied,seconds_higher,tools_native_mean,tools_autocarp_mean,tools_usable,tools_missing,tools_mean_delta,tools_median_delta,tools_lower,tools_tied,tools_higher
+Primary,Mistral,12,0,0,10,2,0,0.0,0,0,77.377,102.113,10,0,24.736,15.733,2,0,8,25.5,29.2,10,0,3.7,2.5,1,1,8
+Primary,Glimmer,12,3,3,6,0,0,0.0,3,0,259.362,345.522,6,0,86.16,110.344,2,0,4,20.333,24.667,6,0,4.333,4.0,0,0,6
+Primary,GPT-OSS,12,2,0,2,8,-2,-16.67,1,0,219.856,232.524,2,0,12.667,12.667,0,0,2,26.5,26,2,0,-0.5,-0.5,1,1,0
+Primary,Gemma,12,1,0,0,11,-1,-8.33,1,0,,,0,0,,,0,0,0,,,0,0,,,0,0,0
+Primary,Nemotron,12,0,0,2,10,0,0.0,0,0,326.858,321.099,2,0,-5.759,-5.759,1,0,1,19.5,21,2,0,1.5,1.5,1,0,1
+Primary,All,60,6,3,20,31,-3,-5.0,5,0,171.168,210.075,20,0,38.907,16.745,5,0,15,23.45,26.7,20,0,3.25,2.5,3,2,15

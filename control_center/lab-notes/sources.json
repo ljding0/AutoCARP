@@ -3,6 +3,8 @@
   "lab-notes/ca20-smoke.csv": "8e6c046a0c54c98b59150e9e566418dcdc1e2f3d4fe932e1b611ac59cdb6a48d",
   "lab-notes/ca21-controls.csv": "cd8c13f22b3c319f3dc56d34fb4bc7774f088139b7326fda7f3e393899cfec4a",
   "lab-notes/ca21-smoke.csv": "6df6445fa5a8c82b33a629971d6594544c8cbe06d95092fc41a30a150c20bfec",
+  "lab-notes/ca21-tier2-attempts.csv": "bb1cfd6eb09d091c15d1cd19a9a8adbd78c4124c6c6fda4b9f8aefdd913e9ec2",
+  "lab-notes/ca21-tier3-attempts.csv": "3f448a82b9d53268ac94814dc60f7850a023fd1890bcf4337ecf21dd4031d665",
   "lab-notes/history.json": "bb062ebc3ab62b99395f73cee26eefc69881592c9254134e00bddf45cc34ed70",
   "lab-notes/tier2-attempts.csv": "36e22071e4ab7d6f7101e4d858e6c519a48eec46564f93194faa0f4009f9df84",
   "lab-notes/tier3-attempts.csv": "cfb7f71ee1553727e6129fb77360a5f51d287cbd11d4ad75e448d2d37fbac244",
@@ -47,6 +49,7 @@
   "stages/ca-19/tier1/pilot/pilot.json": "964b936337a07c5fa9547a0328a5e5e6020a08a1257043fc7f3b3212d5a16f25",
   "stages/ca-19/tier1/pilot/spark-plan.json": "fff3aca6e618d55586f36a7615d92d5dee4b0287c8288c6f1e91dbe568380af5",
   "stages/ca-19/time-budget/index.html": "c330d145b2d5886932186bde5e38dab0b22ba9c5bf2157441fb84be2a7330bcb",
+  "stages/ca-20/failures/attempts.csv": "2526d8cb314b21d0506ee14cda90cde0d6a7896b3b736c96874bdb3cdeefe4aa",
   "stages/ca-20/reference-summary.json": "d149f4681eac454332c24ddb49f5821ff2d45ba76ea03178151d55e797be394b",
   "stages/ca-20/spark-parity.json": "62003471e2aa2779930fa63cffb86f3fe640fef9e588a089604a013b49e3ece4"
 }
