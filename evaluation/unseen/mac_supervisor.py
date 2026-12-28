@@ -10,6 +10,10 @@ from evaluation.unseen.five_model import PHASES, binding, load, prefix, require
 
 
 def main():
+    detach("evaluation.unseen.five_model", binding)
+
+
+def detach(module, bind_release):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=PHASES)
     parser.add_argument("root", type=Path)
@@ -24,7 +28,7 @@ def main():
         plan["phase"] == args.phase and plan["inventory"]["platform"] == "darwin",
         "phase mismatch",
     )
-    binding(root, plan, args.release_sha256)
+    bind_release(root, plan, args.release_sha256)
     done = prefix(root, plan["slots"], args.release_sha256)
     require(
         len(done) < len(plan["slots"])
@@ -41,7 +45,7 @@ def main():
                 "-B",
                 "-u",
                 "-m",
-                "evaluation.unseen.five_model",
+                module,
                 args.phase,
                 str(root),
                 str(args.config.resolve(strict=True)),

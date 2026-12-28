@@ -258,6 +258,7 @@ def protected_paths(spec, references, arm, plugin):
                 stage / "runner-checks.json",
             ]
         )
+        protected.extend(Path(path) for path in spec.get("additional_denials", ()))
         if not all(p.is_file() for p in protected):
             raise ValueError("Missing Mac denial target")
     elif not all(p.resolve(strict=True).is_relative_to("/home") for p in protected):
