@@ -60,3 +60,24 @@ python3 -m evaluation.unseen.compare_reference "$OUT" --tracks smoke_public cont
 ```
 
 The comparison defaults to all 17 tasks. It checks the recorded build, tutorial revision, file digest, task inventory and exact JSON values against the published summary. It does not grade raw artifacts or agent behavior. See [the Mac and Spark evidence](../../docs/handoffs/ca20-replay.json). The Linux tests used a Git snapshot with the evaluator and plugin fixture source. Initial fixture setup lacked Git metadata and then the plugin source. Both were restored before the passing run.
+
+### CA-20 grading correction
+
+Use a separate Python 3.12 supervisor environment with the packages in
+`evaluation/unseen/supervisor-requirements.txt`. Run the commands below from
+the repository root in a separate checkout. The pinned campaign and its
+original reference tree must be available at their recorded paths.
+
+```sh
+python -m pip install -r evaluation/unseen/supervisor-requirements.txt
+python -B -m evaluation.unseen.replay_v2 /path/to/closed/runs/mac/phases/scored
+python control_center/stages/ca-20/failures/build.py --check
+```
+
+The first replay writes a new `runs/ca20-grader-v2/comparison.json` and refuses
+an existing output directory. It verifies the closed cohort and preserves
+unrelated checks. The last command needs only the public exports. See the
+[diagnostic comparison](../../control_center/stages/ca-20/failures/index.html).
+The original workflow check could not import pypdf. The original clamp check
+discarded valid data headers sharing a suffix with ionic label files.
+Repaired grading does not estimate the performance of a newer plugin.

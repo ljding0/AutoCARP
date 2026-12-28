@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoCARP · Why passes changed</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f6f1;color:#163b39;font:16px/1.5 system-ui;margin:auto;max-width:1080px;padding:3vw}a{color:#12655d;text-underline-offset:4px}nav{display:flex;gap:20px;flex-wrap:wrap;margin:16px 0}h1,h2,h3,p{margin:0 0 14px}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.04em;line-height:1.12}h2{letter-spacing:-.03em;line-height:1.15}section,header{background:white;border-radius:20px;margin:16px 0;padding:clamp(15px,3vw,32px);border:1px solid #d0e1db}header{background:#123d3b;color:white}header p{max-width:75ch;margin-bottom:0}small{font-size:13px;display:block;color:#486460}header small{color:#9de8cc;font-weight:bold;letter-spacing:.12em;margin-bottom:16px}button{border:1px solid #b2ceca;background:white;border-radius:8px;padding:10px 14px;color:#155851;font:inherit;cursor:pointer}button[aria-pressed=true]{background:#14695e;color:white}table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums;margin:12px 0 20px}th,td{border-bottom:1px solid #d6e3df;padding:11px 6px}td{white-space:nowrap}td b{color:#11685f}td em{font-style:normal;color:#a53b20}tfoot{font-weight:700;background:#eff7f4}.cols{display:grid;grid-template-columns:1fr 1fr;gap:22px}.note{background:#fff6e5;padding:15px;border-left:4px solid #ce9842}code{overflow-wrap:anywhere}li{margin-bottom:10px}.scroll{overflow:auto}@media(max-width:720px){.cols{grid-template-columns:1fr}th,td{font-size:13px;padding:8px 2px}button{font-size:13px;padding:8px}nav{gap:10px}td{white-space:normal}td span{display:block;color:#55726d;font-size:11px}}
+</style>
+<nav><a href="../../../index.html">Control center</a><a href="../index.html">Task guide</a><a href="../demo/index.html">Paired figures</a><a href="../../../lab-notes/index.html">Notebook</a></nav>
+<header><small>CA-20 · POST-RUN REVIEW</small><h1>What limited the gains on new tasks?</h1>
+<p>Pi often generated usable simulation output in both arms. Turning that output into the requested measurements, plots and reports within the deadline proved harder. Two grading defects also hid seven successful submissions.</p></header>
+<section><h2>Matched attempts by model</h2>
+<button aria-pressed="true" id="new">Corrected grading</button> <button aria-pressed="false" id="old">Original grading</button>
+<p id="status" aria-live="polite"></p>
+<small>Native Pi → Pi with AutoCARP available. The denominator is per arm and model. Trials repeat within each task.</small>
+<table><thead><tr><th>Model</th><th>Tier 1<small>of 54</small></th><th>Tier 2<small>of 12</small></th><th>Tier 3<small>of 12</small></th></tr></thead><tbody id="models"></tbody><tfoot id="totals"></tfoot></table>
+<p>Gemma and Glimmer accounted for 57 of the 66 extra Tier 1 passes. Gemma had 18 timeouts in each new tier across both arms. Glimmer already passed all 12 Tier 3 attempts without the plugin. The earlier gains had little room to repeat on Glimmer’s Tier 3 tasks.</p>
+<p class="note">The corrected view rechecks 40 saved submissions. No agent reruns, clock changes or new plugin results. The original plugin and published reference data remain fixed. Human scientific and visual review is pending. Tier 1 used familiar tasks on Spark. Tiers 2 and 3 ran on the MacBook. Task and host effects cannot be separated here.</p></section>
+<section><h2>Where attempts fell short</h2>
+<p>Each row starts with 60 attempts. A failure appears once, under the first unmet requirement in the order shown. This is a diagnostic breakdown of the corrected checks, independent of the toggle above.</p>
+<div class="scroll"><table><thead><tr><th>Tier · arm</th><th>Raw evidence</th><th>Answer missing or unreadable</th><th>Measurement</th><th>Plot</th><th>Report</th><th>Finish only</th><th>Pass</th></tr></thead><tbody>
+<tr><th>2 · Native</th><td>15</td><td>12</td><td>4</td><td>3</td><td>2</td><td>2</td><td>22</td></tr>
+<tr><th>2 · AutoCARP</th><td>14</td><td>10</td><td>6</td><td>2</td><td>0</td><td>2</td><td>26</td></tr>
+<tr><th>3 · Native</th><td>5</td><td>10</td><td>10</td><td>5</td><td>0</td><td>2</td><td>28</td></tr>
+<tr><th>3 · AutoCARP</th><td>7</td><td>8</td><td>4</td><td>8</td><td>0</td><td>4</td><td>29</td></tr></tbody></table></div>
+<small>Raw evidence includes protocol and file checks. Tier 2 includes ten supplied-data attempts per arm requiring no simulation. A missing file can fail several checks. See the CSV for overlapping failures.</small>
+<div class="cols"><article><h3>Tier 2 · 7 wins, 3 losses</h3><p>19 pairs passed both ways. Neither arm passed in 31. In the 10 pairs that differed, the losing arm hit the time limit eight times and ended incomplete twice.</p>
+<p>Glimmer’s two plugin losses on the two-probe task (081 and 092) both show a NumPy import failure during analysis. The agent tried manual processing and timed out. The traces cannot establish whether a working import alone would have changed the outcome.</p></article>
+<article><h3>Tier 3 · 5 wins, 4 losses</h3><p>24 pairs passed both ways. Neither arm passed in 27. In the nine differing pairs, six losses were timeouts. Two submissions placed plots in study subdirectories instead of the workspace root. One used a different peak window.</p>
+<p>These six tasks extend beyond the five-study catalog. Nemotron gained four passes but had no recorded plugin tool calls or skill reads in its 12 treatment attempts. Those wins cannot be attributed to tool execution.</p></article></div>
+<h3>Time and tool use</h3>
+<p>29 of 44 Tier 2 timeouts and 36 of 37 Tier 3 timeouts passed the raw check. Excluding supplied data leaves 17 Tier 2 timeouts with verified simulation evidence. Ten attempts across the two tiers failed only because the agent did not finish. Timeout counts overlap the table above.</p>
+<p>In the original pairs where both arms passed, Pi with AutoCARP made more tool calls in 12/17 Tier 2 pairs and 17/23 Tier 3 pairs. This selected subset illustrates overhead and cannot establish its cause. Incomplete usage records preclude a full token cost comparison.</p></section>
+<section><h2>What the audit found</h2>
+<ol><li><strong>PDF inspection was unavailable.</strong> The grader lacked <code>pypdf</code> for all 20 workflow submissions. With the dependency restored, seven reports passed inspection. Six cleared every check. Slot 118 still failed other requirements.</li>
+<li><strong>A valid raw filename was filtered out.</strong> Slot 232 used a voltage-clamp output prefix ending in <code>_trace</code>. The corrected check distinguishes the data header from ionic labels by content. The original arrays and plot passed. <a href="../demo/index.html">See the original curves</a>.</li>
+<li><strong>Plugin execution was unreliable.</strong> Of 398 AutoCARP MCP tool events, Pi flagged 48 failures and 139 additional replies carried <code>ok=false</code>. A Python 3.14 scientific subprocess imported packages built for Python 3.12. A successful tool transport did not guarantee a working analysis.</li>
+<li><strong>Some instructions were ambiguous.</strong> Future versions should specify the first sample as the pacing time origin, the peak voltage window and the literal report role <code>figure</code>. The saved scores retain the original rules, including report failures 059 and 070.</li></ol>
+<nav><a href="attempts.csv">240 diagnostic records</a><a href="replay.csv">40 rechecked records</a><a href="../../../lab-notes/evidence.md">Evidence notes</a></nav>
+<small>Reproduce the model counts and diagnostic records with Python 3 using build.py --check in this folder. The replay changes only selected checks. Earlier trial IDs and saved outputs remain unchanged.</small></section>
+<script src="counts.js"></script>
+<script>
+const names=['Mistral 5 Flash','GPT-OSS 120B','Gemma 4 31B','Muse Glimmer 1.5','Nemotron 3.5 Super VL'];
+function render(corrected){
+ const pick=corrected?[0,3,4]:[0,1,2], totals=pick.map(()=>[0,0]);
+ const cells=values=>values.map(([n,a])=>'<td>'+n+' → '+(parseFloat(a)<parseFloat(n)?'<em>'+a+'</em>':'<b>'+a+'</b>')+'</td>').join('');
+ document.querySelector('#models').innerHTML=Object.values(counts).map((row,i)=>{
+ let vals=pick.map((j,k)=>{totals[k][0]+=row[j][0];totals[k][1]+=row[j][1];return row[j]});
+ return '<tr><th>'+names[i]+'</th>'+cells(vals)+'</tr>'}).join('');
+ document.querySelector('#totals').innerHTML='<tr><th>All models</th>'+cells(totals)+'</tr><tr><th>Pass rate</th>'+cells(totals.map(([n,a],i)=>[n,a].map(v=>(100*v/(i?60:270)).toFixed(1)+'%')))+'</tr>';
+ document.querySelector('#new').setAttribute('aria-pressed',corrected);
+ document.querySelector('#old').setAttribute('aria-pressed',!corrected);
+ document.querySelector('#status').textContent=corrected?'Saved outputs rechecked · 7 newly accepted':'Original frozen verdicts · includes two grader defects';
+}
+document.querySelector('#new').onclick=()=>render(true);document.querySelector('#old').onclick=()=>render(false);render(true)
+</script></html>

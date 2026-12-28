@@ -29,8 +29,8 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <header>
 <b>AutoCARP &nbsp; / &nbsp; CA-20 &nbsp; / &nbsp; Mac scored trials</b>
 <h1>Two matched trials</h1>
-<p>Each pair compares native Pi with Pi using AutoCARP on the same task, model and trial. Both use Nemotron 3.5 Super VL 120B NVFP4. Select a figure to open the original PNG.</p>
-<p><strong>Illustrative only.</strong> We selected one pair per tier with opposite outcomes and both figures available. These examples cannot estimate either arm’s overall success rate.</p>
+<p>Each pair compares native Pi with Pi with AutoCARP available on the same task, model and trial. Both use Nemotron 3.5 Super VL 120B NVFP4. Select a figure to open the original PNG.</p>
+<p><strong>Illustrative only.</strong> These pairs had opposite outcomes in the original grading. The corrected voltage-clamp checks accept both submissions. These examples cannot estimate either arm’s overall success rate.</p>
 </header>
 <main>
 <section>
@@ -55,7 +55,7 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <b>Tier 3 &nbsp; · &nbsp; Trial 2 &nbsp; · &nbsp; 360 seconds per arm</b>
 <h2>Voltage-clamp current–voltage curve</h2>
 <small><code>t3-voltage-clamp-iv</code></small>
-<p>Both curves reach their minimum at −20 mV. Despite the visual similarity, the AutoCARP submission failed checks on the raw measurements, protocol arrays and plotted data.</p>
+<p>Both curves reach their minimum at −20 mV. The original grader excluded a valid data header ending in <code>_trace_header.txt</code>. After checking its contents, the corrected grader verified the arrays, measurements and plot. <a href="../failures/index.html">See the failure analysis</a>.</p>
 <div class="pair">
 <figure>
 <h3>Native Pi <span>Accepted</span></h3>
@@ -63,9 +63,9 @@ code{font-size:.92em;overflow-wrap:anywhere}
 <figcaption><small>Slot 233</small><br>All checks passed.</figcaption>
 </figure>
 <figure>
-<h3>Pi + AutoCARP <span class="fail">Failed</span></h3>
+<h3>Pi + AutoCARP <span>Accepted on recheck</span></h3>
 <a href="assets/slot-232.png"><img width="640" height="480" src="assets/slot-232.png" alt="AutoCARP blue curve of peak inward current against four clamp voltages."></a>
-<figcaption><small>Slot 232</small><br>Failed checks &mdash; <code>independent_raw_science</code>, <code>raw_protocol_arrays</code>, <code>plot_clock_and_values</code></figcaption>
+<figcaption><small>Slot 232</small><br>Corrected checks &mdash; <code>independent_raw_science</code>, <code>raw_protocol_arrays</code>, <code>plot_clock_and_values</code></figcaption>
 </figure>
 </div>
 </section>

@@ -604,7 +604,7 @@ globalThis.autocarpRoadmap = {
       "title": "Evaluate 30 cardiac simulation tasks across three tiers",
       "status": "in_progress",
       "area": "Held-out Tier 2/Tier 3 tasks, independent raw graders, isolation probes and adoption telemetry",
-      "summary": "All 240 scored attempts verified on MacBook. Tier 2 native 20/60 and AutoCARP 22/60. Tier 3 tied at 28/60. Separate smoke and controls finished. Automated verdicts await human scientific and visual review. Spark Linux containment remained blocked.",
+      "summary": "780 attempts completed across five models. Independent grading replay of 40 saved submissions recovered seven passes. Tier 2 native 22/60 and AutoCARP 26/60. Tier 3 native 28/60 and AutoCARP 29/60. Original grades preserved. Human review pending.",
       "depends_on": [
         "CA-17"
       ],
@@ -615,6 +615,7 @@ globalThis.autocarpRoadmap = {
         "Publish an inspectable CA-20 stage page with real reference figures and structured observational adoption telemetry; verify Spark aarch64 reference parity and Linux Landlock probes before any scored cohort launch."
       ],
       "evidence": [
+        "December 27. Grader repair 53b2073 and independent replay agreed on every check for 40 workflows and clamps. No new agent attempts. See stages/ca-20/failures/index.html and replay.csv for model comparisons, failures and receipt IDs.",
         "December 27. Independent and manager audits verified all 240 chained receipts, nine release bindings, isolation, inputs, timing and cleanup. Completion c3c4a38b1bdfb9f17d199756c228098480114cf4cd00d8abb00fe9731426b57c. See stages/ca-20/index.html#results and lab-notes/evidence.md. All 81 timeouts, 53 mismatches and eight incomplete attempts retained.",
         "December 26. Mac candidate 2020c29 uses an isolated single-rank MPICH 5.0.0 build. Both arms reproduced the initial cell and tissue outputs. The 20-slot smoke plan is separate from the 30 controls and 240 scored attempts. See docs/handoffs/ca20-five-model.md.",
         "December 26. After the Spark retry failed, the owner selected MacBook execution for both arms. All five profile hashes and model listings matched. The Mac reference review verified 814 files and all 17 expected records. A fresh workflow replay preserved the originals. See control_center/lab-notes/evidence.md for host differences and reporting limits.",

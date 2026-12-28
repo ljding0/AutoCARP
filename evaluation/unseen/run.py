@@ -161,7 +161,7 @@ def run_cohort(
     from evaluation.multimodel.models import selection, check_model, host_command
     from evaluation.reliability.metrics import event_usage, compare
     from evaluation.remote.campaign import runtime_identity
-    from evaluation.unseen.verify import grade
+    from evaluation.unseen.verify import grade, grading_ready
     import sys
     if sys.platform=='darwin':
         from evaluation.unseen.mac import isolated,cleanup
@@ -171,6 +171,8 @@ def run_cohort(
 
     if spec.get('strict_isolation') is not True:
         raise ValueError('Live Pi requires the strict Linux or Mac execution boundary')
+    if any(t['kind'] == 'equilibration-workflow' for t in tasks):
+        grading_ready()
     out_root = Path(root).resolve()
     out_root.mkdir(parents=True, exist_ok=False)
     repo_root = Path(__file__).resolve().parents[2]

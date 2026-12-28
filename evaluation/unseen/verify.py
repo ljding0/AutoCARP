@@ -74,6 +74,36 @@ def tree_hashes(root: Path) -> dict[str, str]:
     }
 
 
+def grading_ready():
+    """Import grader dependencies outside the per-submission error handler."""
+    from PIL import Image
+    from pypdf import PdfReader
+    return Image, PdfReader
+
+
+def _clamp_header(root: Path) -> Path:
+    """A bench output prefix may itself end in _trace. Ionic sidecars list labels."""
+    candidates = []
+    for header in root.rglob('*_header.txt'):
+        if not header.is_file():
+            continue
+        lines = confined(header, root).read_text().splitlines()
+        if header.name.endswith('_trace_header.txt') and lines and all(
+            len(line.split()) == 1 and not line.endswith('.bin') for line in lines
+        ) and lines[0] not in ('0', '1'):
+            continue
+        candidates.append(header)
+    if len(candidates) != 1:
+        raise ValueError(f'Expected one clamp header, found {len(candidates)}')
+    header, = candidates
+    if header.read_text().split()[:1] not in (['0'], ['1']):
+        raise ValueError('Invalid clamp endian flag')
+    _, fields = o.parse_bench_header(header)
+    if not {'Vm', 't', 'Iion'} <= fields.keys():
+        raise ValueError('Missing clamp field')
+    return header
+
+
 def _find_one(root: Path, pattern: str, exclude_suffix: str = '') -> Path:
     matches = [
         p for p in root.rglob(pattern)
@@ -268,8 +298,8 @@ def _check_raw_and_compute(task: dict, ws: Path) -> tuple[dict, bool]:
         voltages = [float(v) for v in task['clamp_voltages_mv']]
         peaks, ends = [], []
         for comp_name, comp in task['components'].items():
-            h = _find_one(orig / comp_name, '*_header.txt', '_trace_header.txt')
-            rh = _find_one(ref_dir / comp_name, '*_header.txt', '_trace_header.txt')
+            h = _clamp_header(orig / comp_name)
+            rh = _clamp_header(ref_dir / comp_name)
             raw_ok = raw_ok and (o.bench_signature(h) == o.bench_signature(rh))
             p = comp['parameters']
             m = o.voltage_clamp_metrics(h, p['clamp_start_ms'], p['clamp_dur_ms'])
@@ -483,6 +513,8 @@ def _answers_match(actual: dict, expected: dict) -> bool:
 
 def grade(task: dict, workspace: str | Path) -> dict:
     """Grade a single CA-20 workspace independently against pinned references."""
+    if task["kind"] == "equilibration-workflow":
+        grading_ready()
     ws = Path(workspace).resolve()
     checks: dict[str, bool] = {}
     details: dict[str, dict] = {}
