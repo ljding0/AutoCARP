@@ -637,7 +637,7 @@
       "title": "Test routing, native fallback and artifact checks",
       "status": "in_progress",
       "area": "Plugin reliability and development replication",
-      "summary": "December 28. The 20 public smoke checks finished with 4/10 accepted in each arm and six timeouts each. The 30 integrity controls launched at 01:20 EST. No new scored results yet.",
+      "summary": "December 28, 02:40 EST. Both scored queues launched on the Mac. The five models have 120 attempts per tier with unchanged budgets. Tier 3 starts after Tier 2. Concurrent load can affect timing relative to CA-20. Unscored controls passed 10/15 native and 11/15 with AutoCARP. Smoke passed 4/10 each.",
       "depends_on": [
         "CA-17"
       ],
