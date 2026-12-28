@@ -17,6 +17,10 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 | [Source manifest](sources.json) | SHA-256 of each indexed source file, with paths relative to control_center |
 | [Frozen comparison](../stages/ca-19/tier1/comparison.json) | Published arm summaries, trial outcomes and source summary digests. Only the five completed cohorts enter the tables. |
 
+## CA-21 · Preregistered development replication
+
+On 27 December 2026 the owner authorized plugin revisions and a matched rerun of the inspected CA-20 tasks. The [preregistration](evidence.md#ca-21-development-replication) fixes the comparison to the corrected original results. [View the planned design](index.html#ca21). No CA-21 outcomes are available.
+
 ## Dated decisions
 
 - **2026-12-24** · The shared Nemotron run stopped after 35 attempts. Keep it and the four pilot runs outside the five-model comparison. Use a fresh dedicated Spark cohort.
