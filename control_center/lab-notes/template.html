@@ -19,11 +19,15 @@ thead th{color:#42665e}tfoot,.up{background:#d9eee3;color:#104f3a}.down{backgrou
 tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid #8da69d;border-radius:8px;padding:10px;display:block;width:min(100%,520px);margin:6px 0}
 @media(max-width:720px){.grid{grid-template-columns:1fr}nav{gap:10px}table{font-size:13px}th:first-child{white-space:normal;min-width:132px;max-width:150px;overflow-wrap:break-word}}
 @media print{.search{display:none}article[hidden]{display:block}body{background:white;font-size:11pt}main{width:100%}nav{display:none}.wrap{overflow:visible}table{font-size:8pt;white-space:normal}th,td{padding:4px}article,tr{break-inside:avoid}h2,h3{break-after:avoid}.grid{display:block}article{margin:10px 0}}
+.erratum{margin:18px 0;padding:14px 18px;background:#fff0d6;border-left:5px solid #99500a;color:#512d0b}
+.erratum p:last-child{margin-bottom:0}
 </style></head>
 <body><main>
 <header><a href="../index.html#evaluation">← AutoCARP control center</a><small>LAB NOTES / 27 DEC 2026</small></header>
 <h1>Experiment notebook</h1>
 <p class="lead">Does AutoCARP help Pi complete cardiac simulations and analyses? We paired each model, task and trial with and without the plugin.</p>
+<aside class="erratum"><strong>CA-20 grading erratum · 27 December 2026</strong>
+<p>All 20 Tier 2 workflow report checks stopped before inspection because the grader lacked <code>pypdf</code>. Eight outcomes remain unknown, four per arm. The tables preserve the frozen verdicts. No passes were imputed. <a href="#report-check">Affected slots</a> · <a href="#tier3-caveats">Tier 3 caveats</a> · <a href="../stages/ca-20/failures/index.html">Failure analysis</a></p></aside>
 <nav><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tier 2</a><a href="#tier3">Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
 <section id="tier1"><small>01 / PRIMARY COMPARISON · FAMILIAR TASKS</small>
 <h2>66 more accepted attempts across 270 pairs</h2>
@@ -47,9 +51,13 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 </section>
 <section id="next"><small>04 / SCORED TASKS · 27 DEC 2026</small>
 <h2>Tier 2 · In-scope tasks</h2>
+<aside id="report-check" class="erratum"><strong>Report inspection unavailable in all 20 workflow attempts</strong>
+<p>The import at <a href="../../evaluation/unseen/verify.py#L421">verify.py line 421</a> failed before any report was inspected. This was the only failed check for AutoCARP slots 010, 023, 082, 095 and native slots 011, 059, 070, 094. Their corrected outcomes are unknown. The other 12 had additional failures.</p>
+<p>These are the original automated counts. A separate replay of saved attempts awaits independent verification.</p></aside>
 <p class="lead">Native Pi passed 20/60 and Pi with AutoCARP passed 22/60. Five pairs passed only with AutoCARP and three only with native Pi.</p>
 <p>Each tier has six tasks, five models and two matched trials per arm. These are descriptive automated verdicts. Human scientific and visual review is pending. Keep the tiers separate and exclude smoke and controls.</p>
 $tier2
+<p>The independent raw-science check passed in 45/60 native and 46/60 AutoCARP attempts, including ten supplied-data attempts per arm. It passed in 29/44 timeouts. In all eight pairs where only one arm passed, the other arm timed out.</p>
 <p>AutoCARP recorded 33 primary uses, six fallbacks after errors and 21 bypasses. The two net additional passes came from Mistral and GPT-OSS, one each.</p>
 <p class="muted">Actor time includes failures. Coverage counts attempts with complete event usage. Reported tokens cover those attempts only. Uneven coverage and extra requests preclude total cost comparisons.</p>
 </section>
@@ -57,6 +65,9 @@ $tier2
 <h2>Tier 3 · Out-of-catalog tasks</h2>
 <p class="lead">Both arms passed 28/60. They passed different attempts in ten pairs. Nemotron gained three passes with AutoCARP, while Gemma lost two and Glimmer and GPT-OSS each lost one. Mistral gained one.</p>
 $tier3
+<p>The raw-science check passed in 55/60 native and 52/60 AutoCARP attempts, including 36/37 timeouts across the two arms. The losing arm timed out in six of ten discordant pairs.</p>
+<aside id="tier3-caveats" class="erratum"><strong>Two discordant pairs need separate interpretation</strong>
+<p>In slot 232 the grader excluded permitted <code>_trace_header.txt</code> filenames. In slot 133 the prompt did not specify whether peak voltage referred to the whole trace or the final beat. Both original failures stand in this table. <a href="evidence.md#grading-erratum">Evidence and replay status</a></p></aside>
 <p>Of 19 accepted attempts labeled clean fallback, seven lacked a plugin-use signal. Eight accepted attempts carried the label <code>plugin_only_failed</code>. Use the frozen verdict for acceptance. Behavior labels alone cannot establish how the plugin affected performance.</p>
 <p>Complete-case token counts exclude missing usage. Human review is pending. Published references may have been seen before scoring, and some tasks share an ambiguous pacing origin. <a href="evidence.md#scored-results">Read the audit and interpretation limits</a></p>
 </section>

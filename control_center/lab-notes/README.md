@@ -1,5 +1,7 @@
 # AutoCARP lab notebook
 
+> **CA-20 grading erratum · 27 December 2026** — Missing `pypdf` blocked all 20 workflow report checks before inspection. Eight outcomes are unknown. Two Tier 3 discordances also have grading caveats. [Affected attempts and replay status](evidence.md#grading-erratum) · [Manager analysis](../stages/ca-20/failures/index.html). Frozen exports are unchanged.
+
 Open [the notebook](index.html) locally or from the [control center](http://127.0.0.1:8765/lab-notes/). This folder is the research record for the paper. Stage folders remain the source of experimental evidence.
 
 | File | Unit of observation |
@@ -28,6 +30,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 - **2026-12-26** · [Integrity controls completed](evidence.md#integrity-controls). Native Pi passed 12/15 and Pi with AutoCARP passed 11/15. All 30 receipts were verified. Keep these results separate from smoke and scientific outcomes. At control completion the scored plan awaited independent review.
 - **2026-12-26, 14:07 EST** · The [scored supervisor launched](evidence.md#scored-supervisor-launch) with 120 planned attempts per tier.
 - **2026-12-27** · [Independent terminal review](evidence.md#scored-results) verified the frozen scored ledger. Tier 2 acceptance was 20/60 native and 22/60 with AutoCARP. Tier 3 was 28/60 in each arm. Preserve all failures and report tiers separately. Human scientific and visual review remains pending.
+- **2026-12-27** · Preserve the original ledger. Record any corrected evaluation of saved attempts separately after independent verification. No regrading or imputation in this update.
 
 The sanitized attempt files are frozen inputs to `build.py`. It validates their digests and regenerates paired verdicts, model resources, the offline page and source manifest. Use [the field definitions](evidence.md#reading-the-scored-exports) before interpreting usage or adoption.
 
