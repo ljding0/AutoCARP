@@ -481,6 +481,9 @@ def main():
     mode.add_argument("--freeze", action="store_true")
     mode.add_argument("--release-sha256")
     args = parser.parse_args()
+    from evaluation.unseen.verify import grading_ready
+
+    grading_ready()
     os.umask(0o077)
     root = args.root.resolve()
     config = load(args.config)
