@@ -15,6 +15,7 @@ from pathlib import Path, PurePosixPath
 import re
 import shutil
 import subprocess
+from autocarp._worker import worker_command
 import sys
 import tempfile
 
@@ -302,9 +303,7 @@ def _renderer_python():
 
 
 def _render(payload_path, output_dir):
-    package_parent = str(Path(__file__).resolve().parent.parent)
-    env = {**os.environ, "PYTHONPATH": os.pathsep.join((package_parent, os.environ.get("PYTHONPATH", "")))}
-    command = [_renderer_python(), "-m", "autocarp.report_document", str(payload_path), str(output_dir)]
+    command, env = worker_command(_renderer_python(), "report_document", str(payload_path), str(output_dir))
     try:
         result = subprocess.run(command, env=env, text=True, capture_output=True, timeout=60, shell=False)
     except subprocess.TimeoutExpired as error:

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+from autocarp._worker import worker_command
 import sys
 import time
 import uuid
@@ -89,10 +90,9 @@ def start(root,data,timeout_s,retry,budget_s):
     job_id=uuid.uuid4().hex;directory=_directory(root,job_id);directory.mkdir(parents=True,exist_ok=False)
     state={'schema_version':1,'job_id':job_id,'state':'queued','revision':0,'phase':None,'completed_steps':0,'total_steps':3*len(data['components']),
            'created_unix':time.time(),'plan_sha256':data['plan_sha256'],'timeout_s':timeout_s,'retry':retry,'budget_s':budget_s,'pid':None,
-           'source_files':{name:fingerprint(Path(__file__).with_name(name))['sha256'] for name in ('workflow_jobs.py','workflows.py','workflow_facts.py','studies.py','organ.py','science.py','study_visuals.py','plotting.py','study_evidence.py','workflow_reports.py')}}
+           'source_files':{name:fingerprint(Path(__file__).with_name(name))['sha256'] for name in ('_worker.py','workflow_jobs.py','workflows.py','workflow_facts.py','studies.py','organ.py','science.py','study_visuals.py','plotting.py','study_evidence.py','workflow_reports.py')}}
     write_json(directory/'status.json',state);write_json(Path(root)/'workflow-job.json',{'job_id':job_id})
-    env={**os.environ,'PYTHONPATH':os.pathsep.join((str(Path(__file__).resolve().parent.parent),os.environ.get('PYTHONPATH','')))}
-    command=[sys.executable,'-m','autocarp.workflow_jobs',str(root),job_id]
+    command,env=worker_command(sys.executable,'workflow_jobs',str(root),job_id)
     try:
         with (directory/'stdout.log').open('wb') as stdout,(directory/'stderr.log').open('wb') as stderr:
             process=subprocess.Popen(command,cwd=root,env=env,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,start_new_session=True,close_fds=True)
