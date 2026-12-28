@@ -615,6 +615,7 @@ globalThis.autocarpRoadmap = {
         "Publish an inspectable CA-20 stage page with real reference figures and structured observational adoption telemetry; verify Spark aarch64 reference parity and Linux Landlock probes before any scored cohort launch."
       ],
       "evidence": [
+        "December 27. Runtime repair 6e23e27 isolates plugin and scientific packages. The clean wheel reproduced 30/30 supplied trace samples. See stages/ca-20/failures/index.html#runtime. The control center lists corrected by-model counts for all three tiers. No post-repair agent pass rate is claimed.",
         "December 27. Grader repair 53b2073 and independent replay agreed on every check for 40 workflows and clamps. No new agent attempts. See stages/ca-20/failures/index.html and replay.csv for model comparisons, failures and receipt IDs.",
         "December 27. Independent and manager audits verified all 240 chained receipts, nine release bindings, isolation, inputs, timing and cleanup. Completion c3c4a38b1bdfb9f17d199756c228098480114cf4cd00d8abb00fe9731426b57c. See stages/ca-20/index.html#results and lab-notes/evidence.md. All 81 timeouts, 53 mismatches and eight incomplete attempts retained.",
         "December 26. Mac candidate 2020c29 uses an isolated single-rank MPICH 5.0.0 build. Both arms reproduced the initial cell and tissue outputs. The 20-slot smoke plan is separate from the 30 controls and 240 scored attempts. See docs/handoffs/ca20-five-model.md.",

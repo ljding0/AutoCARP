@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import subprocess
+from autocarp._worker import worker_command
 
 from autocarp import science
 from autocarp.studies import run_study,replay_study,catalog,CATALOG
@@ -43,8 +44,8 @@ def analyze_output(operation,path,options=None):
     if operation in ('plot-restitution','plot-cv','plot-activation','animate'):
         python=os.environ.get('AUTOCARP_CARPUTILS_PYTHON')
         if not python:raise science.ScienceError('Configure AUTOCARP_CARPUTILS_PYTHON for scientific visualization')
-        env={**os.environ,'PYTHONPATH':os.pathsep.join((str(Path(__file__).resolve().parent.parent),os.environ.get('PYTHONPATH','')))}
-        completed=subprocess.run([python,'-m','autocarp.study_visuals',operation,str(path),json.dumps(opts,allow_nan=False)],env=env,text=True,capture_output=True,timeout=120)
+        command,env=worker_command(python,'study_visuals',operation,str(path),json.dumps(opts,allow_nan=False))
+        completed=subprocess.run(command,env=env,text=True,capture_output=True,timeout=120)
         if completed.returncode:raise science.ScienceError(completed.stderr[-2000:])
         result=json.loads(completed.stdout)
         result.pop('selected_node_ids',None)
@@ -52,8 +53,7 @@ def analyze_output(operation,path,options=None):
     if operation=='plot':
         python=os.environ.get('AUTOCARP_CARPUTILS_PYTHON')
         if not python:raise science.ScienceError('Configure AUTOCARP_CARPUTILS_PYTHON for matplotlib plotting')
-        env={**os.environ,'PYTHONPATH':os.pathsep.join((str(Path(__file__).resolve().parent.parent),os.environ.get('PYTHONPATH','')))}
-        command=[python,'-m','autocarp.plotting',str(path),str(opts['output_prefix']),'--node',str(opts.get('node',0)),'--quantity',opts.get('quantity','Vm')]
+        command,env=worker_command(python,'plotting',str(path),str(opts['output_prefix']),'--node',str(opts.get('node',0)),'--quantity',opts.get('quantity','Vm'))
         result=subprocess.run(command,env=env,text=True,capture_output=True,timeout=60)
         if result.returncode:raise science.ScienceError(result.stderr[-2000:])
         return json.loads(result.stdout)
