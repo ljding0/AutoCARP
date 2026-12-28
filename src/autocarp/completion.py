@@ -152,8 +152,25 @@ def _delivery_request(root, options, output, component, recording, completed=Non
     return options
 
 
-def complete_study(workspace,study_id=None,parameters=None,component_id=None,recording_path=None,output='completion.json',wait_s=20,timeout_s=900,budget_s=3600,delivery_options=None):
+def complete_study(workspace,study_id=None,parameters=None,component_id=None,recording_path=None,output='completion.json',wait_s=20,timeout_s=900,budget_s=3600,delivery_options=None,required_parameters=None):
     """Complete science, then optionally publish named files using existing delivery."""
+    from autocarp.protocol_guard import require_explicit
+    require_explicit(parameters, required_parameters)
+    result = _complete_with_delivery(workspace,study_id,parameters,component_id,recording_path,output,wait_s,timeout_s,budget_s,delivery_options)
+    if required_parameters is not None:
+        for key in ('next_action','completion_action'):
+            action=result.get(key) or {}
+            if action.get('tool')=='complete_study':
+                action['arguments']['required_parameters']=required_parameters
+    if study_id is not None:
+        from autocarp.study_contract import resolve_parameters
+        resolved=resolve_parameters(study_id,parameters)
+        result['protocol']={'configured':resolved,'defaulted':sorted(resolved.keys()-(parameters or {}).keys()),
+                            'scope':'Managed parameters only. Other tutorial settings are not independently verified.'}
+    return result
+
+
+def _complete_with_delivery(workspace,study_id,parameters,component_id,recording_path,output,wait_s,timeout_s,budget_s,delivery_options):
     if delivery_options is None:
         return _complete_study(workspace,study_id,parameters,component_id,recording_path,output,wait_s,timeout_s,budget_s)
     root = workspace_path(workspace)

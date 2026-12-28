@@ -99,12 +99,14 @@ def _create(root, plan, dry_run=False):
     components = []
     by_id = {}
     for raw in plan['components']:
-        if not isinstance(raw, dict) or set(raw) - {'id', 'study_id', 'parameters', 'initial_state_from', 'acceptance'}:
+        if not isinstance(raw, dict) or set(raw) - {'id', 'study_id', 'parameters', 'required_parameters', 'initial_state_from', 'acceptance'}:
             raise ScienceError('Invalid component fields')
         name = raw.get('id', '')
         if not isinstance(name, str) or not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]{0,47}', name) or name in by_id:
             raise ScienceError('Component IDs must be unique simple names')
         sid = raw.get('study_id')
+        from autocarp.protocol_guard import require_explicit
+        require_explicit(raw.get('parameters'), raw.get('required_parameters'))
         params = resolve_parameters(sid, raw.get('parameters'))
         dependency = raw.get('initial_state_from')
         if dependency is not None:

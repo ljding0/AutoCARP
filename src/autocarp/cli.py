@@ -177,6 +177,10 @@ def main(argv: list[str] | None = None) -> int:
     route = commands.add_parser("route", help="Check study support without running a simulation")
     route.add_argument("study_id", nargs="?")
     route.add_argument("--parameters", type=json.loads)
+    route.add_argument("--required-parameters", type=json.loads)
+    state = commands.add_parser("inspect-state", help="Compare a saved state with a target model without simulation")
+    state.add_argument("state_path", type=Path)
+    state.add_argument("target_model")
     route.add_argument("--workflow", action="store_true")
     route.add_argument("--recording", action="store_true")
     check = commands.add_parser("check-artifacts", help="Validate requested files before delivery")
@@ -185,7 +189,8 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("--field", action="append")
     check.add_argument("--figure", action="append")
     check.add_argument("--report")
-    for sub in (route, check):
+    check.add_argument("--no-execution",action="store_true")
+    for sub in (route, check, state):
         sub.add_argument("--json", action="store_true", default=True)
 
     doctor_parser = commands.add_parser("doctor", help="Detect local simulator dependencies")
@@ -230,17 +235,20 @@ def main(argv: list[str] | None = None) -> int:
     add_analyze_parser(commands)
     args = parser.parse_args(argv)
 
-    if args.command in {"route", "check-artifacts"}:
+    if args.command in {"route", "check-artifacts", "inspect-state"}:
         from autocarp.submission import check_artifacts, route_study
         try:
             if args.command == "route":
-                result = route_study(args.study_id, args.parameters, args.workflow, args.recording)
+                result = route_study(args.study_id, args.parameters, args.workflow, args.recording, args.required_parameters)
+            elif args.command == "inspect-state":
+                from autocarp.protocol_guard import inspect_state
+                result = inspect_state(args.state_path.absolute(), args.target_model)
             else:
-                result = check_artifacts(args.workspace.absolute(), args.answer, args.field, args.figure, args.report)
+                result = check_artifacts(args.workspace.absolute(), args.answer, args.field, args.figure, args.report, args.no_execution)
         except Exception as error:
             return _error(args, error)
         print(json.dumps(result))
-        return 0 if result.get("ok", True) else 1
+        return 0 if result.get("ok", True) and result.get("model_matches",True) and result.get("route")!="blocked" else 1
 
     if args.command in {"complete", "complete-workflow", "science", "study", "study-replay", "studies", "report", "report-check", "workflow"}:
         from autocarp.science_api import run_command

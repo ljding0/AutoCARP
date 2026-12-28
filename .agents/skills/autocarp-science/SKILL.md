@@ -6,7 +6,20 @@ description: Run, replay, analyze or report openCARP cell pacing, APD restitutio
 # AutoCARP scientific workflow
 
 Read the request's models, protocols, component names and requested files before
-executing anything. Choose one route for the whole request:
+executing anything.
+
+- Inspect a supplied state first with `inspect_state(state_path, target_model)`
+  using an absolute path. Stop the handoff on mismatch or uncertainty. Do not
+  generate a replacement or start an uninitialized run without authorization.
+- Preserve every explicit parameter and unit, including stimulus and time steps.
+  Pass the original settings as `required_parameters` alongside `parameters`
+  in `route_study`, `complete_study` or each workflow component. Never drop an
+  unsupported setting. For a specified native command use that exact protocol.
+- Before claiming nothing ran, pass `no_execution=true` to `check_artifacts`.
+  Reconcile managed records with direct commands and failed attempts. A blocked
+  later step does not erase earlier execution.
+
+Choose one route for the whole request:
 
 | Request | Start here |
 | --- | --- |

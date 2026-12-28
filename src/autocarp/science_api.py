@@ -62,6 +62,7 @@ def analyze_output(operation,path,options=None):
 
 def add_parsers(commands):
     p=commands.add_parser('complete',help='Complete one explicit study or provided recording, including exact analysis/plots/index')
+    p.add_argument('--required-parameters',type=json.loads)
     p.add_argument('workspace');p.add_argument('--study-id');p.add_argument('--parameters');p.add_argument('--component-id');p.add_argument('--recording')
     p.add_argument('--output',default='completion.json');p.add_argument('--wait',type=float,default=20);p.add_argument('--timeout',type=float,default=900);p.add_argument('--budget',type=float,default=3600);p.add_argument('--json',action='store_true')
     p.add_argument('--delivery-options',help='Optional JSON requested answer/plot/report destination paths to deliver after science completes')
@@ -98,7 +99,7 @@ def add_parsers(commands):
 def run_command(args):
     if args.command=='complete':
         from autocarp.completion import complete_study
-        result=complete_study(args.workspace,args.study_id,json.loads(args.parameters) if args.parameters else None,args.component_id,args.recording,args.output,args.wait,args.timeout,args.budget,json.loads(args.delivery_options) if args.delivery_options else None)
+        result=complete_study(args.workspace,args.study_id,json.loads(args.parameters) if args.parameters else None,args.component_id,args.recording,args.output,args.wait,args.timeout,args.budget,json.loads(args.delivery_options) if args.delivery_options else None,required_parameters=args.required_parameters)
     elif args.command=='complete-workflow':
         from autocarp.workflow_completion import complete_workflow
         result=complete_workflow(args.workspace,json.loads(Path(args.plan).read_text()),

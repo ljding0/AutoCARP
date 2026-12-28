@@ -1,6 +1,7 @@
 """Read-only routing and structural checks for requested research deliverables."""
 
 from autocarp.science import ScienceError
+from autocarp.protocol_guard import require_explicit, inspect_state, execution_evidence
 from autocarp.studies import CATALOG
 from autocarp.study_contract import resolve_parameters
 from autocarp.workflow_export import inside, load_json, workspace_path
@@ -13,7 +14,14 @@ NATIVE = (
 )
 
 
-def route_study(study_id=None, parameters=None, workflow=False, recording=False):
+def route_study(
+    study_id=None,
+    parameters=None,
+    workflow=False,
+    recording=False,
+    required_parameters=None,
+):
+    require_explicit(parameters, required_parameters)
     if recording:
         if study_id or parameters:
             raise ScienceError("Separate existing recording analysis from new studies")
@@ -28,6 +36,17 @@ def route_study(study_id=None, parameters=None, workflow=False, recording=False)
     if study_id not in CATALOG:
         return dict(route="native", reason="Outside managed catalog", guidance=NATIVE)
     try:
+        if (
+            study_id == "organ-pacing"
+            and isinstance(parameters, dict)
+            and parameters.get("initial_state")
+        ):
+            state = inspect_state(
+                parameters["initial_state"],
+                parameters.get("model", CATALOG[study_id]["defaults"]["model"]),
+            )
+            if not state["model_matches"]:
+                return dict(route="blocked", state=state)
         resolved = resolve_parameters(study_id, parameters)
     except ScienceError as error:
         return dict(
@@ -39,6 +58,8 @@ def route_study(study_id=None, parameters=None, workflow=False, recording=False)
     return dict(
         route="complete_workflow" if workflow else "complete_study",
         parameters=resolved,
+        defaulted=sorted(resolved.keys() - (parameters or {}).keys()),
+        limits="Tutorial-controlled settings outside this list are not configurable. Use the exact native protocol if additional settings are specified.",
         scope="Parameter support only. Check inputs, environment and state compatibility before execution.",
     )
 
@@ -77,7 +98,9 @@ def _report(path):
         return dict(pages=len(pdf.pages))
 
 
-def check_artifacts(workspace, answer=None, fields=None, figures=None, report=None):
+def check_artifacts(
+    workspace, answer=None, fields=None, figures=None, report=None, no_execution=False
+):
     root = workspace_path(workspace)
     if fields and not answer:
         raise ScienceError("Specify the answer JSON path for required fields")
@@ -125,7 +148,17 @@ def check_artifacts(workspace, answer=None, fields=None, figures=None, report=No
             _report,
             "Check the report specification with check_report and render the PDF here.",
         )
+    evidence = execution_evidence(root) if no_execution else None
+    if no_execution and evidence["records"]:
+        items.append(
+            dict(
+                kind="execution",
+                ok=False,
+                action="Review the recorded studies and disclose actual attempts. Distinguish a blocked downstream step from prior runs.",
+            )
+        )
     return dict(
+        execution=evidence,
         ok=all(i["ok"] for i in items),
         artifacts=items,
         scope="Requested files and structure only. Verify values, units, plot clocks and report claims against raw outputs separately.",
