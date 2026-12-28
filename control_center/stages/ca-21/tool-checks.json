@@ -1,0 +1,85 @@
+{
+  "plugin": "998c406d2a13702f71bed5255715f74f34847970",
+  "wheel_sha256": "ccf1936001a5f2fce78fed6fe7a33b40a77763c869876f6904625987fe15d3be",
+  "source": "Pi direct MCP tool checks, no model inference",
+  "calls": [
+    {
+      "tool": "mcp__autocarp__route_study direct",
+      "result": {
+        "route": "complete_study",
+        "parameters": {
+          "model": "tenTusscherPanfilov",
+          "duration_ms": 2000,
+          "bcl_ms": 500
+        },
+        "scope": "Parameter support only. Check inputs, environment and state compatibility before execution."
+      }
+    },
+    {
+      "tool": "mcp__autocarp__route_study direct",
+      "result": {
+        "route": "native",
+        "reason": "Outside managed catalog",
+        "guidance": "Inspect the matching supplied tutorial or $AUTOCARP_OPENCARP_ROOT/share/examples using its run.py --help with $AUTOCARP_CARPUTILS_PYTHON, or bench --help. Use a fresh directory and the exact requested protocol only if supported and authorized. Otherwise report the unsupported requirement. Never substitute a model or protocol."
+      }
+    },
+    {
+      "tool": "mcp__autocarp__check_artifacts direct",
+      "result": {
+        "ok": true,
+        "artifacts": [
+          {
+            "kind": "answer",
+            "path": "figure.json",
+            "fields": 6,
+            "ok": true
+          },
+          {
+            "kind": "figure",
+            "path": "figure.png",
+            "width": 1260,
+            "height": 666,
+            "ok": true
+          },
+          {
+            "kind": "report",
+            "path": "report.pdf",
+            "pages": 7,
+            "ok": true
+          }
+        ],
+        "scope": "Requested files and structure only. Verify values, units, plot clocks and report claims against raw outputs separately."
+      }
+    },
+    {
+      "tool": "mcp__autocarp__check_artifacts direct",
+      "result": {
+        "ok": false,
+        "artifacts": [
+          {
+            "kind": "answer",
+            "path": "missing.json",
+            "ok": false,
+            "reason": "Evidence path does not exist",
+            "action": "Write finite JSON at this relative path and check field names."
+          },
+          {
+            "kind": "figure",
+            "path": "missing.png",
+            "ok": false,
+            "reason": "Evidence path does not exist",
+            "action": "Export the requested plot from its measured series as a readable PNG here."
+          },
+          {
+            "kind": "report",
+            "path": "missing.pdf",
+            "ok": false,
+            "reason": "Evidence path does not exist",
+            "action": "Check the report specification with check_report and render the PDF here."
+          }
+        ],
+        "scope": "Requested files and structure only. Verify values, units, plot clocks and report claims against raw outputs separately."
+      }
+    }
+  ]
+}

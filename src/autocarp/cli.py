@@ -174,6 +174,20 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="autocarp", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
+    route = commands.add_parser("route", help="Check study support without running a simulation")
+    route.add_argument("study_id", nargs="?")
+    route.add_argument("--parameters", type=json.loads)
+    route.add_argument("--workflow", action="store_true")
+    route.add_argument("--recording", action="store_true")
+    check = commands.add_parser("check-artifacts", help="Validate requested files before delivery")
+    check.add_argument("workspace", type=Path)
+    check.add_argument("--answer")
+    check.add_argument("--field", action="append")
+    check.add_argument("--figure", action="append")
+    check.add_argument("--report")
+    for sub in (route, check):
+        sub.add_argument("--json", action="store_true", default=True)
+
     doctor_parser = commands.add_parser("doctor", help="Detect local simulator dependencies")
     doctor_parser.add_argument("--json", action="store_true", help="Print machine-readable results")
 
@@ -215,6 +229,18 @@ def main(argv: list[str] | None = None) -> int:
     add_parsers(commands)
     add_analyze_parser(commands)
     args = parser.parse_args(argv)
+
+    if args.command in {"route", "check-artifacts"}:
+        from autocarp.submission import check_artifacts, route_study
+        try:
+            if args.command == "route":
+                result = route_study(args.study_id, args.parameters, args.workflow, args.recording)
+            else:
+                result = check_artifacts(args.workspace.absolute(), args.answer, args.field, args.figure, args.report)
+        except Exception as error:
+            return _error(args, error)
+        print(json.dumps(result))
+        return 0 if result.get("ok", True) else 1
 
     if args.command in {"complete", "complete-workflow", "science", "study", "study-replay", "studies", "report", "report-check", "workflow"}:
         from autocarp.science_api import run_command

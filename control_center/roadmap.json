@@ -648,6 +648,7 @@
         "Report each tier and model separately with adoption, paired outcomes and resource coverage."
       ],
       "evidence": [
+        "Pi direct MCP verified both routes, JSON, plot, PDF and missing file diagnostics on wheel from 998c406. See stages/ca-21/tool-checks.json.",
         "Design and comparison baseline in stages/ca-21/index.html. The earlier cohort remains archived at stages/ca-20/failures/index.html."
       ]
     }
