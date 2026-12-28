@@ -178,6 +178,15 @@ def main(argv: list[str] | None = None) -> int:
     route.add_argument("study_id", nargs="?")
     route.add_argument("--parameters", type=json.loads)
     route.add_argument("--required-parameters", type=json.loads)
+    probes = commands.add_parser("probe-recording", help="Export selected Vm traces and optional activation or apparent speed")
+    probes.add_argument("recording_path", type=Path)
+    probes.add_argument("output_dir", type=Path, help="New directory for CSV, PNG and JSON")
+    probes.add_argument("--nodes", nargs="+", type=int, required=True, help="Zero-based indices in propagation order")
+    probes.add_argument("--threshold-mv", type=float, help="First upward crossing")
+    probes.add_argument("--xyz", action="append", nargs=3, type=float, help="Repeat per node for speed")
+    probes.add_argument("--coordinate-unit", choices=["um", "mm", "cm", "m"])
+    probes.add_argument("--points-path", type=Path, help="Matching .pts mesh instead of --xyz")
+    probes.add_argument("--json", action="store_true")
     state = commands.add_parser("inspect-state", help="Compare a saved state with a target model without simulation")
     state.add_argument("state_path", type=Path)
     state.add_argument("target_model")
@@ -235,11 +244,15 @@ def main(argv: list[str] | None = None) -> int:
     add_analyze_parser(commands)
     args = parser.parse_args(argv)
 
-    if args.command in {"route", "check-artifacts", "inspect-state"}:
+    if args.command in {"route", "check-artifacts", "inspect-state", "probe-recording"}:
         from autocarp.submission import check_artifacts, route_study
         try:
             if args.command == "route":
                 result = route_study(args.study_id, args.parameters, args.workflow, args.recording, args.required_parameters)
+            elif args.command == "probe-recording":
+                from autocarp.probes import probe_recording
+                result = probe_recording(args.recording_path, args.output_dir, args.nodes,
+                                         args.threshold_mv, args.xyz, args.coordinate_unit, args.points_path)
             elif args.command == "inspect-state":
                 from autocarp.protocol_guard import inspect_state
                 result = inspect_state(args.state_path.absolute(), args.target_model)

@@ -130,6 +130,7 @@ class StdioMcpTests(unittest.TestCase):
             "list_studies",
             "route_study",
             "inspect_state",
+            "probe_recording",
             "check_artifacts",
             "run_study",
             "replay_study",

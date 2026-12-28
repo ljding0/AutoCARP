@@ -23,13 +23,23 @@ def fingerprint(path):
     return {'path': str(path.resolve()), 'sha256': digest.hexdigest(), 'bytes': path.stat().st_size}
 
 
-def igb_info(path):
+def igb_info(path, *, strict_scalar=False):
     path = Path(path)
     with path.open('rb') as stream:
         raw = stream.read(1024)
     if len(raw) != 1024:
         raise ScienceError('Truncated IGB header')
-    fields = dict(re.findall(r'([A-Za-z_][\w]*):([^\s]+)', raw.decode('ascii', errors='replace')))
+    entries = re.findall(r'([A-Za-z_][\w]*):([^\s]+)', raw.decode('ascii', errors='replace'))
+    fields = dict(entries)
+    if strict_scalar:
+        for key, value in entries:
+            if key in {'x', 'y', 'z', 't', 'type', 'systeme', 'unites', 'unites_t',
+                       'org_t', 'inc_t', 'facteur', 'zero'} and value != fields[key]:
+                raise ScienceError(f'Conflicting IGB header field {key}')
+        if float(fields.get('facteur', 1)) != 1 or float(fields.get('zero', 0)) != 0:
+            raise ScienceError('Scaled or offset IGB values are unsupported for probe measurements')
+        if any(int(fields.get(key, 0)) <= 0 for key in ('x', 'y', 'z')):
+            raise ScienceError('IGB spatial dimensions must be positive')
     try:
         nodes = math.prod(int(fields[k]) for k in ('x', 'y', 'z'))
         frames = int(fields['t'])

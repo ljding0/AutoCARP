@@ -23,7 +23,8 @@ Choose one route for the whole request:
 
 | Request | Start here |
 | --- | --- |
-| Analyze a supplied Vm/IGB recording only | `analyze_recording(workspace, recording_path)`; no simulation |
+| Selected Vm traces, activation or probe speed | `probe_recording` (CSV, PNG, JSON) |
+| Whole-field Vm/IGB recording only | `analyze_recording(workspace, recording_path)`; no simulation |
 | One new cell, restitution, CV, slab or organ study | `complete_study` with explicit scientific parameters |
 | Multiple components, a paced-state handoff, or a requested report document | `complete_workflow` with **all** components before execution |
 
@@ -178,6 +179,11 @@ announce completion. Execution, source binding, numerical reference acceptance
 and physiological validity are separate; say which were actually checked.
 
 ## Supplied recording: analyze without simulation
+
+For selected zero-based nodes use `probe_recording(recording_path, output_dir, nodes)`
+with a new directory. Add `threshold_mv` for first upward crossings. For apparent
+speed add ordered XYZ `coordinates` or matching .pts `points_path` plus explicit
+`coordinate_unit` (um/mm/cm/m). Verify a common beat and propagation direction.
 
 `analyze_recording` takes two flat arguments, with the actual input alias:
 

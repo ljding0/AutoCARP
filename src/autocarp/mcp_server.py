@@ -46,7 +46,7 @@ mcp = FastMCP(
     SERVER_NAME,
     instructions=(
         "AutoCARP runs and analyzes supported cell pacing, APD restitution, conduction-velocity, Niederer slab and prepared organ studies. Read the autocarp-science skill for routing and exact schemas. "
-        "Choose one route for the entire request before execution: one new study uses complete_study; supplied Vm/IGB analysis uses analyze_recording without simulation; multiple components, paced-state handoffs or requested reports use complete_workflow with one explicit plan containing every component. For supplied states inspect_state before any run. Preserve every explicit setting, including stimulus and solver options. Never discard unsupported parameters to fit the catalog. If unsure, call route_study once. Outside the catalog inspect exact native examples. Before final delivery use check_artifacts for requested paths. Never substitute a model or protocol without approval. "
+        "Choose one route for the entire request before execution: one new study uses complete_study; selected Vm traces or probe speeds use probe_recording; whole-field Vm/IGB analysis uses analyze_recording without simulation; multiple components, paced-state handoffs or requested reports use complete_workflow with one explicit plan containing every component. For supplied states inspect_state before any run. Preserve every explicit setting, including stimulus and solver options. Never discard unsupported parameters to fit the catalog. If unsure, call route_study once. Outside the catalog inspect exact native examples. Before final delivery use check_artifacts for requested paths. Never substitute a model or protocol without approval. "
         "workspace is the absolute task root. component_id or plan id determines original/<id>; preserve requested component names. complete_study output is a JSON artifact-index filename outside original/, not a raw directory or flat answer file. Do not append another simulation to sealed originals or bypass a snapshot failure. "
         "Include requested file paths initially in complete_study.delivery_options for one study or complete_workflow.delivery_options for a whole plan. complete_workflow returns same-tool arguments for running and awaiting_narrative; add your five authored narrative fields and resume that same tool. Use deliver_workflow for additional or legacy delivery. Delivery copies exact measured values and existing plot/report bytes. A completed job alone is not a completed report. Reporting a metric alone does not request a PDF. "
         "Keep generated indexes and originals unchanged; do not move raw trees, recalculate metrics or hand-write replacement indexes for delivery. Supplied recording indexes keep component recording. analyze_output and low-level study tools serve custom work outside the managed path. "
@@ -702,6 +702,19 @@ class ReplayStudyInput(BaseModel):
     original_dir: str
     output_dir: str
     timeout_s: float = Field(default=300,gt=0,le=3600)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=False))
+def probe_recording(recording_path: str, output_dir: str, nodes: list[int],
+                    threshold_mv: float | None = None, coordinates: list[list[float]] | None = None,
+                    coordinate_unit: str | None = None, points_path: str | None = None) -> dict[str, Any]:
+    """Extract zero-based Vm IGB nodes to CSV, PNG and JSON without simulation. Use absolute paths and a new output directory. Add threshold_mv for first interpolated upward crossings. For apparent speed between successive probes in propagation order also give coordinate_unit (um/mm/cm/m) and one XYZ per node or a matching .pts points_path."""
+    from autocarp.probes import probe_recording as extract
+    try:
+        return {"ok": True, **extract(recording_path, output_dir, nodes, threshold_mv,
+                                     coordinates, coordinate_unit, points_path)}
+    except (ValueError, OSError) as error:
+        return _error("probe_recording", error)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
