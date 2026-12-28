@@ -10,6 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "mcp>=1.0,<2",
+    "pillow>=11,<14",
+    "pypdf>=6.14.2,<7",
 ]
 
 [project.optional-dependencies]
@@ -27,3 +29,7 @@ only-include = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/autocarp"]
+
+[tool.hatch.build.targets.wheel.force-include]
+".agents/skills/autocarp-science" = "autocarp/skills/autocarp-science"
+".agents/skills/autocarp-researcher" = "autocarp/skills/autocarp-researcher"

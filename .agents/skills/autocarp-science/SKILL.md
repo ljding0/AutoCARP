@@ -1,6 +1,6 @@
 ---
 name: autocarp-science
-description: Run, replay, analyze or report openCARP cell pacing, APD restitution, conduction velocity, Niederer tissue/slab and prepared organ studies. Use for single studies, multiple components, saved-state preparation/handoff, exact measured answers and plots, scientific PDF reports, and analysis of supplied Vm/IGB recordings. Route through AutoCARP's shared scientific tools before writing simulation or analysis scripts.
+description: Run, replay, analyze or report openCARP cell pacing, APD restitution, conduction velocity, Niederer tissue/slab and prepared organ studies. Use for single studies, multiple components, saved-state preparation/handoff, exact measured answers and plots, scientific PDF reports, and analysis of supplied Vm/IGB recordings. Check exact support, use native openCARP examples outside the catalog, and check requested files before delivery.
 ---
 
 # AutoCARP scientific workflow
@@ -14,10 +14,39 @@ executing anything. Choose one route for the whole request:
 | One new cell, restitution, CV, slab or organ study | `complete_study` with explicit scientific parameters |
 | Multiple components, a paced-state handoff, or a requested report document | `complete_workflow` with **all** components before execution |
 
-Use `list_studies` for supported parameter names, defaults and restrictions.
-Keep the user's exact scientific choices; unsupported requests stop without a
-substitute. The separate `autocarp-researcher` skill covers only the pinned
-`cell-to-tissue` initialization comparison.
+If support is uncertain, call `route_study` once with the exact study ID and
+parameters. Skip discovery for a known route. Use `list_studies` only for full
+schemas. A successful tool transport can still return `ok=false`. Inspect the
+reason and preserved outputs before continuing. Do not repeat failed requests.
+
+## Outside the managed catalog
+
+For a model, protocol or parameter outside the catalog, inspect the matching
+supplied tutorial first. Otherwise look under `$AUTOCARP_OPENCARP_ROOT/share/examples`.
+Copy the example and its auxiliary files into a fresh working directory. Inspect
+`"$AUTOCARP_CARPUTILS_PYTHON" run.py --help` there, or inspect
+`"$AUTOCARP_OPENCARP_ROOT/bin/bench" --help` for direct cell protocols.
+Run only an authorized exact match with the configured environment and requested
+settings. Record command, versions, input hashes and raw outputs. Check actual
+arrays and clocks even after a zero exit. If no exact match exists, stop and
+explain the gap. Never change the model or substitute a similar simulation.
+Supplied recordings require no simulation. Preserve managed seals and originals.
+
+## Before submitting
+
+Call `check_artifacts` with the absolute workspace and only the requested relative
+paths. Example arguments for an answer, a required field, a plot and a PDF:
+
+```json
+{"workspace":"/absolute/project","answer":"measurements.json","fields":["duration_ms"],"figures":["trace.png"],"report":"report/report.pdf"}
+```
+
+CLI equivalents are `autocarp route cell-pacing` and
+`autocarp check-artifacts . --answer measurements.json --field duration_ms --figure trace.png --report report/report.pdf`.
+Repeat `--field` or `--figure` as needed. Correct missing or invalid files from
+existing evidence. This checks structure only. Verify units, numbers, requested
+nodes, time axes, report claims and source links separately. Finish with a
+normal reply linking the requested files.
 
 ## Paths and requested files
 
