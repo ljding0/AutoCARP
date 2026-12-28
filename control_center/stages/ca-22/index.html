@@ -14,6 +14,6 @@
 <p>Both arms of every pair stay on the same machine. The proposed 240-attempt layout keeps the original trial order for each model. It has not been launched.</p>
 <ul><li><strong>Ana · 144 attempts.</strong> Mistral and Glimmer share one queue. GPT-OSS runs independently.</li>
 <li><strong>Mac · 96 attempts.</strong> Gemma and Spark-hosted Nemotron use separate queues. These queues need the Mac awake.</li></ul>
-<p>Ana reproduced the single-cell outputs across four simultaneous runs and the tissue voltage recording across two. In a separate live Pi test Mistral reproduced the two probe measurements. GPT-OSS hit the request cap after a Python imaging import failed and submitted no answer. These checks are separate from the scored benchmark.</p>
+<p>Ana reproduced the single-cell outputs across four simultaneous runs and the tissue voltage recording across two. In a separate live Pi test Mistral reproduced the two probe measurements. GPT-OSS hit the request cap after a Python imaging import failed and submitted no answer. After aligning the Python commands with Pillow, Mistral, Glimmer and GPT-OSS each reproduced both measurements, the CSV and the plot on a separate directed check. These checks are separate from the scored benchmark.</p>
 <h2>Next experiment</h2><p id="state">An eight-attempt development check will compare native Pi and AutoCARP on two models with one supplied recording and one weak stimulus. This demonstration measures the helper alone. It supplies no agent scores.</p>
 </section></main></html>
