@@ -87,12 +87,12 @@ def inventory(phase):
     return rows
 
 
-def profile(spec, model):
+def profile(spec, model, candidate=CANDIDATE, wheel=WHEEL):
     from evaluation.multimodel.models import selection
     from evaluation.remote.campaign import runtime_identity
 
     require(
-        spec["source_commit"] == CANDIDATE and sha(spec["wheel"]) == WHEEL, "candidate"
+        spec["source_commit"] == candidate and sha(spec["wheel"]) == wheel, "candidate"
     )
     require(
         selection(spec)["qualified_id"] == model
@@ -107,6 +107,10 @@ def profile(spec, model):
 
 
 def freeze(config, phase):
+    return build_plan(config, phase, CANDIDATE, WHEEL)
+
+
+def build_plan(config, phase, candidate, wheel):
     if sys.platform == "darwin":
         from evaluation.unseen.mac import measure
     else:
@@ -115,7 +119,7 @@ def freeze(config, phase):
         config["references"], config["mesh"], config["examples"], tracks=PHASES[phase]
     )
     require(set(config["specs"]) == set(PROFILES), "five profiles")
-    runtimes = {m: profile(config["specs"][m], m) for m in PROFILES}
+    runtimes = {m: profile(config["specs"][m], m, candidate, wheel) for m in PROFILES}
     refs = Path(config["references"]).resolve()
     repo = Path(__file__).resolve().parents[2]
     source = {
@@ -141,8 +145,8 @@ def freeze(config, phase):
     return dict(
         phase=phase,
         slots=inventory(phase),
-        candidate=CANDIDATE,
-        wheel=WHEEL,
+        candidate=candidate,
+        wheel=wheel,
         profiles=PROFILES,
         config_digest=digest(config),
         runtime=runtimes,
@@ -473,6 +477,10 @@ def authorize(root, plan, release):
 
 
 def main():
+    launch(freeze, binding)
+
+
+def launch(freeze_plan, bind_release, validate_root=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("phase", choices=PHASES)
     parser.add_argument("root", type=Path)
@@ -486,10 +494,12 @@ def main():
     grading_ready()
     os.umask(0o077)
     root = args.root.resolve()
+    if validate_root:
+        validate_root(root, args.phase)
     config = load(args.config)
     with (root.parent / ".ca20.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        plan, tasks = freeze(config, args.phase)
+        plan, tasks = freeze_plan(config, args.phase)
         if args.freeze:
             root.mkdir()
             (root / "evidence").mkdir()
@@ -501,13 +511,13 @@ def main():
             "changed or complete",
         )
         require(sha(root / "release.json") == args.release_sha256, "release")
-        identity = binding(root, plan, args.release_sha256)
+        identity = bind_release(root, plan, args.release_sha256)
         slots = plan["slots"]
         done = prefix(root, slots, args.release_sha256)
         for index, slot in enumerate(slots[len(done) :], len(done)):
             if (root / "STOP").exists():
                 return
-            require(freeze(config, args.phase)[0] == plan, "runtime drift")
+            require(freeze_plan(config, args.phase)[0] == plan, "runtime drift")
             if sys.platform == "darwin":
                 from evaluation.unseen.mac import readiness
 
@@ -515,7 +525,7 @@ def main():
             folder = root / f"slot-{index:03d}"
             folder.mkdir()
             require(
-                binding(root, plan, args.release_sha256) == identity, "release drift"
+                bind_release(root, plan, args.release_sha256) == identity, "release drift"
             )
             start = start_record(identity, index, slot, done)
             save(folder / "started.json", start)
@@ -530,9 +540,9 @@ def main():
                 slot_trial=slot["trial"],
             )
             seal_workspace(folder, slot)
-            require(freeze(config, args.phase)[0] == plan, "post-run drift")
+            require(freeze_plan(config, args.phase)[0] == plan, "post-run drift")
             require(
-                binding(root, plan, args.release_sha256) == identity, "release drift"
+                bind_release(root, plan, args.release_sha256) == identity, "release drift"
             )
             save(folder / "receipt.json", inspect_slot(folder, start, plan))
             done.append(verify_slot(folder, start, plan))
