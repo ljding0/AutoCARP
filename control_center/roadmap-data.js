@@ -652,6 +652,24 @@ globalThis.autocarpRoadmap = {
         "Pi direct MCP verified both routes, JSON, plot, PDF and missing file diagnostics on wheel from 998c406. See stages/ca-21/tool-checks.json.",
         "Design and comparison baseline in stages/ca-21/index.html. The earlier cohort remains archived at stages/ca-20/failures/index.html."
       ]
+    },
+    {
+      "id": "CA-22",
+      "title": "Protect requested protocols and measure recorded wave speed",
+      "status": "in_progress",
+      "area": "Scientific integrity and analysis",
+      "summary": "Offline CLI and MCP results match both reference traces. A small matched experiment will test whether agents use these checks correctly.",
+      "depends_on": [
+        "CA-17"
+      ],
+      "acceptance": [
+        "Reject declared protocol changes and incompatible state transfers before execution.",
+        "Verify both probe traces, clocks, arrival times and apparent speed on recorded data.",
+        "Report all eight development attempts with adoption and resource coverage before considering broader tests."
+      ],
+      "evidence": [
+        "stages/ca-22/index.html shows recorded voltages, probe coordinates and numerical evidence for 2df0429."
+      ]
     }
   ]
 };

@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoCARP · Recorded wave speed</title><link rel="stylesheet" href="../../styles.css">
+<main style="max-width:990px;margin:2rem auto;padding:1rem">
+<a href="../../index.html#evaluation">← Control center</a>
+<section class="architecture studyplan"><p class="eyebrow">CA-22 · Offline demonstration</p>
+<h1>How fast did the wave travel between probes?</h1>
+<p>In an archived openCARP Niederer slab recording, the wave crossed 0 mV at node 2019 after 9.57 ms and at node 2285 after 41.51 ms on the simulation clock. The two probes are 10.44 mm apart. Their 31.94 ms delay gives an apparent straight-line speed of <strong>0.327 m/s</strong>.</p>
+<figure style="margin:1.5rem 0"><img src="traces.png" style="width:100%;height:auto" alt="Voltage traces at nodes 2019 and 2285 with interpolated upward crossings at 9.57 and 41.51 milliseconds."><figcaption>The recording starts at 6 ms. Each trace contains 30 samples at 2 ms intervals. Crossing times use linear interpolation between frames.</figcaption></figure>
+<p><a href="traces.csv">Download both traces</a> · <a href="summary.json">Coordinates, input hash and full precision</a> · <a href="../ca-20/index.html">Original reference study</a></p>
+<h2>What the plugin did</h2>
+<p>The test harness selected the nearest mesh vertices. Given those nodes, the recording, mesh coordinates, units and threshold, <code>probe_recording</code> extracted both traces and calculated the delay. The CLI and MCP produced identical CSV and PNG files. All 60 samples and both arrival times matched the archived reference. The researcher must confirm a common beat and propagation direction.</p>
+<p>Candidate <code>2df0429</code> also checks declared protocol constraints, inspects saved state identity before simulation and flags contradictory managed run records. It cannot infer omitted constraints or prove inactivity from missing records.</p>
+<h2>Next experiment</h2><p id="state">An eight-attempt development check will compare native Pi and AutoCARP on two models with one supplied recording and one weak stimulus. This demonstration measures the helper alone. It supplies no agent scores.</p>
+</section></main></html>
