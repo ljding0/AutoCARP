@@ -1,12 +1,16 @@
 """Read-only routing and structural checks for requested research deliverables."""
 
+import csv
+import math
+
 from autocarp.science import ScienceError
 from autocarp.protocol_guard import require_explicit, inspect_state, execution_evidence
 from autocarp.studies import CATALOG
-from autocarp.study_contract import resolve_parameters
+from autocarp.study_contract import UnsupportedModel, parameter_schema, resolve_parameters
 from autocarp.workflow_export import inside, load_json, workspace_path
 
 NATIVE = (
+    "Skip further catalog calls. Check any supplied state against the requested model first. "
     "Inspect the matching supplied tutorial or $AUTOCARP_OPENCARP_ROOT/share/examples "
     "using its run.py --help with $AUTOCARP_CARPUTILS_PYTHON, or bench --help. "
     "Use a fresh directory and the exact requested protocol only if supported and authorized. "
@@ -48,11 +52,14 @@ def route_study(
             if not state["model_matches"]:
                 return dict(route="blocked", state=state)
         resolved = resolve_parameters(study_id, parameters)
+    except UnsupportedModel as error:
+        return dict(route="native", reason=str(error), guidance=NATIVE)
     except ScienceError as error:
         return dict(
             route="review",
             reason=str(error),
-            guidance="Check parameter spelling and units via list_studies. If the exact protocol is outside the catalog, "
+            accepted_parameters=sorted(parameter_schema(study_id)["properties"]),
+            guidance="Check spelling, units and constraints. Keep all required settings. If outside the catalog, "
             + NATIVE,
         )
     return dict(
@@ -76,6 +83,38 @@ def _answer(path, keys):
             "Add missing answer fields from source measurements: " + ", ".join(missing)
         )
     return dict(fields=len(obj))
+
+
+def _series(path):
+    """Check a numeric plot table without assuming axis order, units or sampling."""
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, strict=True)
+        labels = [s.strip() for s in next(rows, [])]
+        if len(labels) < 2 or not all(labels) or len(set(labels)) != len(labels):
+            raise ScienceError("Use at least two distinct, named columns")
+        try:
+            for label in labels:
+                float(label)
+        except ValueError:
+            pass
+        else:
+            raise ScienceError("Expected a header before numeric samples")
+        count = 0
+        for row in rows:
+            if not row:
+                continue
+            if len(row) != len(labels):
+                raise ScienceError(f"Wrong column count at line {rows.line_num}")
+            try:
+                finite = all(math.isfinite(float(value)) for value in row)
+            except ValueError:
+                finite = False
+            if not finite:
+                raise ScienceError(f"Expected finite numeric plot data at line {rows.line_num}")
+            count += 1
+        if not count:
+            raise ScienceError("Missing plot data rows")
+        return dict(columns=len(labels), rows=count)
 
 
 def _figure(path):
@@ -135,6 +174,10 @@ def check_artifacts(
             "Write finite JSON at this relative path and check field names.",
         )
     for name in figures or []:
+        if str(name).lower().endswith(".csv"):
+            check("series", name, _series,
+                  "Check the numeric CSV against its source. Preserve missing observations, never invent values.")
+            continue
         check(
             "figure",
             name,

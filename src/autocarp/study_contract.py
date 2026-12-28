@@ -14,6 +14,16 @@ def ensure_writable(path):
     return candidate
 
 
+class UnsupportedModel(ScienceError):
+    """The requested ionic model is outside this managed study."""
+
+
+def _managed_models(study_id):
+    if study_id == "organ-pacing":
+        return ["DrouhardRoberge"]
+    return ["tenTusscherPanfilov", "DrouhardRoberge"]
+
+
 def resolve_parameters(study_id,parameters=None):
     from autocarp.studies import CATALOG
     if study_id not in CATALOG:raise ScienceError(f'Unsupported study {study_id!r}; no substitute was run')
@@ -26,8 +36,8 @@ def resolve_parameters(study_id,parameters=None):
     resolved=defaults|parameters
     for key,value in resolved.items():
         if key=='model':
-            models=('DrouhardRoberge',) if study_id=='organ-pacing' else ('tenTusscherPanfilov','DrouhardRoberge')
-            if value not in models:raise ScienceError('Unsupported model for requested study; no substitute was run')
+            if not isinstance(value, str) or not value.strip():
+                raise ScienceError("Specify a nonempty model name")
         elif key in ('mesh_prefix','initial_state'):
             if not isinstance(value,str) or not value.strip():raise ScienceError(key+' must be a nonempty path')
         elif key=='coordinate_unit':
@@ -38,6 +48,8 @@ def resolve_parameters(study_id,parameters=None):
     if any(k in resolved and (int(resolved[k])!=resolved[k] or resolved[k]>10000) for k in ('prebeats','nbeats')):raise ScienceError('Beat counts must be integers no greater than 10000')
     if resolved.get('ci_min_ms',0)>resolved.get('ci_max_ms',float('inf')):raise ScienceError('Minimum coupling interval exceeds maximum')
     if study_id=='organ-pacing' and 'mesh_prefix' not in resolved:raise ScienceError('Prepared organ study requires mesh_prefix')
+    if "model" in resolved and resolved["model"] not in _managed_models(study_id):
+        raise UnsupportedModel("Unsupported model for requested study; no substitute was run")
     return resolved
 
 
@@ -51,7 +63,7 @@ def parameter_schema(study_id):
         if key=='converge':f.update(enum=[0,1],description='Set 1 when asked to calibrate to a target; 0 measures without conductivity tuning.')
         if key=='velocity_m_per_s':f['description']='Desired velocity for tuning; this value alone does not enable calibration. Set converge=1 for calibration.'
         if key in ('prebeats','nbeats'):f.update(minimum=1,maximum=10000)
-        if key=='model':f['enum']=['DrouhardRoberge'] if study_id=='organ-pacing' else ['tenTusscherPanfilov','DrouhardRoberge']
+        if key=='model':f['enum']=_managed_models(study_id)
         if key=='coordinate_unit':f['enum']=['um']
         if key=='mesh_prefix':f.pop('default');f['description']='Prepared CARP .pts/.elem/.lon prefix'
         fields[key]=f

@@ -196,7 +196,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("workspace", type=Path)
     check.add_argument("--answer")
     check.add_argument("--field", action="append")
-    check.add_argument("--figure", action="append")
+    check.add_argument("--figure", action="append", help="Repeat for each PNG and numeric plot CSV")
     check.add_argument("--report")
     check.add_argument("--no-execution",action="store_true")
     for sub in (route, check, state):

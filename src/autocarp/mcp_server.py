@@ -45,8 +45,8 @@ RUN_ID_PATTERN = r"^[A-Za-z0-9._-]+$"
 mcp = FastMCP(
     SERVER_NAME,
     instructions=(
-        "AutoCARP runs and analyzes supported cell pacing, APD restitution, conduction-velocity, Niederer slab and prepared organ studies. Read the autocarp-science skill for routing and exact schemas. "
-        "Choose one route for the entire request before execution: one new study uses complete_study; selected Vm traces or probe speeds use probe_recording; whole-field Vm/IGB analysis uses analyze_recording without simulation; multiple components, paced-state handoffs or requested reports use complete_workflow with one explicit plan containing every component. For supplied states inspect_state before any run. Preserve every explicit setting, including stimulus and solver options. Never discard unsupported parameters to fit the catalog. If unsure, call route_study once. Outside the catalog inspect exact native examples. Before final delivery use check_artifacts for requested paths. Never substitute a model or protocol without approval. "
+        "AutoCARP runs and analyzes supported cell pacing, APD restitution, conduction-velocity, Niederer slab and prepared organ studies. For an explicit native command or unsupported model or protocol, go directly to the supplied example or native help. Skip catalog calls and managed workflow setup. For supported requests see autocarp-science. "
+        "For managed requests one new study uses complete_study; selected Vm traces or probe speeds use probe_recording; whole-field Vm/IGB analysis uses analyze_recording without simulation; multiple components, paced-state handoffs or requested reports use complete_workflow with one explicit plan containing every component. For supplied states inspect_state before any run. Preserve every explicit setting, including stimulus and solver options. Never discard unsupported parameters to fit the catalog. If unsure, call route_study once. Check requested artifacts together and stop after successful verification. Never substitute a model or protocol without approval. "
         "workspace is the absolute task root. component_id or plan id determines original/<id>; preserve requested component names. complete_study output is a JSON artifact-index filename outside original/, not a raw directory or flat answer file. Do not append another simulation to sealed originals or bypass a snapshot failure. "
         "Include requested file paths initially in complete_study.delivery_options for one study or complete_workflow.delivery_options for a whole plan. complete_workflow returns same-tool arguments for running and awaiting_narrative; add your five authored narrative fields and resume that same tool. Use deliver_workflow for additional or legacy delivery. Delivery copies exact measured values and existing plot/report bytes. A completed job alone is not a completed report. Reporting a metric alone does not request a PDF. "
         "Keep generated indexes and originals unchanged; do not move raw trees, recalculate metrics or hand-write replacement indexes for delivery. Supplied recording indexes keep component recording. analyze_output and low-level study tools serve custom work outside the managed path. "
@@ -730,7 +730,7 @@ def inspect_state(state_path: str, target_model: str) -> dict[str, Any]:
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def route_study(study_id: str | None = None, parameters: dict[str, Any] | None = None,
                 workflow: bool = False, recording: bool = False, required_parameters: dict[str, Any] | None = None) -> dict[str, Any]:
-    """Cheap capability check. Omit arguments for IDs or pass exact study_id and parameters. Set workflow for multiple components or reports. No execution or substitution."""
+    """Only if support is uncertain. A native route ends catalog discovery. Omit arguments for IDs or pass exact study_id and parameters. Set workflow for multiple components or reports. No execution or substitution."""
     from autocarp.submission import route_study as route
     try:
         return route(study_id, parameters, workflow, recording, required_parameters)
@@ -741,7 +741,7 @@ def route_study(study_id: str | None = None, parameters: dict[str, Any] | None =
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def check_artifacts(workspace: str, answer: str | None = None, fields: list[str] | None = None,
                     figures: list[str] | None = None, report: str | None = None, no_execution: bool = False) -> dict[str, Any]:
-    """Before submitting, check requested relative paths under an absolute workspace. Supply answer JSON and required top-level fields, PNG figures or PDF report. Set no_execution=true when claiming nothing ran. Check execution records and fix issues when ok=false."""
+    """Before submitting, check requested relative paths under an absolute workspace. Supply answer JSON and required top-level fields, figures (PNG and headered numeric plot CSV together) or PDF report. Set no_execution=true when claiming nothing ran. Check execution records and fix issues when ok=false."""
     from autocarp.submission import check_artifacts as check
     try:
         return check(workspace, answer, fields, figures, report, no_execution)
@@ -751,7 +751,7 @@ def check_artifacts(workspace: str, answer: str | None = None, fields: list[str]
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def list_studies() -> dict[str, Any]:
-    """Discover supported cell-pacing, apd-restitution, conduction-velocity, niederer slab and prepared organ-pacing protocols, parameter names and restrictions. One study uses complete_study; for multiple components, state handoffs or report documents prefer complete_workflow with one whole plan. Provided recordings use analyze_recording."""
+    """Full schemas only. Skip for native work. Discover supported cell-pacing, apd-restitution, conduction-velocity, niederer slab and prepared organ-pacing protocols, parameter names and restrictions. One study uses complete_study; for multiple components, state handoffs or report documents prefer complete_workflow with one whole plan. Provided recordings use analyze_recording."""
     from autocarp.studies import catalog
     return {"ok":True,"recommended_tool":"complete_study","provided_data_tool":"analyze_recording","workflow_tool":"complete_workflow","guidance":"Supply workspace, study_id and the researcher's exact parameters; include delivery_options for requested answer/plot filenames. The core assembles actual evidence and exact file delivery. For supplied data call analyze_recording with workspace and recording_path; do not simulate or write an IGB parser. Use complete_workflow with all components for multi-component, state-handoff or report work; it resumes and delivers the whole request.","studies":catalog()}
 
