@@ -19,7 +19,9 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 ## CA-21 · Preregistered development replication
 
-On 27 December 2026 the owner authorized plugin revisions and a matched rerun of the inspected CA-20 tasks. The [preregistration](evidence.md#ca-21-development-replication) fixes the comparison to the corrected original results. [View the planned design](index.html#ca21). No CA-21 outcomes are available.
+On 27 December 2026 the owner authorized plugin revisions and a matched rerun of the inspected CA-20 tasks. The [preregistration](evidence.md#ca-21-development-replication) fixes the comparison to the corrected original results. [View the planned design](index.html#ca21). [Public smoke](ca21-smoke.csv) and [integrity controls](ca21-controls.csv) are independently verified, unscored diagnostics. [Read the two protocol failures and resource caveats](evidence.md#ca-21-unscored-checks).
+
+**28 December 2026, 02:40 EST** · The manager launched [two scored queues](evidence.md#ca-21-scheduling-amendment). The schedule changed before scoring. All 240 slot definitions and limits match CA-20. No scored results are reported here.
 
 ## Dated decisions
 

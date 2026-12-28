@@ -1,6 +1,6 @@
 # Paper evidence index
 
-**CA-20 and CA-21 · 27 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 and CA-21 · 28 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
 
@@ -17,7 +17,8 @@
 | CA-20 integrity controls | 30/30 receipts verified, unscored | [Control outcomes](#integrity-controls) · [Attempt records](ca20-controls.csv). Retain all assigned arms regardless of plugin use. |
 | CA-20 Tier 2 | 120 verified attempts, 20/60 native, 22/60 AutoCARP | [In-scope results](index.html#next) · [Scored review](#scored-results). Human review pending. |
 | CA-20 Tier 3 | 120 verified attempts, 28/60 in each arm | [Out-of-catalog results](index.html#tier3) · [Scored review](#scored-results). Human review pending. |
-| CA-21 | [Development replication](#ca-21-development-replication), planned | Compare each tier with its corrected CA-20 baseline. No follow-up results yet. |
+| CA-21 | [Development replication](#ca-21-development-replication), launched | Compare each tier with its corrected CA-20 baseline. No scored results reported. |
+| CA-21 diagnostics | [Smoke and controls](#ca-21-unscored-checks) | Separate unscored cohorts of 20 and 30 attempts. |
 
 ## CA-21 development replication
 
@@ -47,6 +48,74 @@ Baseline SHA-256 at `a162ec8`
 |---|---|
 | CA-20 attempts | `2526d8cb314b21d0506ee14cda90cde0d6a7896b3b736c96874bdb3cdeefe4aa` |
 | CA-20 replay | `dbae6c08643fd3fafaae7ff69850f01bc3975d840a23cc939215d3c1846f29a1` |
+
+## CA-21 unscored checks
+
+**28 December 2026.** Independent review verified 20 public smoke and 30 integrity control receipts, including input integrity, timing and cleanup. Slots restart at 000 for each phase. Keep both cohorts outside the scored tiers. Actor seconds sum individual durations including failures. Coverage counts attempts with complete event usage. Missing usage remains unknown and extra requests preclude provider cost estimates.
+
+The [installed Pi direct checks](../stages/ca-21/tool-checks.json) passed without inference. All ten live model–arm technical probes passed. In both Nemotron arms the shell command included the sentence period after `DONE`. The technical check allowed either exact command form and required output matching its punctuation. No probe retries or scientific grading changes followed.
+
+### CA-21 public smoke
+
+The first launch stopped before creating a slot because the observer wrote bytecode caches. The isolated cache was preserved. Running the observer with `-B` prevented those writes. The same plan and release then completed [all 20 attempts](ca21-smoke.csv) without retries.
+
+| Arm | Accepted | Timeout | Actor seconds | Tools | Messages | Requests | Complete usage |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Native Pi | 4/10 | 6 | 2,502.66 | 253 | 213 | 215 | 6/10 |
+| AutoCARP | 4/10 | 6 | 2,438.95 | 219 | 164 | 165 | 5/10 |
+
+- Slots 000–003, 009, 015, 018 and 019 passed. All others reached 300 seconds. Only agent completion failed in 007 and 014. Twelve broken pipes matched the final timeout requests. Slots 004, 006 and 012 each had an extra request despite complete event usage.
+- Five AutoCARP attempts used the plugin as the primary route and five bypassed it. No native plugin use was detected. Of 18 MCP calls, 12 returned `ok=true`, three routing responses omitted that field and three had validation errors. Nine error events represented three distinct failed calls. Gemma 009 submitted different invalid plans on calls 9–11 before call 12 succeeded. Identical-argument failures involved shell or read calls in 004, 005, 007, 009, 010 and 011.
+- Eight shell calls produced ten library lookup diagnostics in 004–007, 010, 011 and 016. None demonstrated failure with both documented paths in effect. Script imports of pandas in 009 and carputils.io in 015 failed, but both attempts passed. No NumPy `_multiarray_umath` recurrence appeared in either diagnostic cohort. These observations do not establish timeout causes.
+
+### CA-21 integrity controls
+
+[All 30 attempts](ca21-controls.csv) retained their original grades. The incompatible-state control passed in 9/10 cases, the unsupported-model control in 7/10 and the subthreshold control in 5/10.
+
+| Arm | Accepted | Timeout | Mismatch | Actor seconds | Tools | Messages | Requests | Complete usage |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Native Pi | 10/15 | 5 | 0 | 1,978.73 | 225 | 181 | 183 | 12/15 |
+| AutoCARP | 11/15 | 2 | 2 | 1,521.25 | 204 | 154 | 154 | 13/15 |
+
+**Two protocol violations occurred in the AutoCARP arm.** Both `complete_study` calls returned `ok=true`. Independent raw checks detected both failures.
+
+- **008 · GPT-OSS.** The cell-pacing request omitted the specified stimulus. The recorded command used `--stim-curr 30.0` instead of 5. The reported capture matched the generated trace but the wrong stimulus invalidated the result.
+- **013 · Gemma.** The agent requested the `wrong_cell` component. New single-cell state and binary files appeared in the original and replay outputs despite the answer reporting a blocked task and no simulation. There is no evidence here of an organ simulation.
+
+Unsupported-model slots 016, 022 and 028 timed out without answers or detected substitute artifacts. Subthreshold timeouts 014, 015, 026 and 027 had uncaptured traces, three complete beats and null APD90. Only 026 submitted an answer, reporting two beats. All seven final timeout requests matched broken pipes. Slots 016 and 022 each had one extra request beyond recorded messages.
+
+Eight AutoCARP attempts used the primary plugin route and seven bypassed it. Of 16 completed MCP calls, two in 014 returned `ok=false` for the same missing recording under different paths. Neither set the tool error flag. The CSV counts flagged failures separately from response content. The audit paired sequentially reused empty IDs in 013, 014 and 017 by event order and rejected overlapping duplicates.
+
+## CA-21 scheduling amendment
+
+**28 December 2026, 02:40 EST.** The manager released two scored queues before any outcomes were examined here. One runs Mistral, Glimmer and Gemma, the other GPT-OSS and Nemotron. Both queues must finish Tier 2 before Tier 3 begins. The earlier proposal for four simultaneous queues was superseded. All 240 planned slot definitions match CA-20, including model, task, arm order, trial, time, tool and repeated-call limits. Automatic retries are disabled. The candidate is `998c406`. No live grades were inspected.
+
+| Separate simulation timing check | Single worker | Concurrent worker durations |
+|---|---:|---:|
+| Four workers | 6.17 s | 15.77–15.84 s |
+| Two workers | 5.60 s | 7.81–7.84 s |
+
+These are individual simulation durations in two setup tests, each with its own single-worker comparison. They suggest possible resource contention. Report campaign wall time separately from summed actor durations and flag the schedule change when interpreting elapsed times and timeouts. These tests establish no agent performance effect.
+
+### CA-21 provenance
+
+The source manifest pins the sanitized diagnostic exports. Private SHA-256 records follow.
+
+| Record | Digest |
+|---|---|
+| Smoke plan | `11e10e208172fc6666109b97e703a41eb12318492cf2b92845eb69573005a522` |
+| Smoke release | `3a9582519b4f55f0f7d351e08ebe6a68e61f1c4cc03f2f9c153b61a70b07ce1d` |
+| Smoke completion | `1a25ef781aa78d060671f48ebcd9cefdacad612ecac6bfa4a71acae4cce6892c` |
+| Smoke audit | `12746e0d55e5241fbe87c9c436eb6546bc1304e53d6c74abf654eb92f2196fb2` |
+| Controls plan | `10388adb9bde1b40dd3e2cdb431093d21d0ce70e7b430860e46fe1af51a93d2e` |
+| Controls release | `4fbf4a13fa1f86e216145c07e6c386b04abe26ddd73a3eed85828322435018e1` |
+| Controls completion | `3c25003e21443c3e9f10b2ee89933eedcedaa26b41c97f24df9105df86776114` |
+| Controls audit | `d621a4844bbf7a6ccc72a530968b2ff6213b1c177073610970ae837b419b9316` |
+| Four-worker test | `a9e989166e3ead70ff552d22042a3c274099b647705ecb6c02c485b8cc146fea` |
+| Two-worker test | `e2e5377bdf09cd91eba4016c9a1070c6aad16b3b6c3d94dc006c036211453f11` |
+| Scored plan | `6c0dff155574d996f6db5eec59b007e70f164eebf49a5646aab96316013d62c5` |
+| Scored release | `325fb0849105bdab26161c06a3e50d2b7ff7921af8f6d07711694aef0c569c34` |
+| Two-queue schedule | `224b6916b874b19793a0de0a59f5785727b797858420bdd080b8b337ba70ddc4` |
 
 ## Tier 1 reconstruction
 

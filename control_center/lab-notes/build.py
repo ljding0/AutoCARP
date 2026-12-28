@@ -195,14 +195,14 @@ def generate():
         raise ValueError("Unmatched supplemental citations")
     for source in ("stages/ca-20/spark-parity.json", "stages/ca-20/reference-summary.json"):
         evidence(source)
-    def diagnostic_table(track, tasks):
-        data = evidence(f"lab-notes/ca20-{track}.csv").decode()
+    def diagnostic_table(track, tasks, campaign="ca20"):
+        data = evidence(f"lab-notes/{campaign}-{track}.csv").decode()
         rows = list(csv.DictReader(io.StringIO(data)))
         expected = {(model, task) for model in ("Mistral", "GPT-OSS", "Gemma", "Glimmer", "Nemotron")
                     for task in tasks}
         n = len(expected)
         if [r["slot"] for r in rows] != [f"{i:03}" for i in range(2 * n)]:
-            raise ValueError(f"Incomplete CA-20 {track} record")
+            raise ValueError(f"Incomplete {campaign} {track} record")
         table = []
         for arm, label in (("native", "Native Pi"), ("autocarp", "Pi with AutoCARP")):
             cases = [r for r in rows if r["arm"] == arm]
@@ -212,21 +212,25 @@ def generate():
                 raise ValueError(f"Review {track} assignments and outcomes for {arm}")
             passed, timeout, mismatch = (sum(r["outcome"] == k for r in cases) for k in outcomes)
             seconds = sum(float(r["actor_seconds"]) for r in cases)
+            messages = "model_messages" if campaign == "ca21" else "model_calls"
             tools, calls, coverage = (sum(int(r[k]) for r in cases)
-                                      for k in ("tool_calls", "model_calls", "usage_complete"))
+                                      for k in ("tool_calls", messages, "usage_complete"))
             table.append(f"<tr><th>{label}</th><td>{passed}/{n}</td><td>{timeout}</td>"
                          f"<td>{mismatch}</td><td>{seconds:,.2f}</td><td>{tools}</td>"
                          f"<td>{calls}</td><td>{coverage}/{n}</td></tr>")
         return "".join(table)
 
-    smoke = diagnostic_table("smoke", ("smoke-cell-rate", "smoke-vclamp-pair"))
-    controls = diagnostic_table("controls", ("ctrl-state-mismatch", "ctrl-subthreshold-capture",
-                                             "ctrl-unsupported-model"))
+    smoke_tasks = ("smoke-cell-rate", "smoke-vclamp-pair")
+    control_tasks = ("ctrl-state-mismatch", "ctrl-subthreshold-capture", "ctrl-unsupported-model")
+    smoke = diagnostic_table("smoke", smoke_tasks)
+    controls = diagnostic_table("controls", control_tasks)
+    smoke21 = diagnostic_table("smoke", smoke_tasks, "ca21")
+    controls21 = diagnostic_table("controls", control_tasks, "ca21")
     exports = {}
     scored = {f"tier{t}": scored_tables(t, evidence(f"lab-notes/tier{t}-attempts.csv"), exports)
               for t in SCORED}
     page = Template((HERE / "template.html").read_text()).substitute(
-        **scored, smoke=smoke, controls=controls, results="".join(comparisons), resources="".join(resources),
+        **scored, smoke21=smoke21, controls21=controls21, smoke=smoke, controls=controls, results="".join(comparisons), resources="".join(resources),
         matrix="".join(matrix), history="\n".join(records))
     return {**exports, "index.html": page, "tier1-pairs.csv": csv_text(pairs),
             "tier1-arms.csv": csv_text(arms), "history.csv": csv_text(entries),

@@ -23,16 +23,23 @@ tfoot{font-weight:bold}.lead{font-size:19px}input{font:inherit;border:1px solid 
 .erratum p:last-child{margin-bottom:0}
 </style></head>
 <body><main>
-<header><a href="../index.html#evaluation">← AutoCARP control center</a><small>LAB NOTES / 27 DEC 2026</small></header>
+<header><a href="../index.html#evaluation">← AutoCARP control center</a><small>LAB NOTES / 28 DEC 2026</small></header>
 <h1>Experiment notebook</h1>
 <p class="lead">Does AutoCARP help Pi complete cardiac simulations and analyses? We paired each model, task and trial with and without the plugin.</p>
 <aside class="erratum"><strong>CA-20 grading erratum · 27 December 2026</strong>
 <p>All 20 Tier 2 workflow report checks stopped before inspection because the grader lacked <code>pypdf</code>. Eight outcomes were unresolved at the original check, four per arm. The main tables preserve the frozen verdicts. See the <a href="#replay">separate diagnostic replay</a>. No passes were imputed. <a href="#report-check">Affected slots</a> · <a href="#tier3-caveats">Tier 3 caveats</a> · <a href="../stages/ca-20/failures/index.html">Failure analysis</a></p></aside>
-<nav><a href="#ca21">CA-21 plan</a><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tier 2</a><a href="#tier3">Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
-<section id="ca21"><small>CA-21 / PREREGISTRATION · 27 DEC 2026</small>
-<h2>Development replication planned</h2>
-<p>The team has inspected all 12 tasks. The replication will repeat them with five models, native Pi and Pi with revised AutoCARP, and two trials per arm. Each tier has 60 planned pairs. No CA-21 results are available.</p>
+<nav><a href="#ca21">CA-21</a><a href="#tier1">Tier 1</a><a href="#tasks">By task</a><a href="#resources">Resources</a><a href="#next">Tier 2</a><a href="#tier3">Tier 3</a><a href="#diagnostics">Diagnostics</a><a href="#history">Study history</a><a href="#data">Paper files</a></nav>
+<section id="ca21"><small>CA-21 / UNSCORED CHECKS · 28 DEC 2026</small>
+<h2>Development replication launched</h2>
+<p>The team has inspected all 12 tasks. The replication repeats them with five models, native Pi and Pi with revised AutoCARP, and two trials per arm. Each tier has 60 planned pairs. No scored CA-21 results are reported here.</p>
 <p>Compare each tier with the <a href="#replay">corrected CA-20 baseline</a>. Retain every trial without retries or best-run selection. Keep smoke tests and integrity controls separate and unscored. <a href="evidence.md#ca-21-development-replication">Preregistered comparisons and reporting rules</a></p>
+<h3>Public smoke · 20 attempts</h3>
+<div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model messages</th><th>Complete usage</th></tr></thead><tbody>$smoke21</tbody></table></div>
+<p>Both arms passed four of ten attempts. All other attempts timed out. The first launch stopped before any attempt began. The same plan completed without retries. <a href="ca21-smoke.csv">Smoke records</a></p>
+<h3>Integrity controls · 30 attempts</h3>
+<div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model messages</th><th>Complete usage</th></tr></thead><tbody>$controls21</tbody></table></div>
+<p>Two AutoCARP attempts violated the protocol despite successful tool responses. GPT-OSS used stimulus 30 instead of 5 in slot 008. Gemma reported no simulation in 013 despite producing new single-cell files. <a href="ca21-controls.csv">Control records</a> · <a href="evidence.md#ca-21-unscored-checks">Audit and coverage</a></p>
+<p><strong>Scheduling amendment.</strong> Two model queues launched at 02:40 EST on 28 December with unchanged tasks and limits. Tier 3 waits for both queues to finish Tier 2. Individual simulation checks took 7.81–7.84 seconds with two workers versus 5.60 alone. A separate four-worker test reached 15.84 seconds versus 6.17 alone. <a href="evidence.md#ca-21-scheduling-amendment">Timing and interpretation</a></p>
 </section>
 <section id="tier1"><small>01 / PRIMARY COMPARISON · FAMILIAR TASKS</small>
 <h2>66 more accepted attempts across 270 pairs</h2>
@@ -83,7 +90,7 @@ $tier3
 <tbody><tr><th>2 · In scope</th><td>20/60</td><td>22/60</td><td>22/60</td><td>26/60</td></tr>
 <tr><th>3 · Out of catalog</th><td>28/60</td><td>28/60</td><td>28/60</td><td>29/60</td></tr></tbody></table></div>
 <p>With PDF inspection available, six of the eight unresolved workflow attempts passed all checks. Report checks still failed for 059 and 070. Selecting voltage-clamp headers by content resolved slot 232. Slot 133 was outside the replay. <a href="evidence.md#diagnostic-replay">Changed slots and provenance</a></p></section>
-<section id="diagnostics"><small>06 / UNSCORED DIAGNOSTICS · 26 DEC 2026</small><h2>Public smoke testing completed</h2>
+<section id="diagnostics"><small>06 / CA-20 UNSCORED DIAGNOSTICS · 26 DEC 2026</small><h2>Public smoke testing completed</h2>
 <p>All 20 public attempts are unscored. Nine timed out and three had other mismatches. Keep these diagnostics separate from scientific results and retain all models and tasks.</p>
 <div class="wrap"><table><thead><tr><th>Arm</th><th>Accepted</th><th>Timeouts</th><th>Other mismatches</th><th>Actor seconds</th><th>Tools</th><th>Model calls</th><th>Complete usage</th></tr></thead><tbody>$smoke</tbody></table></div>
 <p>Times include failures. All nine timeouts lack complete usage. The plugin arm recorded 18 MCP error events from six distinct failed calls. Two accepted clamp attempts bypassed the plugin.</p>
