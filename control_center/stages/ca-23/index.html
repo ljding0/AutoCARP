@@ -4,8 +4,13 @@
 <a href="../../index.html#evaluation">← Control center</a>
 <section class="architecture studyplan"><p class="eyebrow">CA-23 · Public development examples</p>
 <h1>Does the scientific conclusion hold up?</h1>
-<p>In the <a href="../ca-21/index.html">last replication</a>, native Mistral and Glimmer both passed both trials on three Tier 3 tasks. We will retain those comparisons and test harder decisions on small supplied datasets. These two public examples use synthetic signals. The tables show reference calculations. The development comparison is in preparation.</p>
-<h2 id="public-results">Matched public comparison</h2>
+<p>In the <a href="../ca-21/index.html">last replication</a>, native Mistral and Glimmer both passed both trials on three Tier 3 tasks. We will retain those comparisons and test harder decisions on small supplied datasets. These two public examples use synthetic signals. The tables show reference calculations. The Mac comparison is complete. Ana results await retrieval and verification.</p>
+<h2 id="public-results">Matched public comparison · Mac results</h2>
+<p><strong>All eight Mac attempts passed.</strong> The four plugin attempts showed no observed AutoCARP skill reads, CLI invocations or MCP calls. Both models solved the two public examples with native Pi alone. These runs provide no evidence of a pass-rate advantage.</p>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>With plugin</th><th>Agent seconds</th><th>Tool calls</th><th>Input + output tokens</th></tr></thead>
+<tbody><tr><th>Gemma 4</th><td>2/2</td><td>2/2</td><td>512 → 423</td><td>8 → 8</td><td>49,255 → 67,903</td></tr>
+<tr><th>Nemotron 3.5 Super VL</th><td>2/2</td><td>2/2</td><td>302 → 428</td><td>8 → 9</td><td>49,272 → 162,461</td></tr></tbody></table>
+<p>Resources are summed across two attempts per arm, native first. All eight have complete reported usage. A single trial per task cannot establish a stable timing or cost difference. The other 12 attempts are excluded pending retrieval from Ana.</p>
 <p>Five models × two tasks × two arms give 20 planned attempts. Ana runs Mistral, Glimmer and GPT-OSS. The Mac runs Gemma and Spark-backed Nemotron. Each pair uses the same host, model, input files and budget. The first arm alternates between tasks. No additional simulation is required.</p>
 <p>Each attempt gets 300 seconds, 120 tool calls and an eight-repeat limit. Each answer must include the decision and all supporting values. The examples are public, so this is a development check only.</p>
 <p><a href="public-plan.json">Frozen comparison plan</a> · <a href="../ca-21/index.html">Previous full comparison</a></p>
@@ -25,7 +30,7 @@
 <p><a href="activation/task.md">Task</a> · <a href="activation/input.csv">Input data</a> · <a href="activation/reference.json">Full calculation</a></p>
 <h2>What changed in AutoCARP?</h2>
 <p>Five of six Tier 3 losses against native Pi ended in a timeout. In one Glimmer case, the scientific work passed but the checker treated a CSV as an image and the agent repeated the check. In four losses the logs showed no direct MCP or recognizable CLI call. Those outcomes cannot be attributed to any one helper.</p>
-<p>Candidate <code>b95e824</code> checks numeric tables and PNGs together, moves the detailed workflow examples to an optional reference and directs unsupported ionic models to native openCARP inspection. The installed CLI and MCP passed offline checks. The effect on agent success remains unmeasured.</p>
+<p>Candidate <code>b95e824</code> checks numeric tables and PNGs together, moves the detailed workflow examples to an optional reference and directs unsupported ionic models to native openCARP inspection. The installed CLI and MCP passed offline checks. The table above reports the first matched public checks.</p>
 <h2>How we will check difficulty</h2>
 <p>Each family gets 12 native trials on separate examples with Mistral and Glimmer. To qualify for review, each family needs 3–9 passes overall, 1–5 per model, at least two scientific misses, at most two timeouts and no infrastructure failures. Plugin performance plays no role in selecting tasks. A separate unseen set stays outside development.</p>
 </section></main></html>
