@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AutoCARP · Measuring scientific decisions</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+#history td,#history th {padding:.6rem;text-align:left}
+#history tr.shared {background:#0d94881c}
+#history tr.shared th {border-left:4px solid #0d9488}
+#history caption{text-align:left;padding:.6rem 0;font-weight:bold}
+#history {width:100%;font-variant-numeric:tabular-nums}
+#history td:last-child {font-weight:bold}
+</style>
+<main style="max-width:990px;margin:2rem auto;padding:1rem">
+<a href="../../index.html#evaluation">← Control center</a>
+<section class="architecture studyplan">
+<p class="eyebrow">CA-24 · Paired development pilot</p>
+<h1>Where can a helper improve a scientific decision?</h1>
+<p>In the <a href="../ca-23/index.html#public-results">previous public pilot</a>, native Pi solved every example. The only recorded helper call checked files after the agent had written its answer.</p>
+<h2>New paired tests</h2>
+<p id="status">Preparation in progress. No CA-24 results yet.</p>
+<ul><li><strong>Tier 2 · State transfer.</strong> Audit paired voltage and calcium recordings when the labels disagree.</li>
+<li><strong>Tier 3 · Restitution.</strong> Compare recordings across pacing rates and test whether the conclusion survives alternative measurement choices.</li></ul>
+<p>Mistral on Ana starts with native Pi in Tier 2 and AutoCARP in Tier 3. Gemma on the Mac reverses both orders. Each attempt has 300 seconds and 120 tool calls. Both arms receive identical inputs. A correct answer counts even when the plugin goes unused.</p>
+<p>We will consider a wider test only if all four plugin attempts pass with verified integrity and the evidence shows how a successful helper operation contributed to each answer. See the <a href="../../lab-notes/ca24-pilot.md">analysis plan</a>.</p>
+<h2>Which tasks left little room for improvement?</h2>
+<p>In CA-21, Mistral passed both native attempts on ten tasks. Muse Glimmer did so on five. The highlighted rows show where both achieved 2/2 natively. The same two trials reveal regressions even when a gain is impossible.</p>
+<div style="overflow:auto">
+<table id="history">
+<caption>CA-21 · Accepted attempts out of two, native → AutoCARP</caption>
+<thead><tr><th>Tier</th><th>Task</th><th>Mistral</th><th>Muse Glimmer</th><th>Combined change</th></tr></thead>
+<tbody>
+<tr><td>2</td><th scope="row">Equilibration workflow</th><td>2 → 2</td><td>0 → 2</td><td>+2</td></tr>
+<tr><td>2</td><th scope="row">Niederer convergence</th><td>2 → 2</td><td>1 → 2</td><td>+1</td></tr>
+<tr><td>2</td><th scope="row">Organ initialization</th><td>1 → 2</td><td>2 → 2</td><td>+1</td></tr>
+<tr><td>2</td><th scope="row">Rate adaptation</th><td>2 → 2</td><td>0 → 1</td><td>+1</td></tr>
+<tr><td>2</td><th scope="row">Restitution slope</th><td>2 → 2</td><td>1 → 2</td><td>+1</td></tr>
+<tr><td>2</td><th scope="row">Two-probe recording</th><td>2 → 2</td><td>0 → 0</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">Repolarization dispersion</th><td>2 → 2</td><td>1 → 2</td><td>+1</td></tr>
+<tr class="shared"><td>3</td><th scope="row">Conductive heterogeneity</th><td>2 → 2</td><td>2 → 2</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">Atrial restitution</th><td>2 → 2</td><td>0 → 2</td><td>+2</td></tr>
+<tr class="shared"><td>3</td><th scope="row">Extracellular electrogram</th><td>2 → 2</td><td>2 → 2</td><td>0</td></tr>
+<tr><td>3</td><th scope="row">hERG block</th><td>0 → 0</td><td>2 → 1</td><td>-1</td></tr>
+<tr class="shared"><td>3</td><th scope="row">Voltage clamp</th><td>2 → 2</td><td>2 → 0</td><td>-2</td></tr>
+</tbody></table></div>
+<p>Glimmer gained two passes on atrial restitution and lost two on voltage clamp. Its aggregate Tier 3 tie hides these differences. The table is descriptive. Two attempts cannot establish permanent mastery.</p>
+<p><a href="../../lab-notes/ca21-tier2-pairs.csv">Tier 2 pairs</a> · <a href="../../lab-notes/ca21-tier3-pairs.csv">Tier 3 pairs</a> · <a href="../../lab-notes/ca21-results.md">Full CA-21 analysis</a></p>
+</section></main></html>

@@ -689,6 +689,24 @@ globalThis.autocarpRoadmap = {
       "evidence": [
         "See stages/ca-23/index.html for both public examples, lab-notes/ca23-results.md for the matched analysis and evaluation/ca23/README.md for prospective criteria."
       ]
+    },
+    {
+      "id": "CA-24",
+      "title": "Test state transfer and restitution with matched native controls",
+      "status": "in_progress",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Prepare a fresh paired pilot on Ana and Mac. Verify scientific acceptance and actual helper contribution independently. Keep native difficulty calibration separate.",
+      "depends_on": [
+        "CA-17"
+      ],
+      "acceptance": [
+        "Verify identical task inputs and limits within each pair and retain every outcome.",
+        "Report acceptance, resources and evidence of helper use separately for each tier.",
+        "Require four valid treatment passes with substantive helper use before considering expansion."
+      ],
+      "evidence": [
+        "See stages/ca-24/index.html for the native ceiling comparison and lab-notes/ca24-pilot.md for the prospective plan."
+      ]
     }
   ]
 };
