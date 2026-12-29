@@ -25,6 +25,19 @@ if not CONTROL_CENTER.is_dir():
     CONTROL_CENTER = Path(__file__).resolve().parents[2] / "control_center"
 
 
+def _measurement_options(text):
+    # Detect conflicting requirements before JSON decoding discards earlier keys.
+    def unique(pairs):
+        result = {}
+        for key, value in pairs:
+            if key in result:
+                raise argparse.ArgumentTypeError(f"Duplicate measurement option: {key}")
+            result[key] = value
+        return result
+
+    return json.loads(text, object_pairs_hook=unique)
+
+
 def doctor() -> dict[str, str | None]:
     carputils = importlib.util.find_spec("carputils")
     return {
@@ -176,7 +189,7 @@ def main(argv: list[str] | None = None) -> int:
 
     recording = commands.add_parser("measure", help="Measure scalar IGB fields or grouped CSV beats")
     recording.add_argument("operation", choices=["field-crossings", "beat-measurements"])
-    recording.add_argument("--options", type=json.loads, required=True,
+    recording.add_argument("--options", type=_measurement_options, required=True,
                            help="JSON arguments including a fresh workspace output .json path")
 
     route = commands.add_parser("route", help="Check study support without running a simulation")

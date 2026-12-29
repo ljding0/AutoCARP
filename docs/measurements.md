@@ -59,6 +59,36 @@ correspondence yourself before comparing fields.
   `a < L <= b` and falling requires `a > L >= b`. Both tools interpolate
   linearly. Equality on the first sample alone gives no crossing.
 
+#### Optional regional medians
+
+To require both nodes in the same example, supply a named region.
+
+```sh
+autocarp measure field-crossings --options '{
+  "paths":["calcium.igb"], "unit":"uM", "levels":[6,3],
+  "direction":"falling", "output":"coverage.json",
+  "regions":[{"name":"pair","nodes":[0,1],"min_count":2}]
+}'
+```
+
+At both levels, only one node crosses. Each
+`records[0].crossings[i].regions.pair` reports
+`{"count":1,"missing":1,"eligible":false,"median_ms":null}`.
+The original `times_ms` vectors remain available.
+
+* Give each region a distinct, nonblank name without surrounding spaces,
+  a nonempty list of unique zero-based integer indices and an integer
+  `min_count` from one through the region size. Regions may overlap.
+  The same indices must be valid in every input. Check that they refer
+  to the intended locations in each file.
+* Each field, level and region is measured independently. When
+  `count >= min_count`, the median uses **all** non-null times, averaging
+  the two middle times for an even count. A time of zero counts.
+  Eligibility describes coverage alone.
+* `summary.regions` counts named regions. `summary.ineligible` counts
+  field, level and region combinations below their minimum.
+  Omit `regions` to keep the original output.
+
 ### `beat_measurements`
 
 ```sh

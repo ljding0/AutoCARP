@@ -115,6 +115,82 @@ class MeasurementTests(unittest.TestCase):
         self.assertEqual(crossings[1]["times_ms"][0], 4.375)
         self.assertAlmostEqual(crossings[0]["times_ms"][1], 4.25 + 0.125 / 3)
 
+    def test_regional_coverage_is_per_level_and_field(self):
+        # A synthetic pressure pulse. The crossing at zero is a valid sample.
+        frames = [[0] * 5, [8, 4, 2, 1, 0], [8, 8, 4, 2, 0]]
+        for name, origin in [("left.igb", -2), ("right.igb", 8)]:
+            field(self.root / name, frames, unit="kPa", origin=origin, step=2)
+        opts = dict(
+            paths=["left.igb", "right.igb"], direction="rising", unit="kPa",
+            levels=[2, 4, 8, 9], output="raw.json",
+        )
+        regions = [
+            dict(name="wide", nodes=[3, 0, 1, 2, 4], min_count=3),
+            dict(name="tip", nodes=[1, 4, 0], min_count=2),
+        ]
+        raw = self.checked("field_crossings", opts)
+        self.assertNotIn("regions", raw["parameters"])
+        self.assertNotIn("regions", raw["rules"])
+        self.assertEqual(raw["summary"], dict(fields=2, levels=4, missing=22))
+        data = self.checked("field_crossings", opts | dict(regions=regions, output="regions.json"))
+        self.assertEqual(data["parameters"]["regions"], regions)
+        self.assertEqual(data["sources"], raw["sources"])
+        self.assertEqual(data["summary"], raw["summary"] | dict(regions=2, ineligible=6))
+        for i, shift in enumerate((0, 10)):
+            rows = data["records"][i]["crossings"]
+            stats = [row.pop("regions") for row in rows]
+            self.assertEqual(data["records"][i], raw["records"][i])
+            self.assertEqual(
+                stats[0]["wide"], dict(count=4, missing=1, eligible=True, median_ms=shift - 0.5)
+            )
+            self.assertEqual(
+                stats[1]["wide"], dict(count=3, missing=2, eligible=True, median_ms=shift)
+            )
+            self.assertEqual(
+                stats[2]["wide"], dict(count=2, missing=3, eligible=False, median_ms=None)
+            )
+            self.assertEqual(
+                stats[2]["tip"], dict(count=2, missing=1, eligible=True, median_ms=shift + 1)
+            )
+            self.assertEqual(
+                stats[3]["tip"], dict(count=0, missing=3, eligible=False, median_ms=None)
+            )
+
+    def test_invalid_regions_rejected_before_output(self):
+        region = dict(name="band", nodes=[0, 2], min_count=2)
+        for bad in (
+            None, [], [None], [region, region], {"band": [0, 2]}, "[]",
+            [{k: v for k, v in region.items() if k != "min_count"}],
+            [{"nodes": [1], "min_count": 1}], [{"name": "band", "min_count": 1}],
+        ):
+            self.reject("field_crossings", self.fields | dict(regions=bad))
+        for key, values in {
+            "name": ["", "   ", " band", "band ", 10],
+            "nodes": [[], [0, 0], [0, -1], [0, 4], [0, 1.0], [0, True], [0, "1"], "0,1"],
+            "min_count": [None, 0, -1, 3, True, 1.0, "2"],
+            "minimum": [1],
+        }.items():
+            for value in values:
+                with self.subTest(key=key, value=value):
+                    self.reject("field_crossings", self.fields | dict(regions=[region | {key: value}]))
+        self.reject("field_crossings", self.fields | dict(min_count=2))
+        field(self.root / "short.igb", [[0, 1], [1, 2]])
+        self.reject("field_crossings", self.fields | dict(
+            regions=[region], paths=[self.igb.name, "short.igb"]
+        ))
+
+    def test_cli_rejects_conflicting_minimums(self):
+        opts = self.fields | dict(regions=[dict(name="one", nodes=[0, 2], min_count=1)])
+        raw = json.dumps(opts).replace('"min_count": 1', '"min_count": 2, "min_count": 1')
+        result = subprocess.run(
+            [sys.executable, "-IB", "-m", "autocarp.cli", "measure", "field-crossings",
+             "--options", raw],
+            cwd=self.root, capture_output=True, text=True, timeout=10,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Duplicate measurement option: min_count", result.stderr)
+        self.assertFalse((self.root / opts["output"]).exists())
+
     def test_sustained_recovery_capture_and_references(self):
         result = self.checked("beat_measurements", self.beats)
         self.assertEqual(result["summary"], dict(groups=3, captured=2, complete=0))
@@ -318,8 +394,21 @@ class MeasurementTests(unittest.TestCase):
                 await client.initialize()
                 tools = {t.name: t.inputSchema for t in (await client.list_tools()).tools}
                 self.assertEqual(set(tools), {"beat_measurements", "field_crossings"})
-                for op, opts in [("beat_measurements", self.beats), ("field_crossings", self.fields)]:
-                    self.assertEqual(set(tools[op]["required"]), set(opts))
+                schema = tools["field_crossings"]
+                self.assertNotIn("$ref", json.dumps(schema))
+                self.assertNotIn("regions", schema["required"])
+                region = schema["properties"]["regions"]["items"]
+                self.assertEqual(set(region["required"]), {"name", "nodes", "min_count"})
+                self.assertEqual(region["properties"]["nodes"]["items"]["type"], "integer")
+                grouped = self.fields | dict(
+                    output="regional.json", regions=[dict(name="band", nodes=[0, 2], min_count=2)]
+                )
+                for op, opts in [
+                    ("beat_measurements", self.beats),
+                    ("field_crossings", self.fields),
+                    ("field_crossings", grouped),
+                ]:
+                    self.assertEqual(set(tools[op]["required"]), set(opts) - {"regions"})
                     for k, v in opts.items():
                         if isinstance(v, list):
                             self.assertEqual(tools[op]["properties"][k]["type"], "array")
@@ -346,7 +435,11 @@ class MeasurementTests(unittest.TestCase):
                         json.loads(p.stdout)["measurement_artifact"]["sha256"],
                         r.structuredContent["measurement_artifact"]["sha256"],
                     )
-                for bad in (dict(unit="nM"), dict(levels="[1]"), dict(paths=["../x.igb"])):
+                for bad in (
+                    dict(unit="nM"), dict(levels="[1]"), dict(paths=["../x.igb"]),
+                    dict(regions=[dict(name="band", nodes=[1])]),
+                    dict(regions=[dict(name="band", nodes=[-1], min_count=1)]),
+                ):
                     opts = self.fields | bad | dict(output="invalid.json")
                     err = await client.call_tool("field_crossings", opts)
                     self.assertTrue(err.isError)
