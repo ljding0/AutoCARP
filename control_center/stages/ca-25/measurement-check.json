@@ -1,0 +1,102 @@
+{
+  "study": "CA-25",
+  "scope": "Offline measurement parity on exposed public recordings only. No model, scoring, adoption, or speed inference.",
+  "source": "6c35bd3b929986ae6172f09049c05562c9dd294e",
+  "candidate": "a580eaf80644baba5e7cac858fc160c90314c79a",
+  "wheel_sha256": "09b53735d4f84565ee72ee257c789416665df9fcaf5b9afd4f4f0cc1f7f52ce9",
+  "check_sha256": "ff7df2a50a37c32cd7a1fff6929683ae6607acf9c605007b5f7ce7a00236efa2",
+  "python": "3.12.11",
+  "mcp": "1.30.0",
+  "interface": "autocarp-mcp --recording-only / stdio / measure",
+  "inputs": {
+    "transfer": {
+      "A_cai.igb": "4bd87e29977d38cfe941fe392ed0fe4abdae8b896acc107b0ce2c57d4b3f5b2e",
+      "A_vm.igb": "b489fbce6d9754c51ac94fd58f743c32ded83f8e00b1e05177a92cfa6e6d3844",
+      "B_cai.igb": "8e818b57d76870c92aa98c7e21e05541d4d15fa816bbc28d46fa80e3862fc5ff",
+      "B_vm.igb": "e6d86d67d85dc3647d1b89d85c66cc5065b318e8f4fee0174eb99175e908bc63",
+      "task.md": "8998b3856d3aeeca20981f1b4935b09a8449c0086a1ee2b03a8bdf067ef3cf2d"
+    },
+    "restitution": {
+      "recordings.csv": "54522d51337ffeeb27feabc2e2bc7830e090d4f0ebde7eb3e8453a529da0bdd3",
+      "task.md": "e8425d2b445ea335b48ba87ae73125b10940a91bce12b2666734ca1d9b27fcee"
+    }
+  },
+  "input_root": "evaluation/ca24/public",
+  "inputs_unchanged": true,
+  "provenance": {
+    "transfer": "CA-02, DrouhardRoberge, 03B_study_prep_init",
+    "source_record": "tests/fixtures/cell_to_tissue/provenance.json",
+    "source_record_sha256": "84dc5407db9799ece46d68f081651fcbbe9de6263f8986f9d93a95402f5a217f",
+    "openCARP_release": "v20.0",
+    "commits": {
+      "openCARP": "ffce19513ca90235192fff261160f53167921877",
+      "carputils": "49bc2a4eabc5efc019aab174142ddf89fda18812",
+      "experiments": "885ef12eda22afe5545d4181e3b189923b54b76f"
+    },
+    "restitution": "Synthetic data from evaluation/ca24/generate.py",
+    "generator_sha256": "a78030a46162dfed50b3f84c93ec1da3942dbf3e1f570fd61dee6c2e6efa96f0"
+  },
+  "comparison": "Independent exact rational first rising interpolation from original samples, left < level <= right. CSV clocks expressed relative to each stimulus. Tolerance 1e-10 ms. Vectors hashed as node-ordered little-endian float64 ms.",
+  "activation_batch": [
+    {
+      "file": "A_vm.igb",
+      "threshold_mV": -30,
+      "n": 2601,
+      "exact": 2564,
+      "max_abs_error_ms": 3.552713678800501e-15,
+      "vector_sha256": "505fc3d5ce6d467b93f5e4f0c6fc4b71432017a48356ea1de784f1109fcd4bb7",
+      "independent_sha256": "070677c77bcf66a593a8ea88aae1b746e3418bc5369eae2452043954eaeca5c1"
+    },
+    {
+      "file": "A_vm.igb",
+      "threshold_mV": -10,
+      "n": 2601,
+      "exact": 2514,
+      "max_abs_error_ms": 3.552713678800501e-15,
+      "vector_sha256": "93e791117d3904f8fe201cf29a1b88918e4122795e7f7937bf61cc8824e08e62",
+      "independent_sha256": "9743feeab7f80c236ce915bcb8183b888a2e4ca4aca66a2aa10632417fd1ab45"
+    },
+    {
+      "file": "B_vm.igb",
+      "threshold_mV": -30,
+      "n": 2601,
+      "exact": 2573,
+      "max_abs_error_ms": 3.552713678800501e-15,
+      "vector_sha256": "8297fb6e9afd6a0b08ab7618500239386d5298619386f53ae1e41017fee158ed",
+      "independent_sha256": "e61b96bb3aca4ad46764490f9f3efebd21f5e5940956fd693cd8e0bf27735ae6"
+    },
+    {
+      "file": "B_vm.igb",
+      "threshold_mV": -10,
+      "n": 2601,
+      "exact": 2535,
+      "max_abs_error_ms": 3.552713678800501e-15,
+      "vector_sha256": "c4ce9590ac5794708afa885e9450377f2983e80958fc296fbaa551bc17e5f77a",
+      "independent_sha256": "7eda3876796c95b9d39d52bf15968a2a4e7e35d811bcc169e5e8e9e7b362e5b7"
+    }
+  ],
+  "trace_batch": {
+    "threshold_mV": -20,
+    "groups": 12,
+    "found": 11,
+    "absent": 1,
+    "matched_absences": 1,
+    "max_first_error_ms": 9.059419880941277e-14,
+    "exact_first": 2,
+    "all_rises": 11,
+    "passing_manual_capture": 11,
+    "comparison_sha256": "8fdbc6f0f8bc88546419f08de92db3bbccb0abf5f689c09db4ff6ca695105904"
+  },
+  "successful_operations": 3,
+  "unexpected_failures": 0,
+  "negative_control": {
+    "input": "A_cai.igb",
+    "expected": "reject non-mV field",
+    "error": "Activation measurement requires Vm in mV and a finite threshold",
+    "output_written": false
+  },
+  "manual": {
+    "transfer": "Identify paced Vm and Cai independently from initial medians, compute rank spreads and paired shifts, interpolate Cai in its own units for matched node delays and test both spread changes.",
+    "restitution": "Subtract stimulus offsets, select baseline and early peak, verify capture and onset window, find sustained post-peak recoveries, compute paired APDs, exclusions, median and leave-one-out decision."
+  }
+}

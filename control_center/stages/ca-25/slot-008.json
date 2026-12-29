@@ -1,0 +1,42 @@
+{
+  "campaign": "CA-25",
+  "slot": "008",
+  "condition": "Gemma native Pi, state transfer",
+  "scope": "Two tool results from reading answer.json, timed relative to the user message. The actor limit uses the separate supervisor clock. Original verdict retained.",
+  "receipt_sha256": "a69fac350298c2d6bc168f238724d43ce1f53861fa237a773c28dad55154620d",
+  "events_sha256": "34f8d59bf46afd342960758b2a53eba57d89076eefc1389004afd1c120e4e784",
+  "calcium_delay_order": [
+    "default",
+    "paced"
+  ],
+  "reference_ms": [
+    4.427766940403455,
+    4.526284294474603
+  ],
+  "readbacks": [
+    {
+      "seconds_after_prompt": 141.147,
+      "readback_sha256": "eabebc3e6750c73ff4311ed4db93dc4b63e9c371dfd8ad04cdcf7645548a2ee1",
+      "calcium_delay_ms": [
+        4.185449600219727,
+        4.784664154052734
+      ],
+      "failed_fields": [
+        "calcium_delay_ms"
+      ]
+    },
+    {
+      "seconds_after_prompt": 224.53,
+      "readback_sha256": "43acde6f468e102db51a2af35d722048fd6f9c07610fbadf2903f482a8fc1380",
+      "calcium_delay_ms": [
+        4.427766799926758,
+        4.526284217834473
+      ],
+      "failed_fields": []
+    }
+  ],
+  "elapsed_seconds": 300.1223557500052,
+  "outcome": "time_limit",
+  "artifact_correct": true,
+  "accepted": false
+}
