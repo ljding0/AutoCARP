@@ -6,7 +6,7 @@
 
 ## CA-24 paired development pilot
 
-[Preregistration](ca24-pilot.md) · Eight planned attempts. Report tiers separately. Expansion requires four independently verified treatment passes with substantive helper use and valid integrity.
+[Preregistration](ca24-pilot.md) · [Terminal report](ca24-results.md) · All eight retained. Expansion blocked by absent substantive use and a treatment timeout. [Separate offline fixture](ca24-fixture.md). Expansion requires four independently verified treatment passes with substantive helper use and valid integrity.
 
 ## CA-23 public development comparison
 

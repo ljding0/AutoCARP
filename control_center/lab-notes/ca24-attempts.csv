@@ -1,0 +1,9 @@
+slot,tier,task,model,host,arm,trial,outcome,accepted,finished,artifact_correct,seconds,tools,failed_calls,skill_reads,artifact_checks,cli_calls,helper_errors,substantive_use,usage_complete,input_tokens,output_tokens
+000,2,transfer,mistral-5-flash,ana,native,1,pass,True,True,True,46.91604646098858,5,0,0,0,0,0,,True,15439,1927
+001,2,transfer,mistral-5-flash,ana,autocarp,1,pass,True,True,True,82.07617456099251,9,0,1,1,0,0,False,True,119779,4712
+002,3,restitution,mistral-5-flash,ana,autocarp,1,pass,True,True,True,122.51136833700002,11,0,1,1,0,0,False,True,154818,6703
+003,3,restitution,mistral-5-flash,ana,native,1,pass,True,True,True,114.16954794799676,6,0,0,0,0,0,,True,38751,7047
+004,2,transfer,gemma-4-31b-it-nvfp4,mac,autocarp,1,accepted,True,True,True,262.80033449997427,8,2,0,0,0,0,False,True,82969,7289
+005,2,transfer,gemma-4-31b-it-nvfp4,mac,native,1,accepted,True,True,True,259.3243769580149,8,1,0,0,0,0,,True,50027,7037
+006,3,restitution,gemma-4-31b-it-nvfp4,mac,native,1,time_limit,False,False,True,300.1591785000055,9,2,0,0,0,0,,False,,
+007,3,restitution,gemma-4-31b-it-nvfp4,mac,autocarp,1,time_limit,False,False,True,300.3483464589808,9,2,0,0,0,0,False,False,,
