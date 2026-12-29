@@ -744,6 +744,25 @@
         "See stages/ca-26/index.html, lab-notes/ca26-pilot.md and lab-notes/ca26-results.md for the protocol, Mac results and measurement review. The four Mac records are in lab-notes/ca26-attempts.csv.",
         "See docs/measurements.md for the opt-in interface, evaluation/ca26/README.md for the public packets and tests/test_ca26_measurements.py for independent checks against the reference."
       ]
+    },
+    {
+      "id": "CA-27",
+      "title": "Check coverage before reporting regional crossing medians",
+      "status": "verified",
+      "area": "Scientific analysis",
+      "summary": "Offline check only. The optional regional minimum withheld one median and returned 35. All matched the original reference. Live adoption remains untested.",
+      "depends_on": [
+        "CA-25"
+      ],
+      "acceptance": [
+        "Preserve individual values and missing crossings when computing region counts and medians.",
+        "Check the exact minimum, insufficient coverage and omitted regions through the CLI and MCP.",
+        "Compare all 36 station results against the original reference and expose the node times."
+      ],
+      "evidence": [
+        "See stages/ca-27/index.html, stations.json in that folder and lab-notes/ca27-regions.md for the reproducible comparison.",
+        "See docs/measurements.md, tests/test_measurements.py and tests/test_ca27_coverage.py for interface checks and the 324 coverage cases."
+      ]
     }
   ]
 }

@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-27 regional coverage](ca27-regions.md) | Offline check of 36 station summaries and the six-node minimum |
 | [CA-26 Mac results](ca26-results.md) | [Four sealed attempts](ca26-attempts.csv) · Ana unstarted |
 | [CA-26 paired measurement pilot](ca26-pilot.md) | Eight planned attempts with separate host releases and contribution review |
 | [CA-25 terminal report](ca25-results.md) | [Twelve attempts](ca25-attempts.csv) with separate tier and adoption decisions |

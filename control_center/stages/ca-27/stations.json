@@ -1,0 +1,756 @@
+{
+  "scope": "Offline check on exposed CA-26 synthetic fields. No model attempts or changes of grade.",
+  "oracle_sha256": "31aad3e8df147ab4e517a7c3b98133d6e2955cb1e17994e0d0db979ac8176297",
+  "measurement_sha256": "564e131415da964c9df3bd3aefcc54083a280cb23b58950fdb7c6eddb87054bc",
+  "parameters": {
+    "unit": "mV",
+    "direction": "rising",
+    "levels": [
+      -25.0
+    ],
+    "regions": [
+      {
+        "name": "proximal",
+        "nodes": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "min_count": 6
+      },
+      {
+        "name": "middle",
+        "nodes": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "min_count": 6
+      },
+      {
+        "name": "distal",
+        "nodes": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "min_count": 6
+      }
+    ]
+  },
+  "sources": [
+    {
+      "path": "A0.igb",
+      "bytes": 9124,
+      "sha256": "52062301296c34031a10f2ec915a88b9697cb2228807911f6986cc33c2a420ab"
+    },
+    {
+      "path": "A1.igb",
+      "bytes": 5128,
+      "sha256": "b75ef96d858d0e38c8d0af6c5c3b54e72a8a1692f7a97dde6ec5b99612ad74c4"
+    },
+    {
+      "path": "A2.igb",
+      "bytes": 6424,
+      "sha256": "ac17e0fb24fa73a7826c422189adf75cc8cc5d71c01afb36d9faaace4046ccb9"
+    },
+    {
+      "path": "B0.igb",
+      "bytes": 5128,
+      "sha256": "4ca921f944a4079cf363342fbff2b6145be02d75299d8706788707b179cf0838"
+    },
+    {
+      "path": "B1.igb",
+      "bytes": 6424,
+      "sha256": "f78e7fbc0fe6412b0191af3c39ef0456d9e25b2d6281190612120e9469a906ed"
+    },
+    {
+      "path": "B2.igb",
+      "bytes": 9124,
+      "sha256": "6dd8b8c7128452519403410b8ff8acb45014fdb946d18b1dc0ce2d1ae2d494b8"
+    },
+    {
+      "path": "C0.igb",
+      "bytes": 6424,
+      "sha256": "35ebcbd13ac60e3546d27a8cb6dcdafa53796e49ee0d3e1759ef66c9fa03ea68"
+    },
+    {
+      "path": "C1.igb",
+      "bytes": 9124,
+      "sha256": "e3b6bb68caeae4c41a65c5797cf35381282c36ad9f790c4e0c9ebf7a38faba99"
+    },
+    {
+      "path": "C2.igb",
+      "bytes": 5128,
+      "sha256": "2ea3d48eda378686536968cc055f7ed90bc056ed27f12e2650c46765469f908c"
+    },
+    {
+      "path": "D0.igb",
+      "bytes": 9124,
+      "sha256": "a4648f2ec119f4b5d9a98c6a8c2ffd9aa121aa750b8a977145791ea505433d35"
+    },
+    {
+      "path": "D1.igb",
+      "bytes": 5128,
+      "sha256": "221475c92111784c8df7d0291ecc58e47719cb403089f9174b366a8cc0b6e9aa"
+    },
+    {
+      "path": "D2.igb",
+      "bytes": 6424,
+      "sha256": "89b080a42ddf8f2f2f1f0f3de6da8531d6efecc37fba09c9db1b4c4580c74984"
+    }
+  ],
+  "summary": {
+    "fields": 12,
+    "levels": 1,
+    "missing": 21,
+    "regions": 3,
+    "ineligible": 1
+  },
+  "stations": {
+    "A0": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 52.375
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 56.625
+      },
+      {
+        "name": "distal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 60.875
+      }
+    ],
+    "A1": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 52.625
+      },
+      {
+        "name": "middle",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 60.8125
+      },
+      {
+        "name": "distal",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 69.3125
+      }
+    ],
+    "A2": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 60.875
+      },
+      {
+        "name": "middle",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 68.5625
+      },
+      {
+        "name": "distal",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 77.8125
+      }
+    ],
+    "B0": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 58.875
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 62.875
+      },
+      {
+        "name": "distal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 66.625
+      }
+    ],
+    "B1": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 59.125
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 63.625
+      },
+      {
+        "name": "distal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 75.375
+      }
+    ],
+    "B2": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 67.125
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 71.625
+      },
+      {
+        "name": "distal",
+        "count": 7,
+        "missing": 2,
+        "eligible": true,
+        "median_ms": 75.375
+      }
+    ],
+    "C0": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 66.375
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 71.125
+      },
+      {
+        "name": "distal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 75.875
+      }
+    ],
+    "C1": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 66.625
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 74.625
+      },
+      {
+        "name": "distal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 83.125
+      }
+    ],
+    "C2": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 74.625
+      },
+      {
+        "name": "middle",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 82.5625
+      },
+      {
+        "name": "distal",
+        "count": 5,
+        "missing": 4,
+        "eligible": false,
+        "median_ms": null
+      }
+    ],
+    "D0": [
+      {
+        "name": "proximal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 73.625
+      },
+      {
+        "name": "middle",
+        "count": 7,
+        "missing": 2,
+        "eligible": true,
+        "median_ms": 77.375
+      },
+      {
+        "name": "distal",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 81.875
+      }
+    ],
+    "D1": [
+      {
+        "name": "proximal",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 73.8125
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 79.375
+      },
+      {
+        "name": "distal",
+        "count": 6,
+        "missing": 3,
+        "eligible": true,
+        "median_ms": 86.5625
+      }
+    ],
+    "D2": [
+      {
+        "name": "proximal",
+        "count": 8,
+        "missing": 1,
+        "eligible": true,
+        "median_ms": 81.3125
+      },
+      {
+        "name": "middle",
+        "count": 9,
+        "missing": 0,
+        "eligible": true,
+        "median_ms": 87.75
+      },
+      {
+        "name": "distal",
+        "count": 6,
+        "missing": 3,
+        "eligible": true,
+        "median_ms": 94.3125
+      }
+    ]
+  },
+  "times_ms": {
+    "A0": [
+      54.25,
+      51.5,
+      52.5,
+      51.75,
+      52.625,
+      52.25,
+      52.0,
+      53.0,
+      52.375,
+      58.5,
+      55.75,
+      56.75,
+      56.0,
+      56.875,
+      56.5,
+      56.25,
+      57.25,
+      56.625,
+      62.75,
+      60.0,
+      61.0,
+      60.25,
+      61.125,
+      60.75,
+      60.5,
+      61.5,
+      60.875
+    ],
+    "A1": [
+      54.5,
+      51.75,
+      52.75,
+      52.0,
+      52.875,
+      52.5,
+      52.25,
+      53.25,
+      52.625,
+      null,
+      60.0,
+      61.0,
+      60.25,
+      61.125,
+      60.75,
+      60.5,
+      61.5,
+      60.875,
+      null,
+      68.5,
+      69.5,
+      68.75,
+      69.625,
+      69.25,
+      69.0,
+      70.0,
+      69.375
+    ],
+    "A2": [
+      62.75,
+      60.0,
+      61.0,
+      60.25,
+      61.125,
+      60.75,
+      60.5,
+      61.5,
+      60.875,
+      null,
+      67.75,
+      68.75,
+      68.0,
+      68.875,
+      68.5,
+      68.25,
+      69.25,
+      68.625,
+      null,
+      77.0,
+      78.0,
+      77.25,
+      78.125,
+      77.75,
+      77.5,
+      78.5,
+      77.875
+    ],
+    "B0": [
+      60.75,
+      58.0,
+      59.0,
+      58.25,
+      59.125,
+      58.75,
+      58.5,
+      59.5,
+      58.875,
+      64.75,
+      62.0,
+      63.0,
+      62.25,
+      63.125,
+      62.75,
+      62.5,
+      63.5,
+      62.875,
+      68.5,
+      65.75,
+      66.75,
+      66.0,
+      66.875,
+      66.5,
+      66.25,
+      67.25,
+      66.625
+    ],
+    "B1": [
+      61.0,
+      58.25,
+      59.25,
+      58.5,
+      59.375,
+      59.0,
+      58.75,
+      59.75,
+      59.125,
+      65.5,
+      62.75,
+      63.75,
+      63.0,
+      63.875,
+      63.5,
+      63.25,
+      64.25,
+      63.625,
+      77.25,
+      74.5,
+      75.5,
+      74.75,
+      75.625,
+      75.25,
+      75.0,
+      76.0,
+      75.375
+    ],
+    "B2": [
+      69.0,
+      66.25,
+      67.25,
+      66.5,
+      67.375,
+      67.0,
+      66.75,
+      67.75,
+      67.125,
+      73.5,
+      70.75,
+      71.75,
+      71.0,
+      71.875,
+      71.5,
+      71.25,
+      72.25,
+      71.625,
+      null,
+      null,
+      75.5,
+      74.75,
+      75.625,
+      75.25,
+      75.0,
+      76.0,
+      75.375
+    ],
+    "C0": [
+      68.25,
+      65.5,
+      66.5,
+      65.75,
+      66.625,
+      66.25,
+      66.0,
+      67.0,
+      66.375,
+      73.0,
+      70.25,
+      71.25,
+      70.5,
+      71.375,
+      71.0,
+      70.75,
+      71.75,
+      71.125,
+      77.75,
+      75.0,
+      76.0,
+      75.25,
+      76.125,
+      75.75,
+      75.5,
+      76.5,
+      75.875
+    ],
+    "C1": [
+      68.5,
+      65.75,
+      66.75,
+      66.0,
+      66.875,
+      66.5,
+      66.25,
+      67.25,
+      66.625,
+      76.5,
+      73.75,
+      74.75,
+      74.0,
+      74.875,
+      74.5,
+      74.25,
+      75.25,
+      74.625,
+      85.0,
+      82.25,
+      83.25,
+      82.5,
+      83.375,
+      83.0,
+      82.75,
+      83.75,
+      83.125
+    ],
+    "C2": [
+      76.5,
+      73.75,
+      74.75,
+      74.0,
+      74.875,
+      74.5,
+      74.25,
+      75.25,
+      74.625,
+      null,
+      81.75,
+      82.75,
+      82.0,
+      82.875,
+      82.5,
+      82.25,
+      83.25,
+      82.625,
+      null,
+      null,
+      null,
+      null,
+      91.375,
+      91.0,
+      90.75,
+      91.75,
+      91.125
+    ],
+    "D0": [
+      75.5,
+      72.75,
+      73.75,
+      73.0,
+      73.875,
+      73.5,
+      73.25,
+      74.25,
+      73.625,
+      null,
+      null,
+      77.5,
+      76.75,
+      77.625,
+      77.25,
+      77.0,
+      78.0,
+      77.375,
+      83.75,
+      81.0,
+      82.0,
+      81.25,
+      82.125,
+      81.75,
+      81.5,
+      82.5,
+      81.875
+    ],
+    "D1": [
+      null,
+      73.0,
+      74.0,
+      73.25,
+      74.125,
+      73.75,
+      73.5,
+      74.5,
+      73.875,
+      81.25,
+      78.5,
+      79.5,
+      78.75,
+      79.625,
+      79.25,
+      79.0,
+      80.0,
+      79.375,
+      null,
+      null,
+      null,
+      86.0,
+      86.875,
+      86.5,
+      86.25,
+      87.25,
+      86.625
+    ],
+    "D2": [
+      null,
+      80.5,
+      81.5,
+      80.75,
+      81.625,
+      81.25,
+      81.0,
+      82.0,
+      81.375,
+      89.625,
+      86.875,
+      87.875,
+      87.125,
+      88.0,
+      87.625,
+      87.375,
+      88.375,
+      87.75,
+      null,
+      null,
+      null,
+      93.75,
+      94.625,
+      94.25,
+      94.0,
+      95.0,
+      94.375
+    ]
+  }
+}
