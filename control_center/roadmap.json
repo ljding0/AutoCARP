@@ -722,7 +722,8 @@
         "Review the four lightweight attempts for a substantive helper contribution and report the decision on wider testing."
       ],
       "evidence": [
-        "See stages/ca-25/index.html and lab-notes/ca25-pilot.md for the three configurations and frozen protocol."
+        "See stages/ca-25/index.html and lab-notes/ca25-pilot.md for the three configurations and frozen protocol.",
+        "Offline MCP check on public recordings reproduced 10,404 voltage crossing times and 12 CSV groups within 1e-10 ms. See evaluation/ca25/README.md and stages/ca-25/measurement-check.json. These direct calls are separate from model results."
       ]
     }
   ]
