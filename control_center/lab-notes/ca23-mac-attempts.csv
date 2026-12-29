@@ -1,0 +1,9 @@
+slot,model,task,trial,arm,outcome,seconds,tools,mcp_calls,cli_calls,skill_reads,usage_complete,cacheRead,cacheWrite,input,output,reasoning
+008,gemma-4-31b-it-nvfp4,activation,1,native,accepted,264.42426329199225,4,0,0,0,True,0,0,16595,8195,0
+009,gemma-4-31b-it-nvfp4,activation,1,autocarp,accepted,192.8285699590342,4,0,0,0,True,0,0,29998,5418,0
+010,gemma-4-31b-it-nvfp4,clamp,1,autocarp,accepted,230.34350129199447,4,0,0,0,True,0,0,25999,6488,0
+011,gemma-4-31b-it-nvfp4,clamp,1,native,accepted,247.70815083297202,4,0,0,0,True,0,0,16968,7497,0
+016,nemotron-3.5-super-vl-120b-nvfp4,activation,1,native,accepted,120.01849854097236,4,0,0,0,True,0,0,16930,4494,3022
+017,nemotron-3.5-super-vl-120b-nvfp4,activation,1,autocarp,accepted,191.77442079101456,5,0,0,0,True,0,0,83479,6262,4607
+018,nemotron-3.5-super-vl-120b-nvfp4,clamp,1,autocarp,accepted,236.29253154201433,4,0,0,0,True,0,0,66221,6499,5006
+019,nemotron-3.5-super-vl-120b-nvfp4,clamp,1,native,accepted,182.38368329097284,4,0,0,0,True,0,0,21314,6534,5303
