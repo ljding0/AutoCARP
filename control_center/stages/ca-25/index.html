@@ -3,24 +3,171 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recording-only pilot · AutoCARP</title>
+<title>Lightweight vs full AutoCARP and native Pi · CA-25</title>
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="report.css">
 <link rel="icon" href="data:,">
+<script src="compare.js" defer></script>
 </head>
 <body>
-<header class="topbar"><div class="frame bar-content"><div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div><a class="location" href="../../index.html#evaluation">Control center ↗</a></div></header>
+<header class="topbar">
+  <div class="frame bar-content">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+    <a class="location" href="../../index.html#evaluation">Control center ↗</a>
+  </div>
+</header>
 <main class="frame">
-<section class="overview" style="display:block"><p class="eyebrow">CA-25 · Recording-only pilot · 29 Dec 2026</p>
-<h1 style="max-width:24ch">Does a smaller tool set help?</h1>
-<p class="goal">Twelve fresh attempts on two public tasks. We compare the same model, files and time budget in three configurations. Verification is in progress.</p></section>
-<section class="architecture studyplan">
-<h2>Matched comparisons</h2>
-<p>Each model gets one attempt per configuration and task, with 300 seconds and 120 tool calls. Mistral runs on Ana and Gemma on the Mac. Both tasks were used in <a href="../ca-24/index.html">CA-24</a>. Those earlier outcomes stay separate.</p>
-<table><thead><tr><th>Configuration</th><th>Tools exposed</th><th>AutoCARP access</th></tr></thead><tbody>
-<tr><th>Native Pi</th><td>4</td><td>None</td></tr>
-<tr><th>Full plugin</th><td>25</td><td>21 additional tools and both skills</td></tr>
-<tr><th>Recording-only</th><td>5</td><td>One additional tool for CSV and voltage measurements</td></tr>
-</tbody></table>
-<p>Tier 2 asks the agent to reconcile four tissue recordings. Tier 3 asks whether a conclusion about repolarization survives a change in measurement or exclusion of one preparation. A correct numerical answer saved at timeout remains a timeout.</p>
-<p><a href="../../lab-notes/ca25-pilot.md">Read the plan and decision rule</a> · <a href="../ca-24/index.html">Review the reference calculations</a></p>
-</section></main></body></html>
+<section class="overview">
+  <div>
+    <p class="eyebrow">CA-25 · Recording-only pilot · 29 Dec 2026</p>
+    <h1>Did one tool help?</h1>
+    <p class="goal" id="headline">Both plugin modes finished one more Tier 2 attempt than native Pi. All three tied on Tier 3. Neither model used the lightweight tool.</p>
+  </div>
+  <aside class="note" id="decision"><b>0 of 4 used it</b>Three lightweight attempts passed, but none used a measurement from the tool. Wider testing stays on hold.</aside>
+</section>
+<section class="architecture" aria-labelledby="results-title">
+  <p class="eyebrow">One attempt per cell</p>
+  <h2 id="results-title">Accepted attempts by model</h2>
+  <p id="summary">Within each row, native Pi, full AutoCARP and lightweight AutoCARP received the same files and task prompt. Each had 300 seconds and 120 tool calls. Compare across a row because the model and host change together.</p>
+  <div class="results">
+<!-- outcomes -->
+<div><h3 id="tier-2">Tier 2 · State transfer</h3>
+<table aria-labelledby="tier-2"><thead><tr><th scope="col">Model</th>
+<th scope="col">Native Pi</th><th scope="col">Full</th><th scope="col">Lightweight</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash<small>Ana</small></th>
+<td data-passed="true">Pass</td>
+<td data-passed="true">Pass</td>
+<td data-passed="true">Pass</td>
+</tr>
+<tr><th scope="row">Gemma 4<small>Mac</small></th>
+<td data-passed="false">Timeout</td>
+<td data-passed="true">Pass</td>
+<td data-passed="true">Pass</td>
+</tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th>
+<td>1/2</td>
+<td>2/2</td>
+<td>2/2</td>
+</tr></tfoot></table></div>
+<div><h3 id="tier-3">Tier 3 · Restitution</h3>
+<table aria-labelledby="tier-3"><thead><tr><th scope="col">Model</th>
+<th scope="col">Native Pi</th><th scope="col">Full</th><th scope="col">Lightweight</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash<small>Ana</small></th>
+<td data-passed="true">Pass</td>
+<td data-passed="true">Pass</td>
+<td data-passed="true">Pass</td>
+</tr>
+<tr><th scope="row">Gemma 4<small>Mac</small></th>
+<td data-passed="false">Timeout</td>
+<td data-passed="false">Timeout</td>
+<td data-passed="false">Timeout</td>
+</tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th>
+<td>1/2</td>
+<td>1/2</td>
+<td>1/2</td>
+</tr></tfoot></table></div>
+<!-- /outcomes -->
+  </div>
+  <p id="interpretation"><strong>Tier 2.</strong> All six answers matched the reference. Gemma’s native Pi attempt timed out after writing a correct file. The difference in acceptance came from finishing on time.</p>
+  <p><strong>Tier 3.</strong> All three Gemma attempts tried to import pandas, which was unavailable. Native Pi and lightweight AutoCARP recovered and wrote identical correct files. The full plugin attempt left an empty file. All three timed out, so none counted as a pass.</p>
+  <details>
+    <summary>What happened in Gemma’s native Tier 2 run?</summary>
+    <p>When Gemma read its first answer about 141 seconds after the prompt, only the calcium delays were incorrect. It corrected its calculation. At 225 seconds it read back the exact file later found at timeout. Every required field then matched the independent reference.</p>
+    <p>The default and paced delays changed from 4.1854 and 4.7847 ms to 4.4278 and 4.5263 ms. The supervisor stopped the attempt at 300.12 seconds. The original timeout stands because the agent had to finish within 300 seconds.</p>
+    <a href="slot-008.json">Inspect both readings, the reference and file hashes</a>
+  </details>
+</section>
+<section class="architecture" aria-labelledby="resources-title">
+  <p class="eyebrow">Compare the three configurations</p>
+  <h2 id="resources-title">What changed in each run?</h2>
+  <div id="metrics" role="group" aria-label="Resource shown in all four panels" hidden>
+    <button type="button" data-metric="first">First input tokens</button>
+    <button type="button" data-metric="total">Total tokens</button>
+    <button type="button" data-metric="time">Elapsed time</button>
+    <button type="button" data-metric="tools">Tool calls</button>
+    <button type="button" data-metric="bytes">Tool description bytes</button>
+  </div>
+  <p id="explanation" role="status">Reported input tokens for the first request.</p>
+  <div class="charts">
+<!-- resources -->
+<div class="chart" data-all-finished="true">
+<h3>Tier 2 · Mistral 5 Flash <span>on Ana</span></h3>
+<div class="bar" data-arm="native" data-slot="000" data-time="37.47125525299634" data-tools="6" data-bytes="2841" data-first="1286" data-total="23708">
+<span>Native Pi</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,286</strong></div>
+<div class="bar" data-arm="autocarp" data-slot="001" data-time="52.03861634198984" data-tools="8" data-bytes="38171" data-first="11119" data-total="110883">
+<span>Full</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>11,119</strong></div>
+<div class="bar" data-arm="lightweight" data-slot="002" data-time="51.4980344009964" data-tools="6" data-bytes="3477" data-first="1462" data-total="27547">
+<span>Lightweight</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,462</strong></div>
+<small></small></div>
+<div class="chart" data-all-finished="false">
+<h3>Tier 2 · Gemma 4 <span>on Mac</span></h3>
+<div class="bar" data-arm="native" data-slot="008" data-time="300.1223557500052" data-tools="12" data-bytes="2841" data-first="1367" data-total="">
+<span>Native Pi</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,367</strong></div>
+<div class="bar" data-arm="autocarp" data-slot="007" data-time="259.85685199999716" data-tools="7" data-bytes="38171" data-first="4133" data-total="67892">
+<span>Full</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>4,133</strong></div>
+<div class="bar" data-arm="lightweight" data-slot="006" data-time="280.550115290971" data-tools="9" data-bytes="3477" data-first="1518" data-total="82719">
+<span>Lightweight</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,518</strong></div>
+<small></small></div>
+<div class="chart" data-all-finished="true">
+<h3>Tier 3 · Mistral 5 Flash <span>on Ana</span></h3>
+<div class="bar" data-arm="native" data-slot="004" data-time="71.66800202199374" data-tools="6" data-bytes="2841" data-first="1286" data-total="35083">
+<span>Native Pi</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,286</strong></div>
+<div class="bar" data-arm="autocarp" data-slot="005" data-time="157.64917791499465" data-tools="8" data-bytes="38171" data-first="11119" data-total="123835">
+<span>Full</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>11,119</strong></div>
+<div class="bar" data-arm="lightweight" data-slot="003" data-time="124.25230811399524" data-tools="8" data-bytes="3477" data-first="1462" data-total="62147">
+<span>Lightweight</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,462</strong></div>
+<small></small></div>
+<div class="chart" data-all-finished="false">
+<h3>Tier 3 · Gemma 4 <span>on Mac</span></h3>
+<div class="bar" data-arm="native" data-slot="010" data-time="300.1059477920062" data-tools="9" data-bytes="2841" data-first="1367" data-total="">
+<span>Native Pi</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,367</strong></div>
+<div class="bar" data-arm="autocarp" data-slot="009" data-time="300.3217309160391" data-tools="6" data-bytes="38171" data-first="4133" data-total="">
+<span>Full</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>4,133</strong></div>
+<div class="bar" data-arm="lightweight" data-slot="011" data-time="300.35237204201985" data-tools="9" data-bytes="3477" data-first="1518" data-total="">
+<span>Lightweight</span><span class="track" aria-hidden="true"><span class="fill"></span></span>
+<strong>1,518</strong></div>
+<small></small></div>
+<!-- /resources -->
+  </div>
+  <p id="reading">Compared with full AutoCARP, lightweight used 75% fewer total tokens for Mistral in Tier 2 and 50% fewer in Tier 3. Native Pi used fewer than either on both tasks. Gemma used 82,719 total tokens with lightweight AutoCARP and 67,892 with the full plugin in Tier 2. All four Gemma timeouts have incomplete totals.</p>
+  <p><a href="../../lab-notes/ca25-attempts.csv">All attempts and usage coverage (CSV)</a> · <a href="../../lab-notes/ca25-results.md">Read the paired comparisons</a></p>
+</section>
+<section class="architecture" aria-labelledby="helper-title">
+  <p class="eyebrow">Tool use</p>
+  <h2 id="helper-title">Which calculations did AutoCARP perform?</h2>
+  <p id="use">Mistral wrote the calculations itself. With the full plugin it read the science skill and called <code>check_artifacts</code> after writing each answer. Gemma never called a plugin tool, read a skill or ran the AutoCARP CLI. The four lightweight attempts had access to <code>measure</code> and made zero calls to it.</p>
+  <h3>Separate offline test on the same recordings</h3>
+  <p>We called the lightweight tool directly and checked its outputs against independent calculations. These checks are outside the twelve model attempts.</p>
+  <ul>
+    <li><strong>Tier 2.</strong> All 10,404 voltage crossing times agreed within 10<sup>−10</sup> ms across two fields and two thresholds. The voltage tool correctly rejected calcium data in µM. The agent still has to match the channels, measure calcium delays and compare the activation spreads.</li>
+    <li><strong>Tier 3.</strong> The tool found the same 11 upward crossings and one absence across 12 recordings. Establishing capture and sustained recovery, excluding pairs and checking whether the conclusion survives each omission still require additional analysis.</li>
+  </ul>
+  <p><a href="measurement-check.json">Measurement receipt</a> · <a href="https://github.com/ljding94/AutoCARP/tree/8195fe6fc907da7c69d1662d23f2ff72c4d1f34d/evaluation/ca25">Reproduce the check</a> · <a href="../ca-24/index.html">Inspect the reference calculations</a></p>
+  <details>
+    <summary>How we set up the comparison</summary>
+    <p>Native Pi 1.9.0 had four tools for reading, writing, editing and shell commands. The full plugin added 21 tools and two skills. Lightweight mode added only <code>measure</code>, without the skills or AutoCARP command on the shell path. It accepted batches of CSV recordings and IGB voltage fields. The change in available tools came with a change in instructions.</p>
+    <p>The first requests carried 2,841, 38,171 and 3,477 bytes of tool definitions for native, full and lightweight respectively. These byte counts exclude messages. Token totals come from the model responses. An incomplete count is unknown.</p>
+    <p>The tasks reuse the <a href="https://github.com/ljding94/AutoCARP/tree/6c35bd3b929986ae6172f09049c05562c9dd294e/evaluation/ca24">public CA-24 packets</a>. State transfer uses openCARP v20.0 recordings from CA-02. Restitution uses synthetic paired recordings. Each configuration had one fresh trial per task and model. We retained every trial. This small development pilot cannot establish repeatability or performance on unseen tasks.</p>
+    <p>Both host audits passed. Four relay disconnects matched the final requests on the four Gemma timeouts. The rule for wider testing required all four lightweight attempts to finish correctly and use verified measurements in their answers. See the <a href="../../lab-notes/ca25-pilot.md">prospective protocol and schedule</a>.</p>
+  </details>
+</section>
+</main>
+<footer class="frame">
+  <a href="../../index.html#evaluation">Back to results</a>
+  <a href="../../lab-notes/index.html">Lab notebook</a>
+  <a href="../ca-21/index.html">Five-model benchmark</a>
+</footer>
+</body>
+</html>

@@ -710,9 +710,9 @@
     {
       "id": "CA-25",
       "title": "Compare recording-only AutoCARP with the full plugin and native Pi",
-      "status": "in_progress",
+      "status": "verified",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Twelve matched development attempts on Ana and Mac. The experiment measures acceptance, helper use, time and token coverage separately for state transfer and restitution.",
+      "summary": "Comparison complete. Tier 2 acceptance was 1/2 for native Pi and 2/2 for both plugin modes. All three passed 1/2 in Tier 3. No lightweight attempt used the helper, so wider testing stays on hold.",
       "depends_on": [
         "CA-17"
       ],
@@ -722,7 +722,7 @@
         "Review the four lightweight attempts for a substantive helper contribution and report the decision on wider testing."
       ],
       "evidence": [
-        "See stages/ca-25/index.html and lab-notes/ca25-pilot.md for the three configurations and frozen protocol.",
+        "See stages/ca-25/index.html for the three configurations, lab-notes/ca25-pilot.md for the protocol and lab-notes/ca25-results.md and ca25-attempts.csv for the 12 verified results and four retained timeouts.",
         "Offline MCP check on public recordings reproduced 10,404 voltage crossing times and 12 CSV groups within 1e-10 ms. See evaluation/ca25/README.md and stages/ca-25/measurement-check.json. These direct calls are separate from model results."
       ]
     }
