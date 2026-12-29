@@ -730,9 +730,9 @@ globalThis.autocarpRoadmap = {
     {
       "id": "CA-26",
       "title": "Test two measurement tools on pacing and beat alternation",
-      "status": "in_progress",
+      "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "New public pilot with four matched pairs. Each host requires a separate review. Direct checks cover the 324 node traces and 72 grouped responses in the new tasks.",
+      "summary": "Ana requires SSH sign-in before its four Mistral attempts. All four Mac attempts closed. Gemma had three timeouts and one incorrect decision. Neither treatment qualified for expansion.",
       "depends_on": [
         "CA-25"
       ],
@@ -742,7 +742,7 @@ globalThis.autocarpRoadmap = {
         "Report every attempt by tier and model, including failures, elapsed time and token coverage. Review whether each treatment used a verified measurement before considering wider evaluation."
       ],
       "evidence": [
-        "See stages/ca-26/index.html for an interactive recovery example and lab-notes/ca26-pilot.md for the protocol.",
+        "See stages/ca-26/index.html, lab-notes/ca26-pilot.md and lab-notes/ca26-results.md for the protocol, Mac results and measurement review. The four Mac records are in lab-notes/ca26-attempts.csv.",
         "See docs/measurements.md for the opt-in interface, evaluation/ca26/README.md for the public packets and tests/test_ca26_measurements.py for independent checks against the reference."
       ]
     }
