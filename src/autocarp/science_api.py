@@ -17,13 +17,22 @@ def analyze_output(operation,path,options=None):
     if operation=='recording-bundle':
         from autocarp.recording_bundle import recording_bundle
         return recording_bundle(path,opts)
-    if operation in ('field-summary','cell-summary'):
-        result=science.field_summary(path,float(opts.get('threshold_mv',0))) if operation=='field-summary' else science.cell_summary(path,float(opts['bcl_ms']))
+    if operation in ('field-summary','cell-summary','trace-batch','activation-batch'):
+        if operation == 'activation-batch':
+            from autocarp.trace_batch import activation_batch
+            result = activation_batch(path, opts)
+        elif operation == 'trace-batch':
+            from autocarp.trace_batch import trace_batch
+            result = trace_batch(path, opts)
+        else:
+            result=science.field_summary(path,float(opts.get('threshold_mv',0))) if operation=='field-summary' else science.cell_summary(path,float(opts['bcl_ms']))
         if opts.get('output'):
             output=Path(opts['output'])
             if output.exists() or output.is_symlink():raise science.ScienceError('Analysis output exists; choose a fresh path')
             output.parent.mkdir(parents=True,exist_ok=True)
             with output.open('x') as stream:json.dump(result,stream,indent=2,allow_nan=False);stream.write('\n')
+            if operation in ('trace-batch', 'activation-batch'):
+                result = dict(method=result['method'], record_count=len(result['records']))
             result['measurement_artifact']=science.fingerprint(output)
         return result
     if operation=='igb-info':return science.igb_info(path)
@@ -72,7 +81,7 @@ def add_parsers(commands):
     p.add_argument('--narrative-json',help='Optional five-field authored narrative for explicitly requested report outputs')
     p.add_argument('--wait',type=float,default=20);p.add_argument('--timeout',type=float,default=900);p.add_argument('--budget',type=float,default=3600);p.add_argument('--json',action='store_true')
     p=commands.add_parser('science',help='Inspect and measure cell, tissue, or organ outputs')
-    p.add_argument('operation',choices=['recording-bundle','field-summary','cell-summary','igb-info','igb-trace','cell-metrics','mesh-info','speed','activation','plot','restitution-summary','cv-summary','plot-restitution','plot-cv','plot-activation','animate'])
+    p.add_argument('operation',choices=['activation-batch','trace-batch','recording-bundle','field-summary','cell-summary','igb-info','igb-trace','cell-metrics','mesh-info','speed','activation','plot','restitution-summary','cv-summary','plot-restitution','plot-cv','plot-activation','animate'])
     p.add_argument('path');p.add_argument('--options',default='{}',help='JSON options. Run without options to inspect errors.');p.add_argument('--json',action='store_true')
     p=commands.add_parser('study',help='Execute a pinned upstream cell or tissue study')
     p.add_argument('study_id',choices=list(CATALOG))

@@ -45,13 +45,14 @@ RUN_ID_PATTERN = r"^[A-Za-z0-9._-]+$"
 mcp = FastMCP(
     SERVER_NAME,
     instructions=(
-        "AutoCARP runs and analyzes supported cell pacing, APD restitution, conduction-velocity, Niederer slab and prepared organ studies. For an explicit native command or unsupported model or protocol, go directly to the supplied example or native help. Skip catalog calls and managed workflow setup. For supported requests see autocarp-science. "
-        "For managed requests one new study uses complete_study; selected Vm traces or probe speeds use probe_recording; whole-field Vm/IGB analysis uses analyze_recording without simulation; multiple components, paced-state handoffs or requested reports use complete_workflow with one explicit plan containing every component. For supplied states inspect_state before any run. Preserve every explicit setting, including stimulus and solver options. Never discard unsupported parameters to fit the catalog. If unsure, call route_study once. Check requested artifacts together and stop after successful verification. Never substitute a model or protocol without approval. "
-        "workspace is the absolute task root. component_id or plan id determines original/<id>; preserve requested component names. complete_study output is a JSON artifact-index filename outside original/, not a raw directory or flat answer file. Do not append another simulation to sealed originals or bypass a snapshot failure. "
-        "Include requested file paths initially in complete_study.delivery_options for one study or complete_workflow.delivery_options for a whole plan. complete_workflow returns same-tool arguments for running and awaiting_narrative; add your five authored narrative fields and resume that same tool. Use deliver_workflow for additional or legacy delivery. Delivery copies exact measured values and existing plot/report bytes. A completed job alone is not a completed report. Reporting a metric alone does not request a PDF. "
-        "Keep generated indexes and originals unchanged; do not move raw trees, recalculate metrics or hand-write replacement indexes for delivery. Supplied recording indexes keep component recording. analyze_output and low-level study tools serve custom work outside the managed path. "
-        "Finish requested artifacts, then send a normal assistant text reply with links, quantities and validation_scope. No shell announcement or repeated successful checks. Execution, source binding, numerical reference agreement and physiological validity are separate. Never publish raw simulator logs/buildinfo. "
-        "The separately verified cell-to-tissue comparison uses the autocarp-researcher skill and list_recipes/check_environment/plan_recipe/run_recipe/get_run_status/get_run_result."
+        "Honor explicit models, protocols and units. Use native help directly outside catalog. "
+        "If uncertain route_study once. Inspect supplied states before use. "
+        "For data only use analyze_output (trace-batch for CSV), probe_recording (Vm nodes) or analyze_recording (field). "
+        "Use complete_study for one simulation, complete_workflow for multiple components, handoffs or reports. "
+        "Include delivery_options upfront. Resume the same tool with returned arguments. "
+        "Preserve originals and indexes. Never bypass snapshot failures. Verify requested files together once, "
+        "then reply with links, quantities and validation_scope. Execution alone cannot establish validity. "
+        "Never publish raw logs or buildinfo. See autocarp-science or autocarp-researcher for cell-to-tissue."
     ),
 )
 
@@ -684,7 +685,7 @@ def get_run_result(params: RunIdInput) -> dict[str, Any]:
 
 class AnalyzeOutputInput(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    operation: str = Field(description="Prefer recording-bundle (workspace, optional output/output_dir/node) for provided IGB analysis: measures, plots and exports actual evidence without simulation. Prefer field-summary (whole-volume activation + actual IGB clock, optional output JSON) or cell-summary (bcl_ms, optional output JSON) for compact source-bound measurements. Other operations: igb-info, igb-trace (node), cell-metrics (bcl_ms, quantity Vm/Cai), mesh-info (coordinate_unit um/mm), speed (points_path, node_a, node_b, coordinate_unit), activation (output, threshold_mv), restitution-summary (bench AP stats table), cv-summary (tuneCV results.dat), plot (output_prefix, node, quantity), plot-restitution (output_prefix), plot-cv (output_prefix, target_m_per_s), plot-activation (output_prefix, points_path, coordinate_unit, threshold_mv), animate (output_prefix, points_path, coordinate_unit, fps, frame_stride). Options in parentheses go in options.")
+    operation: str = Field(description="trace-batch: CSV file or directory, options time, time_unit, signals {column:unit}, optional files [names], group_by [labels], thresholds {column:value}. activation-batch: Vm IGB file or directory with files, threshold_mv and output. Both return compact receipt for fresh output JSON. Prefer recording-bundle (workspace, optional output/output_dir/node) for provided IGB analysis: measures, plots and exports actual evidence without simulation. Prefer field-summary (whole-volume activation + actual IGB clock, optional output JSON) or cell-summary (bcl_ms, optional output JSON) for compact source-bound measurements. Other operations: igb-info, igb-trace (node), cell-metrics (bcl_ms, quantity Vm/Cai), mesh-info (coordinate_unit um/mm), speed (points_path, node_a, node_b, coordinate_unit), activation (output, threshold_mv), restitution-summary (bench AP stats table), cv-summary (tuneCV results.dat), plot (output_prefix, node, quantity), plot-restitution (output_prefix), plot-cv (output_prefix, target_m_per_s), plot-activation (output_prefix, points_path, coordinate_unit, threshold_mv), animate (output_prefix, points_path, coordinate_unit, fps, frame_stride). Options in parentheses go in options.")
     path: str = Field(description="Absolute input artifact path. IGB, bench *_header.txt, or mesh .pts as appropriate.")
     options: dict[str, Any] = Field(default_factory=dict)
 
@@ -751,7 +752,7 @@ def check_artifacts(workspace: str, answer: str | None = None, fields: list[str]
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def list_studies() -> dict[str, Any]:
-    """Full schemas only. Skip for native work. Discover supported cell-pacing, apd-restitution, conduction-velocity, niederer slab and prepared organ-pacing protocols, parameter names and restrictions. One study uses complete_study; for multiple components, state handoffs or report documents prefer complete_workflow with one whole plan. Provided recordings use analyze_recording."""
+    """Full protocol schemas and restrictions only. Skip for native work."""
     from autocarp.studies import catalog
     return {"ok":True,"recommended_tool":"complete_study","provided_data_tool":"analyze_recording","workflow_tool":"complete_workflow","guidance":"Supply workspace, study_id and the researcher's exact parameters; include delivery_options for requested answer/plot filenames. The core assembles actual evidence and exact file delivery. For supplied data call analyze_recording with workspace and recording_path; do not simulate or write an IGB parser. Use complete_workflow with all components for multi-component, state-handoff or report work; it resumes and delivers the whole request.","studies":catalog()}
 
@@ -759,7 +760,7 @@ def list_studies() -> dict[str, Any]:
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False,destructiveHint=False,idempotentHint=False,openWorldHint=False))
 def analyze_recording(workspace: Annotated[str, Field(description="Absolute root for the whole research task, normally the current working directory. Do not pass inputs/ or an individual simulation output directory.")],
                       recording_path: Annotated[str, Field(description="Existing provided Vm IGB file or workspace input alias; no new simulation is requested.")]) -> dict[str, Any]:
-    """Use FIRST for a supplied Vm/IGB recording. TWO flat inputs only. Reads the true clock, measures the field, plots node0 and writes the FINAL read-only completion.json with component recording. It is already the requested final index, not intermediate analysis to wrap or rename. No simulation, custom parser, catalog call or PDF needed. Finish with returned links/quantities. For an explicitly requested custom index filename use complete_study(recording_path=...,output=...)."""
+    """Whole-field Vm/IGB analysis without simulation. Measures actual clock, plots node zero and writes the final completion.json (component recording). For a custom index use complete_study with recording_path."""
     from autocarp.completion import complete_study as complete
     try:
         return {'ok':True,**complete(workspace,recording_path=recording_path,output='completion.json')}
@@ -790,7 +791,7 @@ def complete_study(workspace: Annotated[str, Field(description="Absolute root fo
                    budget_s: Annotated[float, Field(gt=0, le=14400, strict=True, description="Existing managed execution budget in seconds; default 3600. Preserved in running next_action calls.")] = 3600,
                    delivery_options: Annotated[DeliveryOptions | None, Field(description="Optional ordinary destination values for requested flat answers/PNG/CSV/report files. They are delivered before completed; missing requested reports return awaiting_narrative.")] = None,
                    required_parameters: Annotated[dict[str, Any] | None, Field(description="Copy all explicitly requested protocol settings before mapping parameters. Reject omissions or substitutions. Cell pacing only exposes model, BCL and duration. Use the exact native protocol for other settings.")] = None) -> dict[str, Any]:
-    """For explicit protocols preserve all settings or stop. For supplied states call inspect_state first. Complete ONE study: simulate, measure, plot, replay and export its read-only index. Supports cell pacing, restitution, CV, Niederer slab and prepared organ. For multiple components/state preparation/reports, prefer complete_workflow; do not call this repeatedly for separate components in one workspace. recording_path instead analyzes supplied Vm only. Returns completed or running with same-tool next_action. output is an index filename; component_id names original/<id>. Include delivery_options with requested answer/plot/report paths to publish them before completed; missing requested reports return awaiting_narrative for your own interpretation. Scientific choices belong to the agent."""
+    """One study with exact parameters. Inspect supplied states first. Simulate, measure, plot, replay and export an index. recording_path analyzes Vm only. component_id names original/<id>. Include delivery_options upfront. Follow same-tool next_action. Use complete_workflow for multiple components, handoffs or reports."""
     from autocarp.completion import complete_study as complete
     try:
         result=complete(workspace,study_id,parameters,component_id,recording_path,output,wait_s,timeout_s,budget_s,required_parameters=required_parameters,delivery_options=DeliveryOptions.model_validate(delivery_options).model_dump(exclude_none=True) if delivery_options is not None else None)
@@ -896,7 +897,7 @@ def complete_workflow(workspace: str, plan: WorkflowPlan, delivery_options: Deli
                       wait_s: Annotated[float, Field(ge=0,le=30,strict=True)] = 20,
                       timeout_s: Annotated[float, Field(gt=0,le=3600,strict=True)] = 900,
                       budget_s: Annotated[float, Field(ge=1,le=14400,strict=True)] = 3600) -> dict[str, Any]:
-    """Complete a whole explicit plan with one resumable request: create/run/analyze/replay, optional authored report and exact file delivery. Prefer for multiple components/state handoffs/reports. Include all components and requested file options initially; multi-component delivery requires primary_component. Omitted delivery_options returns all facts/links without a report document or implicit index. Running/awaiting_narrative returns this same tool's arguments; supply your five authored narrative fields only for requested reports. Frozen plan/outputs cannot change; completed repeats verify hashes without reruns or overwrites. Legacy manage_workflow remains available for individual stages."""
+    """Resumable multi-component plan, handoffs or reports. Include all components and delivery_options upfront with primary_component for multiple components. Resume with returned arguments and your five narrative fields for requested reports. Plans and outputs freeze. Completed repeats verify hashes."""
     from autocarp.workflow_completion import complete_workflow as complete
     try:
         result = complete(workspace,WorkflowPlan.model_validate(plan).model_dump(exclude_unset=True),
@@ -926,7 +927,7 @@ class WorkflowInput(BaseModel):
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False,destructiveHint=False,idempotentHint=False,openWorldHint=False))
 def manage_workflow(params: WorkflowInput) -> dict[str, Any]:
-    """Advanced individual managed stages; prefer complete_workflow for one resumable whole-plan request. Takes params: create with one plan containing ALL components, then advance to run/analyze/replay and poll(wait_s=30) while running. brief returns facts; report accepts your five-field narrative object or existing narrative_path. deliver_workflow finishes requested filenames, returning awaiting_narrative when a requested report is missing. Originals are sealed/snapshotted before replay: never append unregistered simulations or bypass integrity failures. status inspects interruptions; recover never kills or reruns an existing process. Scientific interpretation stays with the agent."""
+    """Advanced stages. Prefer complete_workflow. Create one plan with all components, advance and poll, brief for facts, report with authored narrative, then deliver_workflow. Preserve sealed originals. Inspect interruptions with status. Recovery never kills or reruns existing processes."""
     from autocarp.workflows import manage_workflow as manage
     try:
         plan = WorkflowPlan.model_validate(params.plan).model_dump(exclude_unset=True) if params.plan is not None else None
@@ -940,7 +941,7 @@ def manage_workflow(params: WorkflowInput) -> dict[str, Any]:
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def deliver_workflow(workspace: str, options: DeliveryOptions) -> dict[str, Any]:
-    """Finish requested file delivery after complete_study or manage_workflow. options is an ordinary key-value object, not a JSON Schema wrapper. options: answers,plot_png,plot_csv,report_directory,report_spec (fresh relative user-requested paths),measurements (actual keys),primary_component. Copies exact measured facts and existing plot/report bytes; no manual JSON transcription,raw copying or metric recalculation. A requested missing report returns awaiting_narrative with facts/template/next report action. Write your own narrative,run that action,then repeat this call. Completed means requested files exist; finish with their links. Repeated identical completed calls verify and reuse outputs."""
+    """Deliver exact measured values and plot/report bytes after complete_study or manage_workflow. options accepts fresh relative answers, plot_png, plot_csv, report_directory, report_spec, plus measurements and primary_component. If awaiting_narrative, author the report as directed and repeat. Never transcribe or recalculate."""
     from autocarp.workflows import manage_workflow as manage
     try:
         values = DeliveryOptions.model_validate(options).model_dump(exclude_none=True)

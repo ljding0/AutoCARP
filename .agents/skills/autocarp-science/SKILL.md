@@ -1,12 +1,27 @@
 ---
 name: autocarp-science
-description: Run, replay, analyze or report openCARP cell pacing, APD restitution, conduction velocity, Niederer tissue/slab and prepared organ studies. Use for single studies, multiple components, saved-state preparation/handoff, exact measured answers and plots, scientific PDF reports, and analysis of supplied Vm/IGB recordings. Check exact support, use native openCARP examples outside the catalog, and check requested files before delivery.
+description: Run, replay, analyze or report openCARP cell pacing, APD restitution, conduction velocity, Niederer tissue/slab and prepared organ studies. Use for single studies, multiple components, saved-state preparation/handoff, exact measured answers and plots, scientific PDF reports, and analysis of supplied Vm/IGB or CSV recordings. Check exact support, use native openCARP examples outside the catalog, and check requested files before delivery.
 ---
 
 # AutoCARP scientific workflow
 
 Read the request's models, protocols, component names and requested files before
 executing anything.
+
+For numeric CSVs call `analyze_output` once with `operation: trace-batch`, a
+directory path and options such as
+`{"files":["a.csv","b.csv"],"time":"t","time_unit":"ms","signals":{"V":"mV"},"thresholds":{"V":-30}}`.
+For a single CSV pass its path and omit files. Optional output writes fresh
+JSON with source hashes and returns a compact receipt. For long tables set
+`group_by` to label column names. Each group needs its own increasing clock. Use exact headers and declared units. Each whole
+trace uses the first sampled extrema, signed trapezoidal integral (signal ×
+time), time-weighted mean and optional linear crossings (strict before,
+inclusive after, empty if absent). No conversion or cycle inference.
+
+For multiple Vm fields use `activation-batch` with directory, files,
+threshold_mv and fresh output JSON. Read records[i].activation_ms by zero-based
+node (first interpolated upward crossing, null if absent). Each field keeps
+its own clock. Verify mesh correspondence separately.
 
 - Inspect a supplied state first with `inspect_state(state_path, target_model)`
   using an absolute path. Stop the handoff on mismatch or uncertainty. Do not
