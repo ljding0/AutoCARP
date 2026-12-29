@@ -706,6 +706,24 @@
       "evidence": [
         "See stages/ca-24/index.html for the results and reference calculations, lab-notes/ca24-pilot.md for the prospective plan and lab-notes/ca24-results.md for the audit."
       ]
+    },
+    {
+      "id": "CA-25",
+      "title": "Compare recording-only AutoCARP with the full plugin and native Pi",
+      "status": "in_progress",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Twelve matched development attempts on Ana and Mac. The experiment measures acceptance, helper use, time and token coverage separately for state transfer and restitution.",
+      "depends_on": [
+        "CA-17"
+      ],
+      "acceptance": [
+        "Verify the three tool configurations, unchanged scientific packets and fixed budgets before execution.",
+        "Retain all attempts and compare each model and tier using fresh controls.",
+        "Review the four lightweight attempts for a substantive helper contribution and report the decision on wider testing."
+      ],
+      "evidence": [
+        "See stages/ca-25/index.html and lab-notes/ca25-pilot.md for the three configurations and frozen protocol."
+      ]
     }
   ]
 }

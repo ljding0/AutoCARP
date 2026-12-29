@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recording-only pilot · AutoCARP</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content"><div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div><a class="location" href="../../index.html#evaluation">Control center ↗</a></div></header>
+<main class="frame">
+<section class="overview" style="display:block"><p class="eyebrow">CA-25 · Recording-only pilot · 29 Dec 2026</p>
+<h1 style="max-width:24ch">Does a smaller tool set help?</h1>
+<p class="goal">Twelve fresh attempts on two public tasks. We compare the same model, files and time budget in three configurations. Verification is in progress.</p></section>
+<section class="architecture studyplan">
+<h2>Matched comparisons</h2>
+<p>Each model gets one attempt per configuration and task, with 300 seconds and 120 tool calls. Mistral runs on Ana and Gemma on the Mac. Both tasks were used in <a href="../ca-24/index.html">CA-24</a>. Those earlier outcomes stay separate.</p>
+<table><thead><tr><th>Configuration</th><th>Tools exposed</th><th>AutoCARP access</th></tr></thead><tbody>
+<tr><th>Native Pi</th><td>4</td><td>None</td></tr>
+<tr><th>Full plugin</th><td>25</td><td>21 additional tools and both skills</td></tr>
+<tr><th>Recording-only</th><td>5</td><td>One additional tool for CSV and voltage measurements</td></tr>
+</tbody></table>
+<p>Tier 2 asks the agent to reconcile four tissue recordings. Tier 3 asks whether a conclusion about repolarization survives a change in measurement or exclusion of one preparation. A correct numerical answer saved at timeout remains a timeout.</p>
+<p><a href="../../lab-notes/ca25-pilot.md">Read the plan and decision rule</a> · <a href="../ca-24/index.html">Review the reference calculations</a></p>
+</section></main></body></html>
