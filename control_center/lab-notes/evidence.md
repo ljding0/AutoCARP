@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-25 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-26 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-26 paired measurement pilot
+
+[Prospective protocol](ca26-pilot.md) · Both tiers require independent evidence of acceptance, integrity and measurement use for each treatment. Report any partial host results separately.
 
 ## CA-25 recording-only comparison
 
