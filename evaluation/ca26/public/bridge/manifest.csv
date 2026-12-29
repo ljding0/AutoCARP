@@ -1,0 +1,13 @@
+id,preparation,condition,file,stimulus_ms
+A0,A,reference,A0.igb,50
+A1,A,early,A1.igb,50
+A2,A,late,A2.igb,58
+B0,B,reference,B0.igb,57
+B1,B,early,B1.igb,57
+B2,B,late,B2.igb,65
+C0,C,reference,C0.igb,64
+C1,C,early,C1.igb,64
+C2,C,late,C2.igb,72
+D0,D,reference,D0.igb,71
+D1,D,early,D1.igb,71
+D2,D,late,D2.igb,79
