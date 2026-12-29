@@ -246,3 +246,7 @@ crossing. Check mesh correspondence before comparing fields.
 Use direct absolute paths under the server working directory. Choose a
 fresh `.json` output outside sealed trees. Activation requires this output.
 Check `ok` and the returned receipt or error before using results.
+
+For scalar fields such as calcium, multiple crossing levels or grouped beat
+capture and recovery, see the [two-tool measurement profile](../measurements.md).
+Select `--measurements` in a separate session.
