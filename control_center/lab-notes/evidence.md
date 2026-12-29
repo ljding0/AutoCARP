@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-24 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-25 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-25 recording-only comparison
+
+[Prospective protocol and frozen schedule](ca25-pilot.md) · One exposed task per tier. All four lightweight attempts require acceptance, substantive measurement use and independently verified integrity before wider consideration.
 
 ## CA-24 paired development pilot
 

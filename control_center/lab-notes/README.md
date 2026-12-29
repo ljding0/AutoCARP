@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-25 recording-only preregistration](ca25-pilot.md) | Twelve planned attempts on two exposed tasks across three arms |
 | [CA-24 terminal report](ca24-results.md) | [Eight attempts](ca24-attempts.csv) and [separate scripted fixture](ca24-fixture.md) |
 | [CA-24 pilot preregistration](ca24-pilot.md) | Four planned pairs and the criteria for expansion |
 | [CA-23 terminal report](ca23-results.md) | [All 20 attempts](ca23-attempts.csv) across ten matched pairs |
