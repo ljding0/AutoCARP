@@ -6,6 +6,8 @@
 
 ## CA-25 recording-only comparison
 
+[Terminal report](ca25-results.md) · No lightweight attempt used the measurement helper. Expansion blocked.
+
 [Prospective protocol and frozen schedule](ca25-pilot.md) · One exposed task per tier. All four lightweight attempts require acceptance, substantive measurement use and independently verified integrity before wider consideration.
 
 ## CA-24 paired development pilot

@@ -1,0 +1,13 @@
+slot,tier,task,model,host,arm,trial,outcome,accepted,finished,artifact_correct,seconds,tools,failed_calls,tools_bytes,first_input_tokens,first_output_tokens,first_usage_complete,usage_complete,input_tokens,output_tokens,total_tokens,skill_reads,mcp_calls,cli_calls,helper_errors,substantive_use,integrity,decision
+000,2,transfer,mistral-5-flash,ana,native,1,pass,True,True,True,37.47125525299634,6,0,2841,1286,30,True,True,21473,2235,23708,0,0,0,0,,True,comparator
+001,2,transfer,mistral-5-flash,ana,autocarp,1,pass,True,True,True,52.03861634198984,8,0,38171,11119,103,True,True,107450,3433,110883,1,1,0,0,False,True,comparator
+002,2,transfer,mistral-5-flash,ana,lightweight,1,pass,True,True,True,51.4980344009964,6,0,3477,1462,101,True,True,24474,3073,27547,0,0,0,0,False,True,blocked
+003,3,restitution,mistral-5-flash,ana,lightweight,1,pass,True,True,True,124.25230811399524,8,1,3477,1462,106,True,True,53950,8197,62147,0,0,0,0,False,True,blocked
+004,3,restitution,mistral-5-flash,ana,native,1,pass,True,True,True,71.66800202199374,6,0,2841,1286,74,True,True,32035,3048,35083,0,0,0,0,,True,comparator
+005,3,restitution,mistral-5-flash,ana,autocarp,1,pass,True,True,True,157.64917791499465,8,0,38171,11119,258,True,True,114284,9551,123835,1,1,0,0,False,True,comparator
+006,2,transfer,gemma-4-31b-it-nvfp4,mac,lightweight,1,accepted,True,True,True,280.550115290971,9,2,3477,1518,36,True,True,74972,7747,82719,0,0,0,0,False,True,blocked
+007,2,transfer,gemma-4-31b-it-nvfp4,mac,autocarp,1,accepted,True,True,True,259.85685199999716,7,0,38171,4133,106,True,True,61008,6884,67892,0,0,0,0,False,True,comparator
+008,2,transfer,gemma-4-31b-it-nvfp4,mac,native,1,time_limit,False,False,True,300.1223557500052,12,2,2841,1367,51,True,False,,,,0,0,0,0,,True,comparator
+009,3,restitution,gemma-4-31b-it-nvfp4,mac,autocarp,1,time_limit,False,False,False,300.3217309160391,6,2,38171,4133,85,True,False,,,,0,0,0,0,False,True,comparator
+010,3,restitution,gemma-4-31b-it-nvfp4,mac,native,1,time_limit,False,False,True,300.1059477920062,9,1,2841,1367,36,True,False,,,,0,0,0,0,,True,comparator
+011,3,restitution,gemma-4-31b-it-nvfp4,mac,lightweight,1,time_limit,False,False,True,300.35237204201985,9,2,3477,1518,19,True,False,,,,0,0,0,0,False,True,blocked
