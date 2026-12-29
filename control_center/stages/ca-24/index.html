@@ -17,11 +17,13 @@
 <h1>Where can a helper improve a scientific decision?</h1>
 <p>In the <a href="../ca-23/index.html#public-results">previous public pilot</a>, native Pi solved every example. The only recorded helper call checked files after the agent had written its answer.</p>
 <h2>New paired tests</h2>
-<p id="status">Preparation in progress. No CA-24 results yet.</p>
+<p id="status">Both runs started on 29 December. Results will appear here after verification.</p>
 <ul><li><strong>Tier 2 · State transfer.</strong> Audit paired voltage and calcium recordings when the labels disagree.</li>
 <li><strong>Tier 3 · Restitution.</strong> Compare recordings across pacing rates and test whether the conclusion survives alternative measurement choices.</li></ul>
 <p>Mistral on Ana starts with native Pi in Tier 2 and AutoCARP in Tier 3. Gemma on the Mac reverses both orders. Each attempt has 300 seconds and 120 tool calls. Both arms receive identical inputs. A correct answer counts even when the plugin goes unused.</p>
 <p>We will consider a wider test only if all four plugin attempts pass with verified integrity and the evidence shows how a successful helper operation contributed to each answer. See the <a href="../../lab-notes/ca24-pilot.md">analysis plan</a>.</p>
+<h2>What changed in the plugin?</h2>
+<p>AutoCARP can now analyze grouped CSV recordings on separate clocks in one call. For whole-field voltage data, it writes per-node activation times to a file and returns a compact summary. The instructions for the tool server fell from 2,598 to 750 characters. The pilot measures whether agents use these capabilities.</p>
 <h2>Which tasks left little room for improvement?</h2>
 <p>In CA-21, Mistral passed both native attempts on ten tasks. Muse Glimmer did so on five. The highlighted rows show where both achieved 2/2 natively. The same two trials reveal regressions even when a gain is impossible.</p>
 <div style="overflow:auto">

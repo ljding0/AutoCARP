@@ -695,7 +695,7 @@ globalThis.autocarpRoadmap = {
       "title": "Test state transfer and restitution with matched native controls",
       "status": "in_progress",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Prepare a fresh paired pilot on Ana and Mac. Verify scientific acceptance and actual helper contribution independently. Keep native difficulty calibration separate.",
+      "summary": "Paired pilot running on Ana and Mac with grouped CSV analysis and batch activation measurements in candidate 33f9017. Verify scientific acceptance and actual helper contribution independently. Keep native difficulty calibration separate.",
       "depends_on": [
         "CA-17"
       ],
