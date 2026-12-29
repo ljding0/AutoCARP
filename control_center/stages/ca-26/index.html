@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recording measurements and paired pilot · AutoCARP</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="demo.css">
+<link rel="icon" href="data:,">
+<script defer src="traces.js"></script>
+<script defer src="recovery.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content">
+<div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+<a class="location" href="../../index.html#evaluation">Control center ↗</a>
+</div></header>
+<main class="frame">
+<section class="overview" style="display:block">
+  <p class="eyebrow">CA-26 · Recording measurements</p>
+  <h1>Which crossing counts?</h1>
+  <p class="goal">A voltage trace can dip below the recovery level and rebound. Choosing the first crossing or waiting for sustained recovery changes the measured action potential duration.</p>
+</section>
+<section class="architecture" id="pilot">
+  <p class="eyebrow">CA-26 · New public pilot</p>
+  <h2>Will agents use the measurements?</h2>
+  <p>In the <a href="../ca-25/index.html">single-tool pilot</a>, both models wrote their own calculations. Here AutoCARP offers two tools with named parameters for voltage fields and grouped recordings. Both conditions get the same instructions, 300 seconds and up to 120 calls.</p>
+  <div class="tasks">
+    <div><h3>Tier 2 · Pacing delay</h3><p>Delay the stimulus by 8 ms. Do the middle and far ends respond later too? Compare 12 fields from four synthetic preparations.</p></div>
+    <div><h3>Tier 3 · Opposite phases</h3><p>Do two sites alternate in opposite directions after allowing for a slow trend? Check 72 responses, including missing beats and temporary recoveries.</p></div>
+  </div>
+  <!-- results -->
+  <p>Eight attempts are planned across Gemma 4 on Mac and Mistral 5 Flash on Ana. Each host needs a separate release. Results are pending.</p>
+  <!-- /results -->
+  <p>We check answer quality and tool use separately. To qualify for wider evaluation, all four AutoCARP attempts must pass on time, pass the integrity checks and use a verified measurement in the submitted analysis.</p>
+  <p><a href="../../lab-notes/ca26-pilot.md">Protocol and schedule</a> · <a href="https://github.com/ljding94/AutoCARP/tree/213c8989b708f53b9ad722d5e8779297463ece73/evaluation/ca26">Public recordings and grading rules</a> · <a href="https://github.com/ljding94/AutoCARP/blob/59416b8730677e56d77d2f6015d2ff3d50d71f24/docs/measurements.md">Tool guide</a></p>
+</section>
+<section class="architecture" id="recording">
+  <p class="eyebrow">Interactive example · Synthetic recordings</p>
+  <h2>Inspect a single response</h2>
+  <div class="controls">
+    <label>Preparation <select id="preparation"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
+    <label>Cycle <select id="cycle"><option value="400">400 ms</option><option value="600">600 ms</option></select></label>
+    <label>Recovery <select id="recovery"><option value="0">90%</option><option value="1">80%</option></select></label>
+  </div>
+  <div class="plot">
+    <svg id="trace" role="img" aria-labelledby="plot-title plot-desc" viewBox="0 0 700 350"></svg>
+    <div class="readout" aria-live="polite">
+      <div class="measure first">○ First crossing <strong id="first">—</strong></div>
+      <div class="measure sustained">◆ Sustained recovery <strong id="sustained">—</strong></div>
+      <p id="difference"></p>
+    </div>
+  </div>
+  <p id="details"></p>
+  <p class="source">The dots are samples. The connecting line shows linear interpolation. For a captured response, the blue ring marks onset at the first upward crossing of −20 mV after stimulation. Durations start there. Sustained recovery requires every later sample to remain at or below the selected recovery level.</p>
+  <noscript>Enable JavaScript to explore the traces. The reference calculation is available on the <a href="../ca-24/index.html">state transfer and restitution page</a>.</noscript>
+</section>
+<section class="architecture">
+  <h2>What can the two tools measure?</h2>
+  <p><code>beat_measurements</code> uses a separate clock for each group. The caller supplies the reference time, baseline and peak windows, capture threshold, recovery levels and crossing rule. The tool reports missing measurements and keeps each trace separate.</p>
+  <p><code>field_crossings</code> handles multiple voltage or calcium recordings and thresholds. It checks the physical unit and file clock, then writes per-node times. The researcher still needs to match fields and decide which differences matter.</p>
+  <p><strong>Try a missing response.</strong> Select E at 400 ms to see a failed capture, then F at 600 ms and compare the two recovery levels. An incomplete observation at 90% can still supply a duration at 80%.</p>
+  <p>This demo uses CA-24 synthetic recordings. In separate direct checks on the new CA-26 recordings, the tools agreed with the reference across 324 node traces and 72 grouped responses, including missing values. Only the live trials can show whether the agents use those measurements.</p>
+  <p><a href="../ca-24/index.html">See the paired decision</a> · <a href="traces.js">Inspect trace samples and measurements</a> · <a href="build.py">Rebuild the demo</a></p>
+</section>
+</main>
+</body>
+</html>

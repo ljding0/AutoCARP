@@ -725,6 +725,25 @@
         "See stages/ca-25/index.html for the three configurations, lab-notes/ca25-pilot.md for the protocol and lab-notes/ca25-results.md and ca25-attempts.csv for the 12 verified results and four retained timeouts.",
         "Offline MCP check on public recordings reproduced 10,404 voltage crossing times and 12 CSV groups within 1e-10 ms. See evaluation/ca25/README.md and stages/ca-25/measurement-check.json. These direct calls are separate from model results."
       ]
+    },
+    {
+      "id": "CA-26",
+      "title": "Test two measurement tools on pacing and beat alternation",
+      "status": "in_progress",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "New public pilot with four matched pairs. Each host requires a separate review. Direct checks cover the 324 node traces and 72 grouped responses in the new tasks.",
+      "depends_on": [
+        "CA-25"
+      ],
+      "acceptance": [
+        "Verify both typed tools against independent measurements, including missing values and temporary recovery.",
+        "Check the frozen assignments, input files, limits, isolation and tool exposure on each host.",
+        "Report every attempt by tier and model, including failures, elapsed time and token coverage. Review whether each treatment used a verified measurement before considering wider evaluation."
+      ],
+      "evidence": [
+        "See stages/ca-26/index.html for an interactive recovery example and lab-notes/ca26-pilot.md for the protocol.",
+        "See docs/measurements.md for the opt-in interface, evaluation/ca26/README.md for the public packets and tests/test_ca26_measurements.py for independent checks against the reference."
+      ]
     }
   ]
 }
