@@ -686,7 +686,7 @@
         "Test the revised plugin on matched development cases before broader evaluation."
       ],
       "evidence": [
-        "See stages/ca-23/index.html for both public examples and evaluation/ca23/README.md for prospective criteria."
+        "See stages/ca-23/index.html for both public examples, lab-notes/ca23-results.md for the matched analysis and evaluation/ca23/README.md for prospective criteria."
       ]
     }
   ]
