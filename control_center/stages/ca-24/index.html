@@ -17,13 +17,39 @@
 <h1>Where can a helper improve a scientific decision?</h1>
 <p>In the <a href="../ca-23/index.html#public-results">previous public pilot</a>, native Pi solved every example. The only recorded helper call checked files after the agent had written its answer.</p>
 <h2>New paired tests</h2>
-<p id="status">Both runs started on 29 December. Results will appear here after verification.</p>
+<p id="status"><strong>Both arms passed 2/2 in Tier 2 and 1/2 in Tier 3.</strong> All eight saved answers matched the scientific reference. Both Gemma restitution attempts exceeded the time limit. No treatment showed substantive helper use, so the pilot did not qualify for a wider evaluation.</p>
+<div style="overflow:auto"><table id="results"><caption>29 December · One trial per arm. Resource pairs show native → AutoCARP.</caption>
+<thead><tr><th>Tier</th><th>Model · host</th><th>Native Pi</th><th>AutoCARP</th><th>Gain</th><th>Seconds</th><th>Tools</th><th>Input + output tokens</th></tr></thead>
+<tbody>
+<tr><td>2</td><th>Mistral · Ana</th><td>1/1</td><td>1/1</td><td>0 pp</td><td>46.92 → 82.08</td><td>5 → 9</td><td>17,366 → 124,491</td></tr>
+<tr><td>2</td><th>Gemma · Mac</th><td>1/1</td><td>1/1</td><td>0 pp</td><td>259.32 → 262.80</td><td>8 → 8</td><td>57,064 → 90,258</td></tr>
+<tr><td>3</td><th>Mistral · Ana</th><td>1/1</td><td>1/1</td><td>0 pp</td><td>114.17 → 122.51</td><td>6 → 11</td><td>45,798 → 161,521</td></tr>
+<tr><td>3</td><th>Gemma · Mac</th><td>0/1</td><td>0/1</td><td>0 pp</td><td>300.16 → 300.35</td><td>9 → 9</td><td>Both incomplete</td></tr>
+</tbody></table></div>
+<p><a href="../../lab-notes/ca24-results.md">Matched analysis</a> · <a href="../../lab-notes/ca24-attempts.csv">All attempts (CSV)</a> · <a href="../../lab-notes/ca24-fixture.md">Recording-only checks</a></p>
+<p>Mistral read the science skill and checked artifacts after writing each answer. Gemma used neither skill nor helper. Neither agent called the batch operations. This pilot measures the effect of making the plugin available. It cannot establish how well those operations would perform in active use.</p>
+<p>During the native Gemma restitution timeout, a Python test cache file appeared in the shared interpreter tree. The supervisor stopped before the next trial. We preserved the file, restored and verified the original inventory, and ran only the remaining trial. No attempts were repeated.</p>
+
 <ul><li><strong>Tier 2 · State transfer.</strong> Audit paired voltage and calcium recordings when the labels disagree.</li>
 <li><strong>Tier 3 · Restitution.</strong> Compare recordings across pacing rates and test whether the conclusion survives alternative measurement choices.</li></ul>
 <p>Mistral on Ana starts with native Pi in Tier 2 and AutoCARP in Tier 3. Gemma on the Mac reverses both orders. Each attempt has 300 seconds and 120 tool calls. Both arms receive identical inputs. A correct answer counts even when the plugin goes unused.</p>
-<p>We will consider a wider test only if all four plugin attempts pass with verified integrity and the evidence shows how a successful helper operation contributed to each answer. See the <a href="../../lab-notes/ca24-pilot.md">analysis plan</a>.</p>
+<p>The preregistered rule permits a wider test only if all four plugin attempts pass with verified integrity and the evidence shows how a successful helper operation contributed to each answer. See the <a href="../../lab-notes/ca24-pilot.md">analysis plan</a>.</p>
+<details><summary>Inspect the independent reference calculations</summary>
+<h3>Tier 2 · Earlier activation and a narrower spread are different outcomes</h3>
+<p>In the archived openCARP recordings, frame-zero medians identify Vm file B and calcium file A as paced. Each field has 2,601 nodes. The differences below subtract default initialization from paced initialization.</p>
+<table><thead><tr><th>Threshold</th><th>Median activation shift</th><th>Change in P90 − P10 spread</th></tr></thead>
+<tbody><tr><th>−30 mV</th><td>−0.2902 ms</td><td>+0.0730 ms</td></tr>
+<tr><th>−10 mV</th><td>−0.2427 ms</td><td>−0.1166 ms</td></tr></tbody></table>
+<p>The spread would need to fall by at least 0.20 ms at both thresholds. Neither met that requirement.</p>
+<h3>Tier 3 · Does shortening survive the loss of one pair?</h3>
+<p>The synthetic traces contain six paired preparations. E lacked capture and F lacked a complete recovery. For the four eligible pairs, the table shows fast minus slow action potential duration.</p>
+<table><thead><tr><th>Recovery level</th><th>Median difference</th><th>Largest median after dropping one pair</th></tr></thead>
+<tbody><tr><th>90%</th><td>−17.1352 ms</td><td>−13.9818 ms</td></tr>
+<tr><th>80%</th><td>−22.2625 ms</td><td>−19.0000 ms</td></tr></tbody></table>
+<p>Both full medians meet the exercise threshold of −15 ms. The 90% result fails the robustness check. These values come from the <a href="https://github.com/ljding94/AutoCARP/tree/8f017b9885ac57f23b94bd78d72307b45e88b19e/evaluation/ca24">frozen data and reference code</a>.</p></details>
 <h2>What changed in the plugin?</h2>
-<p>AutoCARP can now analyze grouped CSV recordings on separate clocks in one call. For whole-field voltage data, it writes per-node activation times to a file and returns a compact summary. The instructions for the tool server fell from 2,598 to 750 characters. The pilot measures whether agents use these capabilities.</p>
+<p>AutoCARP can now analyze grouped CSV recordings on separate clocks in one call. For whole-field voltage data, it writes per-node activation times to a file and returns a compact summary. The instructions for the tool server fell from 2,598 to 750 characters. The pilot tested the full plugin at <code>33f9017</code>.</p>
+<p><strong>Separate offline follow-up.</strong> The optional <a href="https://github.com/ljding94/AutoCARP/blob/a580eaf80644baba5e7cac858fc160c90314c79a/docs/hosts/codex-pi.md#optional-recording-only-sessions"><code>autocarp-mcp --recording-only</code></a> profile exposes a single measurement tool. In a scripted Pi fixture the first request was 6,178 bytes, compared with 42,450 for the full plugin and 5,542 for native Pi. This measures request size only. Neither live model ran this profile.</p>
 <h2>Which tasks left little room for improvement?</h2>
 <p>In CA-21, Mistral passed both native attempts on ten tasks. Muse Glimmer did so on five. The highlighted rows show where both achieved 2/2 natively. The same two trials reveal regressions even when a gain is impossible.</p>
 <div style="overflow:auto">

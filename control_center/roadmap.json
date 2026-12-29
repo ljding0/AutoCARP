@@ -692,9 +692,9 @@
     {
       "id": "CA-24",
       "title": "Test state transfer and restitution with matched native controls",
-      "status": "in_progress",
+      "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Paired pilot running on Ana and Mac with grouped CSV analysis and batch activation measurements in candidate 33f9017. Verify scientific acceptance and actual helper contribution independently. Keep native difficulty calibration separate.",
+      "summary": "Pilot complete. Both arms passed 2/2 in Tier 2 and 1/2 in Tier 3. Expansion blocked because both Gemma restitution attempts timed out and 0/4 treatments showed substantive helper use. The optional recording-only profile passed offline checks only.",
       "depends_on": [
         "CA-17"
       ],
@@ -704,7 +704,7 @@
         "Require four valid treatment passes with substantive helper use before considering expansion."
       ],
       "evidence": [
-        "See stages/ca-24/index.html for the native ceiling comparison and lab-notes/ca24-pilot.md for the prospective plan."
+        "See stages/ca-24/index.html for the results and reference calculations, lab-notes/ca24-pilot.md for the prospective plan and lab-notes/ca24-results.md for the audit."
       ]
     }
   ]
