@@ -18,26 +18,75 @@
 <main class="frame">
 <section class="overview" style="display:block">
   <p class="eyebrow">CA-26 · Recording measurements</p>
-  <h1>Which crossing counts?</h1>
-  <p class="goal">A voltage trace can dip below the recovery level and rebound. Choosing the first crossing or waiting for sustained recovery changes the measured action potential duration.</p>
+  <h1>Do the measurements help?</h1>
+  <p class="goal">Two new synthetic tasks test whether an agent can use AutoCARP measurements to reach the right conclusion. <a href="#recording">Explore a recovery trace</a> or <a href="#threshold">inspect the Tier 2 error</a>.</p>
 </section>
 <section class="architecture" id="pilot">
   <p class="eyebrow">CA-26 · New public pilot</p>
-  <h2>Will agents use the measurements?</h2>
+  <h2>Native Pi and AutoCARP by model</h2>
   <p>In the <a href="../ca-25/index.html">single-tool pilot</a>, both models wrote their own calculations. Here AutoCARP offers two tools with named parameters for voltage fields and grouped recordings. Both conditions get the same instructions, 300 seconds and up to 120 calls.</p>
   <div class="tasks">
     <div><h3>Tier 2 · Pacing delay</h3><p>Delay the stimulus by 8 ms. Do the middle and far ends respond later too? Compare 12 fields from four synthetic preparations.</p></div>
     <div><h3>Tier 3 · Opposite phases</h3><p>Do two sites alternate in opposite directions after allowing for a slow trend? Check 72 responses, including missing beats and temporary recoveries.</p></div>
   </div>
   <!-- results -->
-  <p>Eight attempts are planned across Gemma 4 on Mac and Mistral 5 Flash on Ana. Each host needs a separate release. Results are pending.</p>
+<p class="eyebrow">Mac only · 4 of 8 attempts</p>
+<div class="pairs">
+<div class="pair"><h3>Tier 2 · Pacing delay</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Gemma 4<small>Mac</small></th>
+<td class="miss">Timeout<small>300.07 s</small></td>
+<td class="miss">Miss<small>287.58 s</small></td>
+<td>Used in answer</td></tr>
+</tbody></table></div>
+<div class="pair"><h3>Tier 3 · Opposite phases</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Gemma 4<small>Mac</small></th>
+<td class="miss">Timeout<small>300.11 s</small></td>
+<td class="miss">Timeout<small>300.33 s</small></td>
+<td>No call</td></tr>
+</tbody></table></div>
+</div>
+<details class="resources"><summary>Answers, tool calls and token coverage</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">004</th><td>2</td><td>Gemma 4</td><td>AutoCARP</td><td>No</td><td>7</td><td>0</td><td>1</td><td>2,016</td><td>65,063</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>Gemma 4</td><td>Native Pi</td><td>Yes</td><td>11</td><td>3</td><td>—</td><td>1,376</td><td>Unknown</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>Gemma 4</td><td>Native Pi</td><td>Yes</td><td>7</td><td>1</td><td>—</td><td>1,376</td><td>Unknown</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>Gemma 4</td><td>AutoCARP</td><td>Yes</td><td>5</td><td>0</td><td>0</td><td>2,016</td><td>Unknown</td></tr>
+</tbody></table></div>
+<p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>
+<p><a href="../../lab-notes/ca26-attempts.csv">Download the attempt records</a></p>
   <!-- /results -->
+  <p><strong>Neither mode passed either task on the Mac.</strong> On Tier 2, native Pi timed out with a correct file. Gemma used AutoCARP’s crossing times and finished, but drew the wrong conclusion. On Tier 3 both files were correct, and both attempts ran out of time. Gemma never called the beat tool.</p>
+  <p>In the three timeouts, Gemma read back a correct file about 213, 282 and 261 seconds into attempts 005, 006 and 007. The protocol also requires finishing by 300 seconds. All three remain failures. <a href="../../lab-notes/ca26-results.md">Review the Mac evidence</a>.</p>
+  <p>Mistral’s four Ana attempts await SSH sign-in. They do not enter these counts. The Mac results already rule out expanding this version.</p>
   <p>We check answer quality and tool use separately. To qualify for wider evaluation, all four AutoCARP attempts must pass on time, pass the integrity checks and use a verified measurement in the submitted analysis.</p>
   <p><a href="../../lab-notes/ca26-pilot.md">Protocol and schedule</a> · <a href="https://github.com/ljding94/AutoCARP/tree/213c8989b708f53b9ad722d5e8779297463ece73/evaluation/ca26">Public recordings and grading rules</a> · <a href="https://github.com/ljding94/AutoCARP/blob/59416b8730677e56d77d2f6015d2ff3d50d71f24/docs/measurements.md">Tool guide</a></p>
 </section>
+<section class="architecture" id="threshold">
+  <p class="eyebrow">Tier 2 · Gemma 4 · Attempt 004</p>
+  <h2>Five crossings fell one short</h2>
+  <p>Gemma asked <code>field_crossings</code> for the first rise through −25 mV. We checked all 303 crossing times and 21 missing values against the original recordings. Gemma’s script read the results and counted each station correctly. It then took a median whenever <em>any</em> node crossed. The task required at least <strong>six of nine</strong>.</p>
+  <div class="stations" aria-label="Two distal stations from the late recordings">
+    <section>
+      <h3>C2 · Five of nine</h3>
+      <div class="nodes" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></div>
+      <p>Gemma reported 91.125 ms. The rule requires a missing median and an “insufficient” decision for preparation C.</p>
+    </section>
+    <section>
+      <h3>D2 · Six of nine</h3>
+      <div class="nodes" aria-hidden="true"><i></i><i></i><i></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i><i class="hit"></i></div>
+      <p>Six nodes reached threshold. The median of 94.3125 ms is valid. Gemma and the independent calculation agree here.</p>
+    </section>
+  </div>
+  <p>The task required at least three preparations to follow the pacing delay. Counting C gave Gemma three. Only A and D qualified, so the correct answer was no. The attempt finished within budget and failed the scientific check.</p>
+  <a href="slot-004.json">Inspect the measured values, decision and evidence hashes</a>
+</section>
 <section class="architecture" id="recording">
   <p class="eyebrow">Interactive example · Synthetic recordings</p>
-  <h2>Inspect a single response</h2>
+  <h2>Which crossing counts?</h2>
+  <p>A voltage trace can dip below the recovery level and rebound. Compare the duration at the first crossing with the duration when recovery must last through the end of the recording.</p>
   <div class="controls">
     <label>Preparation <select id="preparation"><option>A</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option></select></label>
     <label>Cycle <select id="cycle"><option value="400">400 ms</option><option value="600">600 ms</option></select></label>

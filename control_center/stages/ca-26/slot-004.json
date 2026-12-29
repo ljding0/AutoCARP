@@ -1,0 +1,119 @@
+{
+  "scope": "CA-26 Mac slot 004. Pinned verdict retained. Relative event times start at the user message. Supervisor timing is separate.",
+  "receipt_sha256": "542f6a3535ef31d6b46248dc53aff045349ee1c19259e01580ae8a9c71641117",
+  "event_sha256": "77a2ee9582c2f32b77c49b2a2bfeb9c7a709630ae0c82078004c2796daff1da9",
+  "answer_sha256": "b8228750d9429ce8c505d6912c9512de4a75f8eef9517da806ce2b3581749597",
+  "analysis_sha256": "bf3b968c61b4a426395830dfa904e9a2ae77e9a0d57f04e2e1c190f49b84a03a",
+  "measurement_sha256": "5efba6896eaa84a64ea5e9a69329672f4d49c80aa30db88726d2aa89765fb8ca",
+  "operation": "field_crossings",
+  "level_mV": -25,
+  "direction": "rising",
+  "recordings": 12,
+  "verified_times": 303,
+  "verified_absences": 21,
+  "required_nodes": 6,
+  "C2_distal_times_ms": [
+    null,
+    null,
+    null,
+    null,
+    91.375,
+    91.0,
+    90.75,
+    91.75,
+    91.125
+  ],
+  "D2_distal_times_ms": [
+    null,
+    null,
+    null,
+    93.75,
+    94.625,
+    94.25,
+    94.0,
+    95.0,
+    94.375
+  ],
+  "submitted": {
+    "c2": {
+      "counts": [
+        9,
+        8,
+        5
+      ],
+      "median_ms": [
+        74.625,
+        82.5625,
+        91.125
+      ]
+    },
+    "decision": "follows",
+    "shift_ms": [
+      8.0,
+      7.9375,
+      8.0
+    ],
+    "extra_delay_ms": 7.0,
+    "following": [
+      "A",
+      "C",
+      "D"
+    ],
+    "supported": true
+  },
+  "reference": {
+    "c2": {
+      "counts": [
+        9,
+        8,
+        5
+      ],
+      "median_ms": [
+        74.625,
+        82.5625,
+        null
+      ]
+    },
+    "decision": "insufficient",
+    "shift_ms": null,
+    "extra_delay_ms": null,
+    "following": [
+      "A",
+      "D"
+    ],
+    "supported": false
+  },
+  "uses": [
+    {
+      "ordinal": 3,
+      "tool": "mcp__autocarp__field_crossings",
+      "start_line": 396,
+      "relative_ms": 64624
+    },
+    {
+      "ordinal": 4,
+      "tool": "read",
+      "start_line": 417,
+      "relative_ms": 66835
+    },
+    {
+      "ordinal": 5,
+      "tool": "write",
+      "start_line": 797,
+      "relative_ms": 139140
+    },
+    {
+      "ordinal": 6,
+      "tool": "bash",
+      "start_line": 816,
+      "relative_ms": 142695
+    },
+    {
+      "ordinal": 7,
+      "tool": "write",
+      "start_line": 1340,
+      "relative_ms": 242733
+    }
+  ],
+  "outcome": "answer_mismatch"
+}

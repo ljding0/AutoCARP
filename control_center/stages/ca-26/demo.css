@@ -44,3 +44,31 @@ h1 { max-width:22ch; font-size:clamp(2.25rem,4.5vw,3.5rem); }
 .tasks h3 { margin:0; font-size:1.08rem; }
 .tasks p { margin:.25rem 0 0; }
 @media (max-width:42rem) { .tasks { grid-template-columns:1fr; gap:1rem; } }
+.pairs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; margin:.5rem 0 1rem; }
+.pair h3 { margin:0 0 .5rem; }
+#pilot table { width:100%; border-collapse:collapse; font-size:.92rem; font-variant-numeric:tabular-nums; }
+#pilot th, #pilot td { text-align:right; padding:.65rem .28rem; border-bottom:1px solid var(--line); }
+#pilot th:first-child { text-align:left; padding-left:0; }
+#pilot thead th { font-size:.83rem; color:var(--muted); }
+#pilot th small, #pilot td small { display:block; color:var(--muted); font-weight:400; }
+#pilot td.pass { color:#145542; font-weight:650; }
+#pilot td.miss { color:#914009; font-weight:650; }
+#pilot .resources { margin:.8rem 0; }
+#pilot .resources summary { grid-template-columns: 1fr 1rem; }
+#pilot .resources p { padding:0 1.25rem; font-size:.88rem; }
+#pilot .scroll { overflow:auto; margin:0 1.25rem; white-space:nowrap; }
+@media(max-width:63rem){ .pairs { grid-template-columns:1fr; gap:1rem; } }
+@media(max-width:32rem){
+  #pilot .pair table, #pilot .pair thead th { font-size:.77rem; }
+  #pilot .pair th, #pilot .pair td { padding:.5rem .13rem; }
+  #pilot .pair th:first-child { width:24%; }
+  #pilot .pair td:last-child { width:24%; }
+}
+.stations { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem; }
+.stations section { padding:1rem; background:#f8f6ef; border-radius:.5rem; }
+.stations h3 { margin:0; font-size:1rem; }
+.stations p { margin:.45rem 0 0; }
+.nodes { display:flex; gap:clamp(.3rem,1vw,.55rem); margin:.8rem 0; }
+.nodes i { border:1.5px solid #9a9e9a; border-radius:50%; display:block; width:min(1.4rem,7.3%); aspect-ratio:1; }
+.nodes .hit { background:#206149; border-color:#206149; }
+@media(max-width:45rem) { .stations { grid-template-columns:1fr; } }
