@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-24 terminal report](ca24-results.md) | [Eight attempts](ca24-attempts.csv) and [separate scripted fixture](ca24-fixture.md) |
 | [CA-24 pilot preregistration](ca24-pilot.md) | Four planned pairs and the criteria for expansion |
 | [CA-23 terminal report](ca23-results.md) | [All 20 attempts](ca23-attempts.csv) across ten matched pairs |
 | [CA-23 Mac interim report](ca23-mac.md) | [Eight Mac attempts](ca23-mac-attempts.csv) with adoption and usage coverage |
