@@ -677,7 +677,7 @@ globalThis.autocarpRoadmap = {
       "title": "Test harder scientific decisions and reduce unnecessary tool calls",
       "status": "in_progress",
       "area": "Benchmark design and plugin reliability",
-      "summary": "Two public examples test intervention contrasts and conflicting activation evidence. Candidate b95e824 shortens instructions, handles CSV plots and routes unsupported models to native inspection. Mac results verified at 4/4 in both arms with no observed helper use. Ana retrieval is pending. Native calibration remains separate.",
+      "summary": "Two public examples test intervention contrasts and conflicting activation evidence. Candidate b95e824 shortens instructions, handles CSV plots and routes unsupported models to native inspection. All 20 public attempts verified on Ana and Mac. Native Pi passed 10/10 and AutoCARP passed 9/10. Only one treatment showed direct helper use. Native calibration remains separate.",
       "depends_on": [
         "CA-17"
       ],
