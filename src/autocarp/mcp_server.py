@@ -953,9 +953,18 @@ def deliver_workflow(workspace: str, options: DeliveryOptions) -> dict[str, Any]
 def cli(argv: list[str] | None = None) -> None:
     """Run the AutoCARP MCP server over stdio."""
     parser = argparse.ArgumentParser(prog="autocarp-mcp", allow_abbrev=False)
-    parser.add_argument("--recording-only", action="store_true",
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--recording-only", action="store_true",
                         help="Expose only CSV and Vm IGB batch measurements under the current directory")
-    main(recording_only=parser.parse_args(argv).recording_only)
+    modes.add_argument("--measurements", action="store_true",
+                       help="Expose scalar field crossings and grouped beat measurements only")
+    args = parser.parse_args(argv)
+    if args.measurements:
+        import asyncio
+        from autocarp.measurement_mcp import run
+        asyncio.run(run())
+    else:
+        main(recording_only=args.recording_only)
 
 
 def main(*, recording_only: bool = False) -> None:

@@ -174,6 +174,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="autocarp", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
+    recording = commands.add_parser("measure", help="Measure scalar IGB fields or grouped CSV beats")
+    recording.add_argument("operation", choices=["field-crossings", "beat-measurements"])
+    recording.add_argument("--options", type=json.loads, required=True,
+                           help="JSON arguments including a fresh workspace output .json path")
+
     route = commands.add_parser("route", help="Check study support without running a simulation")
     route.add_argument("study_id", nargs="?")
     route.add_argument("--parameters", type=json.loads)
@@ -243,6 +248,12 @@ def main(argv: list[str] | None = None) -> int:
     add_parsers(commands)
     add_analyze_parser(commands)
     args = parser.parse_args(argv)
+
+    if args.command == "measure":
+        from autocarp.measurements import measure
+        result = measure(Path.cwd(), args.operation.replace("-", "_"), args.options)
+        print(json.dumps(result, allow_nan=False))
+        return 0 if result["ok"] else 1
 
     if args.command in {"route", "check-artifacts", "inspect-state", "probe-recording"}:
         from autocarp.submission import check_artifacts, route_study
