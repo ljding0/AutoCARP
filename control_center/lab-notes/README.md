@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-26 Mac results](ca26-results.md) | [Four sealed attempts](ca26-attempts.csv) · Ana unstarted |
 | [CA-26 paired measurement pilot](ca26-pilot.md) | Eight planned attempts with separate host releases and contribution review |
 | [CA-25 terminal report](ca25-results.md) | [Twelve attempts](ca25-attempts.csv) with separate tier and adoption decisions |
 | [CA-25 recording-only preregistration](ca25-pilot.md) | Twelve planned attempts on two exposed tasks across three arms |
