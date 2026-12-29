@@ -1,4 +1,4 @@
-"""Flat, typed MCP schemas from the same strict models used by the CLI."""
+"""Compact, typed MCP schemas from the same strict models used by the CLI."""
 
 import json
 from pathlib import Path
@@ -14,7 +14,15 @@ def _tool(name, model):
     schema = model.model_json_schema()
     description = " ".join(schema.pop("description").split())
     schema.pop("title")
-    for prop in schema["properties"].values():
+    # Keep the array item contract visible to clients that only forward properties.
+    props = schema["properties"]
+    if "regions" in props:
+        region = schema.pop("$defs")["Region"]
+        region.pop("title")
+        props["regions"]["items"] = region
+        for prop in region["properties"].values():
+            prop.pop("title", None)
+    for prop in props.values():
         prop.pop("title", None)
     return Tool(name=name, description=description, inputSchema=schema)
 

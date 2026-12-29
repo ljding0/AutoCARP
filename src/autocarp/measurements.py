@@ -42,16 +42,54 @@ def distinct(values):
     return values
 
 
+class Region(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    name: Text
+    nodes: list[Annotated[int, Field(ge=0)]] = Field(min_length=1)
+    min_count: int = Field(ge=1)
+
+    @model_validator(mode="after")
+    def validate_membership(self):
+        if self.name != self.name.strip():
+            raise ValueError("Remove surrounding whitespace from the region name")
+        if len(set(self.nodes)) != len(self.nodes):
+            raise ValueError("Use distinct node indices within each region")
+        if self.min_count > len(self.nodes):
+            raise ValueError("min_count exceeds the number of nodes in this region")
+        return self
+
+    def coverage(self, times):
+        valid = [times[i] for i in self.nodes if times[i] is not None]
+        count = len(valid)
+        eligible = count >= self.min_count
+        return dict(
+            count=count,
+            missing=len(self.nodes) - count,
+            eligible=eligible,
+            median_ms=_finite(statistics.median(valid)) if eligible else None,
+        )
+
+
 class FieldRequest(Request):
     """Scalar IGB fields (e.g. calcium or Vm). Match unites exactly, unites_t must be ms.
     First crossing per level per node, linear between samples (rising a < L <= b,
     falling a > L >= b). Write times_ms (null if absent) and initial medians to a
-    fresh workspace .json. No conversion."""
+    fresh workspace .json. No conversion. Optional named regions use distinct
+    zero-based nodes. Per level, median_ms is null below min_count crossings."""
 
     paths: list[Text] = Field(min_length=1)
     levels: list[float] = Field(min_length=1)
+    # Only omission disables aggregation. An explicit empty list is invalid.
+    regions: list[Region] = Field(default_factory=list, min_length=1)
 
     _distinct = field_validator("paths", "levels")(distinct)
+
+    @field_validator("regions")
+    @classmethod
+    def unique_regions(cls, regions):
+        if len({region.name for region in regions}) != len(regions):
+            raise ValueError("Use distinct region names")
+        return regions
 
 
 class BeatRequest(Request):
@@ -149,6 +187,11 @@ def _field(path, req):
     if info["frames"] < 2:
         raise ScienceError("Need at least two IGB frames")
     count = info["nodes"]
+    for region in req.regions:
+        if max(region.nodes) >= count:
+            raise ScienceError(
+                f"{path.name}: region {region.name!r} requires zero-based indices in [0, {count})"
+            )
     origin, step = info["time_start_ms"], info["time_step_ms"]
     width = info["sample_bytes"]
     vectors = [[None] * count for _ in req.levels]
@@ -183,15 +226,19 @@ def _field(path, req):
     clock = dict(origin_ms=origin, step_ms=step, frames=info["frames"])
     source = {key: info[key] for key in ("path", "bytes", "sha256")}
     geometry = [int(info["header"][k]) for k in ("x", "y", "z")]
+    crossings = []
+    for level, times in zip(req.levels, vectors):
+        row = dict(level=level, missing=times.count(None), times_ms=times)
+        if req.regions:
+            row["regions"] = {region.name: region.coverage(times) for region in req.regions}
+        crossings.append(row)
     return source, dict(
         unit=req.unit,
         clock=clock,
         nodes=count,
         shape_xyz=geometry,
         initial_median=initial,
-        crossings=[
-            dict(level=k, missing=v.count(None), times_ms=v) for k, v in zip(req.levels, vectors)
-        ],
+        crossings=crossings,
     )
 
 
@@ -315,6 +362,16 @@ def _run(root, operation, req):
             levels=len(req.levels),
             missing=sum(x["missing"] for r in records for x in r["crossings"]),
         )
+        if req.regions:
+            summary.update(
+                regions=len(req.regions),
+                ineligible=sum(
+                    not stats["eligible"]
+                    for record in records
+                    for level in record["crossings"]
+                    for stats in level["regions"].values()
+                ),
+            )
     else:
         path = _input(root, req.path)
         paths = [path]
@@ -331,12 +388,17 @@ def _run(root, operation, req):
     for path, source in zip(paths, sources):
         source["path"] = str(path.relative_to(root))
     method = operation + "-v1"
-    options = req.model_dump(exclude={"path", "paths", "output"})
+    options = req.model_dump(exclude={"path", "paths", "output"}, exclude_unset=True)
     rules = dict(
         crossing="first directed linear crossing, strict left and inclusive right", missing="null"
     )
     if isinstance(req, FieldRequest):
         rules.update(time="org_t (default 0) + frame index * inc_t in ms")
+        if req.regions:
+            rules["regions"] = (
+                "Zero-based nodes per field and level. Median of non-null times in ms "
+                "when count >= min_count, otherwise null."
+            )
     else:
         rules.update(
             time="relative to reference",
