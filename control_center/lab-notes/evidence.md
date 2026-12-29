@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-23 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-24 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-24 paired development pilot
+
+[Preregistration](ca24-pilot.md) · Eight planned attempts. Report tiers separately. Expansion requires four independently verified treatment passes with substantive helper use and valid integrity.
 
 ## CA-23 public development comparison
 
