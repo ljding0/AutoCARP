@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-22 · 28 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-23 · 28 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-23 public development comparison
+
+[Matched reporting plan](ca23-public.md) · 20 planned attempts, one trial per arm. Terminal evidence pending. Keep separate from earlier campaigns.
 
 ## Which records belong together?
 

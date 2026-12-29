@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-23 public development plan](ca23-public.md) | Ten planned pairs on two supplied-data tasks |
 | [Paper evidence index](evidence.md) | Reporting scope, source revisions, exclusions and open questions for each study |
 | [Study history](history.csv) | One prior experiment or related series, including exclusions and links relative to control_center |
 | [Tier 1 comparisons](tier1-pairs.csv) | One matched model, task and trial. A 1 denotes acceptance under the frozen grader and a 0 denotes failure. |
