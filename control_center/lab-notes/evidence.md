@@ -6,7 +6,7 @@
 
 ## CA-23 public development comparison
 
-[Matched reporting plan](ca23-public.md) · 20 planned attempts, one trial per arm. Terminal evidence pending. Keep separate from earlier campaigns.
+[Matched reporting plan](ca23-public.md) · 20 planned attempts, one trial per arm. [Mac interim report](ca23-mac.md) · Ana evidence unavailable. Keep separate from earlier campaigns.
 
 ## Which records belong together?
 
