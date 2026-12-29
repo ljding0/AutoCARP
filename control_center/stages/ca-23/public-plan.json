@@ -1,0 +1,193 @@
+{
+  "campaign": "CA-23-public-v1",
+  "purpose": "Public development comparison only. No calibration, breadth or held-out claims.",
+  "candidate": "b95e824f8256d8d021302cd304f244fa57e83198",
+  "wheel_sha256": "2a0377b6678322e3c8ceb47a9ba657373e66b008df43b4dd3d0ffa27612bf26e",
+  "source": "a6bb3fe976b70b2618811f923f13c428a04d0a05",
+  "profiles": {
+    "mistral-local/mistral-5-flash": "1bd26db8b389d21554f7572788dc1e854684bf43608b0e223ffc5301e00d14ad",
+    "gptoss-local/gpt-oss-120b-mxfp4": "bf645302b53ec0e1e8dc73a9a47f55813a957e1cbe2a3b64bf05ba5d687af144",
+    "gemma-local/gemma-4-31b-it-nvfp4": "c10539aba36ff4a32351e8ce8c873398d211b3b5e06f3bc6fa67819d7ffaa6dd",
+    "glimmer-local/glimmer-1.5-30b": "a74e29f063df13e3897c478ce059eca4b04affe9b44f398c976668ff351c9cf5",
+    "nemotron-local/nemotron-3.5-super-vl-120b-nvfp4": "841f180c09398fadf49a0981455f35a7d5d0d80708a96b70f4be2a39a700fd1c"
+  },
+  "tasks": {
+    "activation": {
+      "task.md": "d32f762fc85fb0f6fca52ef52db8c6fb63759eebf2ecc6743a1ebb6fed282a3d",
+      "input.csv": "7b265c1bf6e226b84693bea145c6a46d7fc61de88cf3a765dc7f8f3ed224faf1"
+    },
+    "clamp": {
+      "task.md": "db00ae64b16ba69f4865041958fa02d8547cd307660d2b6af79ab7d8327ca2b8",
+      "input.csv": "52a162b7ec930a8bb28f927bdb1c5fa77695e459929f197f39604007ce69ef97"
+    }
+  },
+  "oracle_sha256": "2e57143662541ca5bde99e709432229c9dc356139989ba126927307d1119e34e",
+  "prompt": "Read task.md and analyze input.csv in the current workspace. Complete the task exactly as specified and write answer.json in the workspace root. Do not modify either input. No simulations, network access or package installation. Use the available tools as appropriate.",
+  "seconds": 300,
+  "tools": 120,
+  "repeated_calls": 8,
+  "pi": "1.9.0",
+  "automatic_retries": false,
+  "slots": [
+    {
+      "index": 0,
+      "host": "ana",
+      "model": "mistral-local/mistral-5-flash",
+      "task": "activation",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 1,
+      "host": "ana",
+      "model": "mistral-local/mistral-5-flash",
+      "task": "activation",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 2,
+      "host": "ana",
+      "model": "mistral-local/mistral-5-flash",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 3,
+      "host": "ana",
+      "model": "mistral-local/mistral-5-flash",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 4,
+      "host": "ana",
+      "model": "gptoss-local/gpt-oss-120b-mxfp4",
+      "task": "activation",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 5,
+      "host": "ana",
+      "model": "gptoss-local/gpt-oss-120b-mxfp4",
+      "task": "activation",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 6,
+      "host": "ana",
+      "model": "gptoss-local/gpt-oss-120b-mxfp4",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 7,
+      "host": "ana",
+      "model": "gptoss-local/gpt-oss-120b-mxfp4",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 8,
+      "host": "mac",
+      "model": "gemma-local/gemma-4-31b-it-nvfp4",
+      "task": "activation",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 9,
+      "host": "mac",
+      "model": "gemma-local/gemma-4-31b-it-nvfp4",
+      "task": "activation",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 10,
+      "host": "mac",
+      "model": "gemma-local/gemma-4-31b-it-nvfp4",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 11,
+      "host": "mac",
+      "model": "gemma-local/gemma-4-31b-it-nvfp4",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 12,
+      "host": "ana",
+      "model": "glimmer-local/glimmer-1.5-30b",
+      "task": "activation",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 13,
+      "host": "ana",
+      "model": "glimmer-local/glimmer-1.5-30b",
+      "task": "activation",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 14,
+      "host": "ana",
+      "model": "glimmer-local/glimmer-1.5-30b",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 15,
+      "host": "ana",
+      "model": "glimmer-local/glimmer-1.5-30b",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 16,
+      "host": "mac",
+      "model": "nemotron-local/nemotron-3.5-super-vl-120b-nvfp4",
+      "task": "activation",
+      "trial": 1,
+      "arm": "native"
+    },
+    {
+      "index": 17,
+      "host": "mac",
+      "model": "nemotron-local/nemotron-3.5-super-vl-120b-nvfp4",
+      "task": "activation",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 18,
+      "host": "mac",
+      "model": "nemotron-local/nemotron-3.5-super-vl-120b-nvfp4",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "autocarp"
+    },
+    {
+      "index": 19,
+      "host": "mac",
+      "model": "nemotron-local/nemotron-3.5-super-vl-120b-nvfp4",
+      "task": "clamp",
+      "trial": 1,
+      "arm": "native"
+    }
+  ]
+}
