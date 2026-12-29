@@ -1,5 +1,7 @@
 # CA-23 · Mac interim results
 
+**Historical snapshot.** [Both hosts are now audited in the terminal report](ca23-results.md).
+
 [Original public development plan](ca23-public.md) · [Eight verified attempts](ca23-mac-attempts.csv) · [Notebook](index.html)
 
 **Native Pi and AutoCARP each passed 4/4 Mac attempts. No plugin adoption was observed in any of the four AutoCARP attempts.** Each recorded zero MCP calls, AutoCARP CLI calls and skill reads. The comparison measures assignment to the plugin arm. These passes provide no evidence that an agent used a helper to solve the tasks.

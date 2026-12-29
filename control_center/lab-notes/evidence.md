@@ -1,12 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-23 · 28 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-23 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
 
 ## CA-23 public development comparison
 
-[Matched reporting plan](ca23-public.md) · 20 planned attempts, one trial per arm. [Mac interim report](ca23-mac.md) · Ana evidence unavailable. Keep separate from earlier campaigns.
+[Matched reporting plan](ca23-public.md) · 20 planned attempts, one trial per arm. [Mac interim report](ca23-mac.md) · [Terminal report](ca23-results.md) · Both hosts audited. Keep separate from earlier campaigns.
 
 ## Which records belong together?
 

@@ -1,6 +1,6 @@
 # CA-23 · Public development comparison
 
-**Original plan.** [Mac interim results](ca23-mac.md) are reported separately. The numbers in the table are planned slot IDs. [Experiment notebook](index.html) · [Evidence index](evidence.md)
+**Original plan.** [Terminal report](ca23-results.md) · [Mac interim results](ca23-mac.md) are reported separately. The numbers in the table are planned slot IDs. [Experiment notebook](index.html) · [Evidence index](evidence.md)
 
 ## Matched design
 
