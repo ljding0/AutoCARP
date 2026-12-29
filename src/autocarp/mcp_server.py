@@ -7,6 +7,7 @@ are written to stderr.
 
 from __future__ import annotations
 
+import argparse
 import json
 import logging
 import os
@@ -949,15 +950,28 @@ def deliver_workflow(workspace: str, options: DeliveryOptions) -> dict[str, Any]
     except Exception as error:return _error('deliver_workflow',error)
 
 
-def main() -> None:
+def cli(argv: list[str] | None = None) -> None:
     """Run the AutoCARP MCP server over stdio."""
+    parser = argparse.ArgumentParser(prog="autocarp-mcp", allow_abbrev=False)
+    parser.add_argument("--recording-only", action="store_true",
+                        help="Expose only CSV and Vm IGB batch measurements under the current directory")
+    main(recording_only=parser.parse_args(argv).recording_only)
+
+
+def main(*, recording_only: bool = False) -> None:
+    """Embedded callers retain their own command-line arguments."""
     logging.basicConfig(
         level=os.environ.get("AUTOCARP_MCP_LOG_LEVEL", "WARNING"),
         stream=sys.stderr,
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
-    mcp.run(transport="stdio")
+    if recording_only:
+        from autocarp.recording_mcp import recording_server
+        server = recording_server(Path.cwd())
+    else:
+        server = mcp
+    server.run(transport="stdio")
 
 
 if __name__ == "__main__":
-    main()
+    cli()

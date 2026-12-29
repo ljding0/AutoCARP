@@ -173,3 +173,76 @@ the original ID and a fresh ID. Analyze the exact run ID created by replay.
 The Codex trace and replay are in `runs/ca-06-installed-hosts.4v9zgW/codex-positive/`.
 The bounded Pi trace and replay are in `runs/ca-06-pi-bounded.oWEg2M/`.
 These runs established the setup before final CA-06 acceptance.
+
+## Optional recording-only sessions
+
+For supplied data, start `autocarp-mcp --recording-only` in the workspace
+containing the recordings. This mode registers one MCP tool, `measure`.
+It needs no simulator. The default command still exposes the full server.
+Use a separate Pi profile with this `mcp.json`, replacing both paths with
+absolute physical paths on the host.
+
+```json
+{
+  "mcpServers": {
+    "autocarp": {
+      "command": "/path/to/venv/bin/autocarp-mcp",
+      "args": ["--recording-only"],
+      "cwd": "/path/to/workspace",
+      "exposure": "direct"
+    }
+  }
+}
+```
+
+For Pi 1.9, use `--no-skills --no-extensions --extension builtin:mcp --tools read,write,edit,bash,mcp__autocarp__measure`.
+Skip the simulation skills for this session. Use the normal profile for
+simulation, plotting, reporting or other operations. This interface limits
+MCP discovery and dispatch. Shell access and filesystem isolation remain
+the host's responsibility.
+
+Pass these arguments directly to `measure` for a CSV recording.
+
+```json
+{
+  "operation": "trace-batch",
+  "path": "/path/to/workspace/signals.csv",
+  "options": {
+    "time": "t",
+    "time_unit": "ms",
+    "signals": {"V": "mV"},
+    "group_by": ["sample"],
+    "thresholds": {"V": -30}
+  }
+}
+```
+
+Use the actual headers and units. Omit grouping for a single trace. Each
+group needs increasing times. The core measures first sampled extrema,
+signed trapezoidal integral, time-weighted mean and optional linearly
+interpolated rising and falling crossings. For a compact response add
+`output` to save full results, including input hashes.
+
+For multiple Vm IGB files, use a directory and distinct basenames in
+`files`. For one file, use its path and omit `files`. Both forms also
+work for CSV.
+
+```json
+{
+  "operation": "activation-batch",
+  "path": "/path/to/workspace",
+  "options": {
+    "files": ["first.igb", "second.igb"],
+    "threshold_mv": 0,
+    "output": "/path/to/workspace/arrivals.json"
+  }
+}
+```
+
+Each field retains its own clock. The output contains first interpolated
+upward crossing times in ms per zero-based node, with null for no observed
+crossing. Check mesh correspondence before comparing fields.
+
+Use direct absolute paths under the server working directory. Choose a
+fresh `.json` output outside sealed trees. Activation requires this output.
+Check `ok` and the returned receipt or error before using results.

@@ -19,7 +19,7 @@ reports = ["reportlab==4.4.5"]
 
 [project.scripts]
 autocarp = "autocarp.cli:main"
-autocarp-mcp = "autocarp.mcp_server:main"
+autocarp-mcp = "autocarp.mcp_server:cli"
 
 [tool.hatch.build.targets.sdist]
 only-include = [
