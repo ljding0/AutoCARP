@@ -6,6 +6,8 @@
 
 ## CA-35 adoption diagnostic
 
+[Mac-only report](ca35-results.md) · Both unassisted arms used pace on each task. Four of six attempts passed. Ana pending.
+
 [Prospective protocol](ca35-pilot.md) · Compare current and revised pace descriptions. Report guided use separately. No expansion.
 
 ## CA-32 development pilot

@@ -1,0 +1,7 @@
+slot,simulation_source,linked_calls,returned_metrics_use,independent_trace_calculation,accepted,decision,arm,first_simulation_route,output_used_in_answer,guidance,evidence
+006,pace,2,direct use,False,True,assisted,guided,pace,True,assisted,Responses 63 and 80 to write 248
+007,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 58 and 75 via arithmetic to write 197
+008,pace,2,direct use,False,True,voluntary,current,pace,True,unassisted,Responses 64 and 81 to write 175
+009,pace,2,direct use,False,False,voluntary,current,direct,True,unassisted,Direct request rejected then responses 189 and 244 to write 322
+010,pace,2,not demonstrated,True,False,assisted,guided,pace,True,assisted,Raw outputs to script 475 run 490 readback 524
+011,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 61 and 81 to write 173
