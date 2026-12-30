@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two openCARP tutorials · AutoCARP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../ca-26/demo.css">
+<link rel="stylesheet" href="tutorial.css">
+<script defer src="sheet.js"></script>
+<script defer src="tension.js"></script>
+<script defer src="tutorial.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content">
+<div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+<a class="location" href="../../index.html#latest-results">Control center ↗</a>
+</div></header>
+<main class="frame">
+<section class="overview" style="display:block">
+<p class="eyebrow">CA-28 · openCARP v20.0</p>
+<h1>Two new tutorial comparisons</h1>
+<p class="goal">How does a smooth gradient change electrical recovery? Does stretching a cell change when its tension peaks? Explore the <a href="#gradient">tissue sheet</a> and <a href="#stretch">cell traces</a> below.</p>
+</section>
+<section id="pilot" class="architecture">
+<p class="eyebrow">Public development pilot</p>
+<h2>Native Pi and AutoCARP by model</h2>
+<p>We ran the upstream examples first. Agents received the same saved recordings and analysis instructions in both modes. This tests how agents interpret simulation outputs. The timing excludes simulation setup and execution.</p>
+<!-- results -->
+<p>Four matched pairs are underway. The plots below show the openCARP simulations used to prepare the inputs.</p>
+<!-- /results -->
+<p>Each task has one attempt per model and mode, with 300 seconds and 120 tool calls. Both modes provide Python and NumPy. AutoCARP adds two optional measurement tools. A pass requires a correct answer and an on-time finish.</p>
+<p><a href="../../lab-notes/ca28-pilot.md">Protocol and source versions</a> · <a href="../ca-26/index.html">Previous synthetic pilot</a></p>
+</section>
+<section id="gradient" class="architecture">
+<p class="eyebrow">Tier 2 · 05C_Regions_vs_Gradients</p>
+<h2>Four bands or a smooth gradient?</h2>
+<p>The tutorial varies two potassium conductances across a 10 × 10 mm sheet. Compare the time between upward and downward crossings of −75 mV. The smooth gradient shortens that interval near the bottom and lengthens it near the top.</p>
+<div class="compare">
+<div>
+<label for="mode">Map</label>
+<select id="mode"><option value="delta">Gradient minus bands</option><option value="RegionWise">Four bands</option><option value="GradientWise">Smooth gradient</option></select>
+<svg id="field" role="img" aria-label="Threshold duration map, with the upper edge at 10 mm" viewBox="0 0 420 420"></svg>
+<div id="scale"></div><div class="ends"><span id="low"></span><span id="high"></span></div>
+</div>
+<div>
+<h3 id="location"></h3>
+<p>Choose a node on the map or use the sliders. The dashed line marks the edge of the stimulus strip.</p>
+<label for="x">Horizontal position</label><input id="x" type="range" min="0" max="20" value="14">
+<label for="y">Vertical position</label><input id="y" type="range" min="0" max="20" value="17">
+<dl id="values" aria-live="polite"></dl>
+<p id="zone"></p>
+</div>
+</div>
+<p><b>Two clocks.</b> This map uses the simulator’s recorded events at 441 nodes. The agents used saved voltage frames spaced 1 ms apart and interpolated crossings at the 315 nodes outside the stimulus strip. Differences of up to 0.357 ms for activation and 0.048 ms for recovery are expected here.</p>
+<p>Direct stimulation produced unusually high voltage peaks in the first six columns. We excluded those columns from the task. The mesh uses 500 µm spacing, coarser than the tutorial default of 100 µm.</p>
+<p><a href="sheet.js">Event maps and hashes</a> · <a href="export_sheet.py">Map export</a></p>
+</section>
+<section id="stretch" class="architecture">
+<p class="eyebrow">Tier 3 · 06_EM_coupling · Experiments 02–09</p>
+<h2>Stretch raises tension in both models</h2>
+<p>After 50 seconds of pacing at 500 ms intervals, the tutorial changes the stretch ratio. Compare the second response across the two active stress models. At greater stretch the Niederer model peaks earlier and the Land model peaks later.</p>
+<div class="controls">
+<label>Stretch ratio<select id="stretchValue"><option>0.85</option><option selected>1.00</option><option>1.15</option></select></label>
+<label>Signal<select id="signal"><option value="raw">Tension (kPa)</option><option value="corrected">Above baseline (kPa)</option><option value="voltage">Voltage (mV)</option></select></label>
+</div>
+<svg id="curves" role="img" aria-label="Single cell traces after the second stimulus" viewBox="0 0 720 280"></svg>
+<div id="legend" aria-live="polite"></div>
+<p>Peak times are relative to the second stimulus. Amplitudes subtract the mean tension in the 10 ms before it. The voltage traces overlap at this sampling precision. The samples come from single-cell simulations.</p>
+<p><a href="tension.js">Samples and provenance</a> · <a href="https://github.com/ljding94/AutoCARP/tree/main/evaluation/ca28">Tutorial sources, questions and grading</a></p>
+</section>
+</main>
+</body>
+</html>

@@ -18,7 +18,7 @@ PAIRS = {
 ARMS = ("native", "measurements")
 
 
-def load(path):
+def load(path, assignments=PAIRS):
     with path.open(encoding="utf-8", newline="") as source:
         rows = list(csv.DictReader(source))
     keys = sorted(r["slot"] for r in rows)
@@ -27,7 +27,7 @@ def load(path):
             "Expected one complete Mac block, with or without one complete Ana block"
         )
     records = {int(r["slot"]): r for r in rows}
-    for tier, (task, _, pairs) in PAIRS.items():
+    for tier, (task, _, pairs) in assignments.items():
         for host, slots in pairs.items():
             for arm, slot in zip(ARMS, slots, strict=True):
                 if slot not in records:
@@ -167,7 +167,7 @@ def resources(rows):
     yield "<p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>"
 
 
-def render(page, rows):
+def render(page, rows, assignments=PAIRS, campaign="ca26"):
     before, tail = page.split("<!-- results -->")
     _, after = tail.split("<!-- /results -->")
     coverage = (
@@ -176,12 +176,12 @@ def render(page, rows):
         else "Both hosts · 8 of 8 attempts"
     )
     block = [f'<p class="eyebrow">{coverage}</p>', '<div class="pairs">']
-    for tier, (_, name, pairs) in PAIRS.items():
+    for tier, (_, name, pairs) in assignments.items():
         block.extend(table(rows, tier, name, pairs))
     block.append("</div>")
     block.extend(resources(rows))
     block.append(
-        '<p><a href="../../lab-notes/ca26-attempts.csv">Download the attempt records</a></p>'
+        f'<p><a href="../../lab-notes/{campaign}-attempts.csv">Download the attempt records</a></p>'
     )
     return (
         before
@@ -192,14 +192,14 @@ def render(page, rows):
     )
 
 
-def dashboard(page, rows):
-    before, tail = page.split("<!-- pilot table -->")
-    _, after = tail.split("<!-- /pilot table -->")
+def dashboard(page, rows, assignments=PAIRS, title="CA-26", marker="pilot table"):
+    before, tail = page.split(f"<!-- {marker} -->")
+    _, after = tail.split(f"<!-- /{marker} -->")
     lines = [
-        '<table aria-label="CA-26 paired outcomes and elapsed seconds">',
+        f'<table aria-label="{title} paired outcomes and elapsed seconds">',
         "<thead><tr><th>Model</th><th>Task</th><th>Native Pi</th><th>AutoCARP</th></tr></thead><tbody>",
     ]
-    for tier, (_, name, pairs) in PAIRS.items():
+    for tier, (_, name, pairs) in assignments.items():
         for host, slots in pairs.items():
             _, model, machine = MODELS[host]
             cells = [
@@ -217,9 +217,9 @@ def dashboard(page, rows):
     lines.append("</tbody></table>")
     return (
         before
-        + "<!-- pilot table -->\n        "
+        + f"<!-- {marker} -->\n        "
         + "\n        ".join(lines)
-        + "\n        <!-- /pilot table -->"
+        + f"\n        <!-- /{marker} -->"
         + after
     )
 

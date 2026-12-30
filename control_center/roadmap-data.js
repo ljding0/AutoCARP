@@ -764,6 +764,24 @@ globalThis.autocarpRoadmap = {
         "See stages/ca-27/index.html, stations.json in that folder and lab-notes/ca27-regions.md for the reproducible comparison.",
         "See docs/measurements.md, tests/test_measurements.py and tests/test_ca27_coverage.py for interface checks and the 324 coverage cases."
       ]
+    },
+    {
+      "id": "CA-28",
+      "title": "Compare native Pi and AutoCARP on two additional openCARP tutorials",
+      "status": "in_progress",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Testing the new regional measurement option on real openCARP output. Two models, two tutorial questions and four matched pairs. Earlier benchmarks are unchanged.",
+      "depends_on": [
+        "CA-27"
+      ],
+      "acceptance": [
+        "Run two additional examples from the pinned openCARP teaching library and verify the exported recordings independently.",
+        "Freeze the common inputs, independent reference, two model profiles and time limits before measuring either arm.",
+        "Audit the original submissions, scientific decisions, resource use and actual measurement use before considering any expansion."
+      ],
+      "evidence": [
+        "See lab-notes/ca28-pilot.md for the matched design and the limits of this public development check."
+      ]
     }
   ]
 };

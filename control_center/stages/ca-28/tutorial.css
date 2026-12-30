@@ -1,0 +1,15 @@
+.compare {display:grid;grid-template-columns:minmax(15rem,2fr) minmax(16rem,3fr);gap:clamp(1rem,5vw,4rem);align-items:center;margin:1.4rem 0}
+.compare h3 {font-size:1.4rem;margin:0}
+.compare label {font-weight:600;font-size:.9rem}
+.compare select {padding:.42rem;color:var(--green);font:inherit;max-width:100%}
+#field,#curves {display:block;width:100%;margin:.7rem auto;font-variant-numeric:tabular-nums}
+#field {cursor:crosshair;max-width:27rem}
+#scale {height:.5rem}
+.ends,#legend,dl div {display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem;font-variant-numeric:tabular-nums}
+.ends {font-size:.85rem}
+dl div {border-bottom:1px solid var(--line);padding:.4rem 0}
+dd {margin:0;font-weight:700}
+#legend {justify-content:space-evenly}
+#legend div {border-left:4px solid;padding-left:.7rem}
+input[type=range] {accent-color:var(--green);display:block;width:100%;margin:.5rem 0 1rem}
+@media(max-width:680px){.compare{grid-template-columns:1fr}#legend{justify-content:start}}
