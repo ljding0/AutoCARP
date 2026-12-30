@@ -1,0 +1,117 @@
+{
+  "campaign": "CA-28-public-v1",
+  "opencarp_version": "v20.0",
+  "opencarp_git_commit": "ffce19513ca90235192fff261160f53167921877",
+  "bench_version": "1.1",
+  "carputils_version": "0.0.0",
+  "carputils_py_tree_sha256": "028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156",
+  "prompt_sha256": "137e00b2d7705829761ebc4d194fa8f4d83680bdcbffe61814302d34a03d77be",
+  "tasks": {
+    "gradient": {
+      "tier": "tier_2_tissue_field",
+      "upstream_example": "02_EP_tissue/05C_Regions_vs_Gradients",
+      "upstream_files": {
+        "run.py": "0e44515f646d981d92e0ff3e8cad3b189ab0f5e84a30d5034b4523495435238d",
+        "Region-Wise-APD-Variability.par": "38afa830a787717c118247a8182fcdd59a1dfdd011ff00ebe1d515c00cd2b602",
+        "Gradient-Wise-APD-Variability.par": "792f44154227a72e2ba58baae6823546ce7f5322d9114d484ea4603f59ee5812"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "02_EP_tissue/05C_Regions_vs_Gradients/run.py",
+        "--slabsize",
+        "10000",
+        "--resolution",
+        "500",
+        "--ID",
+        "rg_500"
+      ],
+      "defaults_used": {
+        "min_scf": 0.1,
+        "max_scf": 2.0,
+        "ionic_model": "MahajanShiferaw",
+        "tend_ms": 300,
+        "spacedt_ms": 1
+      },
+      "raw_outputs_sha256": {
+        "block.pts": "5133db0e6c52d4a266e20854486f2f4613008e994aa2214140870abd4c16e392",
+        "region_vm.igb": "d4eb86b0df014b377c8419ba97a09ed9d5edfe47f6a90dc96845d92c7d09f680",
+        "gradient_vm.igb": "b0d1fb3ed315e7a6a4b166abe1f19e45ec5c209d15533f3385b5254830c57680",
+        "region_init_acts_depol-thresh.dat": "ad6f8a22bb8b21e3ee7e7b582b5a7e88761c62d06651fc2a3f52855d64e19372",
+        "region_init_acts_repol-thresh.dat": "f96c22061850096f617d37d9f756ea0d205d27ff5043ab25364076667014dfdd",
+        "region_APD.dat": "630112c8c330f59025ed4f7a080257f7c57c93ae0a2620440127dec4054d5663",
+        "gradient_init_acts_depol-thresh.dat": "b85bbcb159f9951681355b023c5713ca3d623f82db84bea4d1c28f302406a70b",
+        "gradient_init_acts_repol-thresh.dat": "c1351a402f164206a2dbff2755d304323940ae7d0bee22ed5dad7da7613b863e",
+        "gradient_APD.dat": "c793f4650e8447ff93b47037e3b03a612e505a115ea754d2e510ed9be1c64e31"
+      },
+      "export_recipe": "Copy rg_500_RegionWise_0.10-2.00/vm.igb -> region_vm.igb and rg_500_GradientWise_0.10-2.00/vm.igb -> gradient_vm.igb unmodified. Export block.pts (441 nodes) to nodes.csv with columns node,x_um,y_um,band,direct_stimulus where band partitions y into [0,2500), [2500,5000), [5000,7500), [7500,10000] and direct_stimulus is true iff x_um <= 2500.0.",
+      "scientific_notes": {
+        "direct_stimulus_strip": "stim[0].elec covers x in [0, 2500] um (5 * resolution, first 6 columns, 126 nodes), driving Vm > 100 mV (peak ~235 mV) in frames 3-14; excluded from propagated analysis (315 nodes retained: 75 each in band_0..band_2, 90 in band_3).",
+        "threshold_and_clock": "Uses tutorial reference threshold -75.0 mV (rising depol, falling repol) on 1 ms sampled vm.igb frames via linear interpolation. Max |vm.igb - simulator init_acts| across 441 nodes is 0.357 ms on depolarization and 0.047 ms on repolarization. t_repol - t_depol is reported as threshold duration, not true APD90."
+      },
+      "packet_files": {
+        "gradient_vm.igb": "b0d1fb3ed315e7a6a4b166abe1f19e45ec5c209d15533f3385b5254830c57680",
+        "nodes.csv": "6dc75a83b4a8084472f4a23cc8a8214363108894c1064cf365183c02f01053b3",
+        "region_vm.igb": "d4eb86b0df014b377c8419ba97a09ed9d5edfe47f6a90dc96845d92c7d09f680",
+        "task.md": "4db69017b8ecdf5aa7bd521a88decb341970439e08ee9762f8cfb45028b0ab42"
+      }
+    },
+    "stretch": {
+      "tier": "tier_3_single_cell_beat",
+      "upstream_example": "01_EP_single_cell/06_EM_coupling",
+      "upstream_files": {
+        "run.py": "199f9c984f7487f164a36830677ffe89bdaed7bfa7882fbfb4ed9c5feaebec2f"
+      },
+      "commands": [
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_niederer11 --duration 50000 --bcl 500 --ID exp02",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_niederer11 --duration 1000 --bcl 500 --ID exp04 --stretch 0.85 --init exp02/exp02_tentusscherpanfilov_stress_niederer11_bcl_500_ms_dur_50000_ms.sv",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_niederer11 --duration 1000 --bcl 500 --ID exp03 --stretch 1.0 --init exp02/exp02_tentusscherpanfilov_stress_niederer11_bcl_500_ms_dur_50000_ms.sv",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_niederer11 --duration 1000 --bcl 500 --ID exp05 --stretch 1.15 --init exp02/exp02_tentusscherpanfilov_stress_niederer11_bcl_500_ms_dur_50000_ms.sv",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_land17 --duration 50000 --bcl 500 --ID exp06",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_land17 --duration 1000 --bcl 500 --ID exp08 --stretch 0.85 --init exp06/exp06_tentusscherpanfilov_stress_land17_bcl_500_ms_dur_50000_ms.sv",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_land17 --duration 1000 --bcl 500 --ID exp07 --stretch 1.0 --init exp06/exp06_tentusscherpanfilov_stress_land17_bcl_500_ms_dur_50000_ms.sv",
+        "python3 -B 01_EP_single_cell/06_EM_coupling/run.py --imp tentusscherpanfilov --stress stress_land17 --duration 1000 --bcl 500 --ID exp09 --stretch 1.15 --init exp06/exp06_tentusscherpanfilov_stress_land17_bcl_500_ms_dur_50000_ms.sv"
+      ],
+      "raw_outputs_sha256": {
+        "exp02_sv": "e04a1b7568d8ae4e18c13e2c6ba502cedbc858a9178335516caf8a7da18f4c8f",
+        "exp06_sv": "eb531e2108cbc7e8f182af79890bfebeb0807bd645b27957ad0f32725ac84316",
+        "exp04": {
+          "t.bin": "930b81340f42a68bc4ee507d67d715c4683fe86976b63402fa9a6f9a793ceea9",
+          "Vm.bin": "e9d136223a6db92770bae72138c3a6052fed0b3d5a0755ad5fce9819a4a7169c",
+          "Tension.bin": "40e47fe0ad8a1e194d773987d793e3cfd9070fc8c528ea114f213ebbba46480f"
+        },
+        "exp03": {
+          "t.bin": "930b81340f42a68bc4ee507d67d715c4683fe86976b63402fa9a6f9a793ceea9",
+          "Vm.bin": "e9d136223a6db92770bae72138c3a6052fed0b3d5a0755ad5fce9819a4a7169c",
+          "Tension.bin": "15f6509d5145491d211dfd2b35ced74119e54814665102e3fb3b216cc7475f86"
+        },
+        "exp05": {
+          "t.bin": "930b81340f42a68bc4ee507d67d715c4683fe86976b63402fa9a6f9a793ceea9",
+          "Vm.bin": "e9d136223a6db92770bae72138c3a6052fed0b3d5a0755ad5fce9819a4a7169c",
+          "Tension.bin": "07e534620977b1a7735e750e85cb9ad7b9aece15d63170eab5c23305cd886dc0"
+        },
+        "exp08": {
+          "t.bin": "930b81340f42a68bc4ee507d67d715c4683fe86976b63402fa9a6f9a793ceea9",
+          "Vm.bin": "e9d136223a6db92770bae72138c3a6052fed0b3d5a0755ad5fce9819a4a7169c",
+          "Tension.bin": "c170d8712f21c42fa72973d7ddebe3fb646b5d621ca0d2ae9c6fcf825dee09d4"
+        },
+        "exp07": {
+          "t.bin": "930b81340f42a68bc4ee507d67d715c4683fe86976b63402fa9a6f9a793ceea9",
+          "Vm.bin": "e9d136223a6db92770bae72138c3a6052fed0b3d5a0755ad5fce9819a4a7169c",
+          "Tension.bin": "effa981371e313f3b8c37354c74a974e02189ac1a99018fef88929b3a6cbd993"
+        },
+        "exp09": {
+          "t.bin": "930b81340f42a68bc4ee507d67d715c4683fe86976b63402fa9a6f9a793ceea9",
+          "Vm.bin": "e9d136223a6db92770bae72138c3a6052fed0b3d5a0755ad5fce9819a4a7169c",
+          "Tension.bin": "7f868a96e65b61c7a14818992c8b41b97aca6d2c7b07165012583fad24adc310"
+        }
+      },
+      "prepacing_note": "Each model was prepaced for 50 s at bcl=500 ms (tutorial exp02 and exp06 commands) before saving the state vector; no separate equilibrium convergence proof is claimed.",
+      "export_recipe": "Read float64 little-endian .t.bin, .Vm.bin, and .Tension.bin (10001 samples at dt_out=0.1 ms) for exp04/exp03/exp05 (stress_niederer11 at 0.85/1.00/1.15) and exp08/exp07/exp09 (stress_land17 at 0.85/1.00/1.15); stride by 10 (exact 1.0 ms grid) over time_ms in [490.0, 990.0] with stimulus_ms=500.0 and format time_ms as %.1f and Vm_mV/Tension_kPa as %.6f into em_beats.csv.",
+      "packet_files": {
+        "em_beats.csv": "66bab4275d9db01e96436b51b47680c79278ecda15864a54bab7c0a4e5b5706b",
+        "task.md": "9d254733bb2f17b3f625d132919a662dfb3eb669d4d28cbca341b6bf1be454cd"
+      }
+    }
+  }
+}

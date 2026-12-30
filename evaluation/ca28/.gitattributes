@@ -1,0 +1,4 @@
+# These bytes are compared to the same SHA-256 pins on both hosts.
+/public/** -text
+/prompt.txt -text
+/oracle.py text eol=lf
