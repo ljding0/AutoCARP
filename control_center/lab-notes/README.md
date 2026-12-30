@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-32 prospective pilot](ca32-pilot.md) | Eight assignments and four required treatment qualifications |
 | [CA-31 results](ca31-results.md) | [Attempts](ca31-attempts.csv) · [Execution](ca31-execution.csv) · [Attribution](ca31-attribution.csv) |
 | [CA-31 combined pacing pilot](ca31-pilot.md) | Eight planned attempts with separate simulation, measurement and acceptance findings |
 | [CA-30 results](ca30-results.md) | [Eight attempts](ca30-attempts.csv) and [twelve required simulations](ca30-execution.csv) |
