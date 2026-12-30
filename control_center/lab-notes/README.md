@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-28 results](ca28-results.md) | [Eight sealed attempts](ca28-attempts.csv) · Three of four treatments qualified |
 | [CA-28 tutorial pilot](ca28-pilot.md) | Four planned pairs using actual openCARP tutorial outputs |
 | [CA-27 regional coverage](ca27-regions.md) | Offline check of 36 station summaries and the six-node minimum |
 | [CA-26 combined results](ca26-results.md) | [Eight sealed attempts](ca26-attempts.csv) · Both hosts audited |

@@ -6,6 +6,8 @@
 
 ## CA-28 public tutorial pilot
 
+[Terminal report](ca28-results.md) · All four treatments used measurements substantively. Slot 004 timed out with a correct file, blocking expansion.
+
 [Prospective protocol](ca28-pilot.md) · Fixed native and measurement arms. Independent review of acceptance, integrity and contribution precedes any expansion.
 
 ## CA-27 regional coverage

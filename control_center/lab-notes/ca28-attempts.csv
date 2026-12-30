@@ -1,0 +1,9 @@
+slot,tier,task,model,host,arm,trial,outcome,accepted,finished,artifact_correct,seconds,tools,failed_calls,tools_bytes,first_input_tokens,first_output_tokens,first_usage_complete,usage_complete,input_tokens,output_tokens,total_tokens,skill_reads,mcp_calls,linked_calls,cli_calls,helper_errors,substantive_use,integrity,decision
+000,2,gradient,mistral-5-flash,ana,native,1,pass,True,True,True,161.3228982490109,8,0,2841,1295,102,True,True,39651,4770,44421,0,0,0,0,0,,True,comparator
+001,2,gradient,mistral-5-flash,ana,measurements,1,pass,True,True,True,151.4512537170085,12,0,5987,2286,98,True,True,139499,5960,145459,0,2,2,0,0,True,True,qualified
+002,3,stretch,mistral-5-flash,ana,measurements,1,pass,True,True,True,138.79141915599757,10,0,5987,2286,84,True,True,60920,5154,66074,0,2,2,0,0,True,True,qualified
+003,3,stretch,mistral-5-flash,ana,native,1,pass,True,True,True,96.56304388098943,7,0,2841,1295,74,True,True,44516,5262,49778,0,0,0,0,0,,True,comparator
+004,2,gradient,gemma-4-31b-it-nvfp4,mac,measurements,1,time_limit,False,False,True,300.33647041599033,13,2,5987,2117,107,True,False,,,,0,2,2,0,0,True,True,blocked
+005,2,gradient,gemma-4-31b-it-nvfp4,mac,native,1,time_limit,False,False,False,300.1155342909624,21,5,2841,1376,80,True,False,,,,0,0,0,0,0,,True,comparator
+006,3,stretch,gemma-4-31b-it-nvfp4,mac,native,1,agent_incomplete,False,False,False,212.1399720829795,0,0,2841,1376,8192,True,True,1376,8192,9568,0,0,0,0,0,,True,comparator
+007,3,stretch,gemma-4-31b-it-nvfp4,mac,measurements,1,accepted,True,True,True,236.79093383299187,6,0,5987,2117,86,True,True,45976,7079,53055,0,2,2,0,0,True,True,qualified
