@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pacing and beat analysis · AutoCARP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../ca-26/demo.css">
+<link rel="stylesheet" href="../ca-30/viewer.css">
+<script defer src="signals.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content">
+<div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+<a class="location" href="../../index.html#latest-results">Control center ↗</a>
+</div></header>
+<main class="frame">
+<section class="overview" style="display:block">
+<p class="eyebrow">CA-32 · openCARP v20.0 · bench 1.1</p>
+<h1>Recovery in two ventricular cell models</h1>
+<p class="goal">Explore independently simulated <a href="#pacing">rate changes</a> in ten Tusscher–Panfilov and a <a href="#contrast">paired conductance change</a> in O’Hara. Choose the beat and recovery threshold to compare the traces.</p>
+</section>
+<section class="architecture" id="pilot">
+<h2>CA-32 development pilot</h2>
+<p>Every attempt starts with instructions and must produce two simulations and a comparison within 300 seconds. AutoCARP adds one optional tool to run bench and return measurements for each beat.</p>
+<!-- results -->
+<p class="eyebrow">Mac only · 4 of 8 attempts</p>
+<div class="pairs">
+<div class="pair"><h3>Tier 2 · Ventricular pacing</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="miss">Timeout<small>300.14 s</small></td>
+<td class="pass">Pass<small>76.01 s</small></td>
+<td>Used pace</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>0/1</td><td>1/1</td><td>1/1 used</td></tr></tfoot></table></div>
+<div class="pair"><h3>Tier 3 · Ventricular conductance</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="miss">Timeout<small>300.17 s</small></td>
+<td class="miss">Timeout<small>300.38 s</small></td>
+<td>No call</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>0/1</td><td>0/1</td><td>0/1 used</td></tr></tfoot></table></div>
+</div>
+<details class="resources"><summary>Answers, tool calls and token coverage</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">004</th><td>2</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>Yes</td><td>5</td><td>0</td><td>2</td><td>1,478</td><td>37</td><td>23,054</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>No</td><td>28</td><td>14</td><td>—</td><td>1,204</td><td>33</td><td>Unknown</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>No</td><td>22</td><td>9</td><td>—</td><td>1,204</td><td>42</td><td>Unknown</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>No</td><td>14</td><td>4</td><td>0</td><td>1,478</td><td>37</td><td>Unknown</td></tr>
+</tbody></table></div>
+<p>Calls include shell and file operations. Linked counts verified pacing calls. File correctness covers both the raw traces and the answer. A correct file alone does not qualify a timed-out run. Unknown totals reflect incomplete usage.</p></details>
+<p><a href="../../lab-notes/ca32-attempts.csv">Download the attempt records</a></p>
+  <!-- /results -->
+<p>Only the Mac pacing attempt with AutoCARP met both the acceptance and tool-use requirements. On the conductance task the agent ran bench directly and produced both reference traces, then timed out without an answer. The native attempt produced invalid files. The four required AutoCARP successes are no longer possible.</p>
+<p><a href="../../lab-notes/ca32-results.md">Audit report</a> · <a href="../../lab-notes/ca32-execution.csv">Simulation checks</a> · <a href="../../lab-notes/ca32-attribution.csv">Evidence of tool use</a></p>
+<p>The combined tool list uses 4,569 bytes, compared with 2,841 for native Pi. The pilot tests the pacing profile. Tool selection, curve analysis and fallback are separate offline checks.</p>
+<p><a href="../../lab-notes/ca32-pilot.md">Study protocol</a> · <a href="../ca-31/index.html">Previous pilot</a></p>
+</section>
+<section id="pacing" class="architecture">
+<p class="eyebrow">Tier 2 · tenTusscherPanfilov</p>
+<h2>How does recovery adapt to faster pacing?</h2>
+<p>Slow stimuli arrive every 1,000 ms and fast stimuli every 400 ms. Compare the first and fourth beats, then switch between beats 2 and 3 to see the temporary change in direction. The fast trace ends before the next stimulus.</p>
+<div id="pacing-plot"></div>
+</section>
+<section id="contrast" class="architecture">
+<p class="eyebrow">Tier 3 · OHara</p>
+<h2>What happens when two conductances change?</h2>
+<p>Both trains use 1,000 ms cycles. The perturbed model halves GKr and doubles GNaL. The comparison measures their combined effect.</p>
+<div id="contrast-plot"></div>
+</section>
+<section class="architecture"><h2>Reading the traces</h2>
+<p>Dots mark sustained recovery by 80% or 90% of the rise above baseline. The duration is measured from the rising −20 mV crossing. Crossing times are interpolated between 1 ms samples. Four beats show short-term adaptation and cannot establish equilibrium.</p>
+<p>These protocols adapt the openCARP 02B_APD_restitution and 01_basic_bench examples. The exact commands and source hashes are in <code>evaluation/ca32/provenance.json</code>.</p>
+<details class="resources"><summary>Reproduce the perturbed train</summary>
+<p>In a fresh directory with AutoCARP installed and the simulator libraries configured, set <code>AUTOCARP_BENCH</code> to the absolute path of openCARP v20 bench.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">autocarp pace --paced-analysis --options '{"output_dir":"perturbed","model":"OHara","bcl_ms":1000,"numstim":4,"duration_ms":4020,"dt_ms":0.01,"dt_out_ms":1,"stim_start_ms":20,"stim_curr":80,"stim_dur_ms":0.5,"scales":{"GKr":0.5,"GNaL":2}}' &gt;summary.json 2&gt;stderr.log</pre>
+<p>Compare <code>summary.json</code> and <code>perturbed/receipt.json</code> with <code>perturbed/cell.Vm.bin</code> and <code>perturbed/cell.t.bin</code>. Beat 4 APD90 is 414.753 ms.</p></details>
+</section></main></body></html>

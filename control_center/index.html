@@ -34,8 +34,24 @@
       </section>
 
       <section class="architecture studyplan" id="latest-results" aria-labelledby="latest-heading">
+        <p class="eyebrow">CA-32 · Mac only · 4 of 8 attempts</p>
+        <h2 id="latest-heading">Pacing across ventricular models</h2>
+        <p>Each attempt requires two fresh single-cell simulations and a comparison within 300 seconds. Tier 2 tests the response to a faster pacing rate. Tier 3 changes two conductances together.</p>
+        <!-- ventricular pairs -->
+        <table aria-label="CA-32 paired outcomes and elapsed seconds">
+        <thead><tr><th>Model</th><th>Task</th><th>Native Pi</th><th>AutoCARP</th></tr></thead><tbody>
+        <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>Tier 2<small>Ventricular pacing</small></td><td><strong class="failed">Timeout</strong><small>300.14 s</small></td><td><strong class="passed">Pass</strong><small>76.01 s</small></td></tr>
+        <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>Tier 3<small>Ventricular conductance</small></td><td><strong class="failed">Timeout</strong><small>300.17 s</small></td><td><strong class="failed">Timeout</strong><small>300.38 s</small></td></tr>
+        </tbody></table>
+        <!-- /ventricular pairs -->
+        <p>GPT-OSS used both AutoCARP simulations to answer Tier 2 in 76 seconds. Both Tier 3 attempts timed out. Three incomplete token records prevent a paired cost comparison. Ana is pending, and the full rerun is blocked.</p>
+        <p><a class="stage-link" href="stages/ca-33/index.html">Last full benchmark · CA-21 · All models and tasks</a> · <a href="lab-notes/manuscript-outline.md">Paper outline</a> · <a href="lab-notes/methods-limitations.md">Methods and limitations</a></p>
+        <p><a class="stage-link" href="stages/ca-32/index.html#pilot">Execution and overhead</a> · <a class="stage-link" href="#tier-2-models">Tier 2 table</a> · <a class="stage-link" href="#tier-3-models">Tier 3 table</a> · <a class="stage-link" href="stages/ca-32/index.html#contrast">Voltage traces</a> · <a class="stage-link" href="lab-notes/ca32-attempts.csv">Download CSV</a></p>
+      </section>
+
+      <section class="architecture studyplan" id="ca31-results" aria-labelledby="ca31-heading">
         <p class="eyebrow">CA-31 · End-to-end simulations · 8 of 8 attempts complete</p>
-        <h2 id="latest-heading">Pacing and beat analysis in one call</h2>
+        <h2 id="ca31-heading">Pacing and beat analysis in one call</h2>
         <p>Each agent ran two single-cell simulations per task and compared the voltage traces within 300 seconds. The optional <code>pace</code> tool now returns beat measurements alongside simulator files.</p>
         <!-- analysis pairs -->
         <table aria-label="CA-31 paired outcomes and elapsed seconds">
@@ -124,7 +140,7 @@
       </section>
 
       <section class="architecture studyplan" id="evaluation" aria-labelledby="benchmark-heading">
-        <p class="eyebrow">CA-19 to CA-31 · 30 Dec 2026</p>
+        <p class="eyebrow">CA-19 to CA-32 · 30 Dec 2026</p>
         <p><a class="stage-link" href="stages/ca-21/index.html">CA-21 · See the rerun by model</a> · <a class="stage-link" href="stages/ca-22/index.html">CA-22 · Inspect the two-probe demo</a> · <a class="stage-link" href="stages/ca-23/index.html#public-results">CA-23 · See all 20 attempts by model</a> · <a class="stage-link" href="stages/ca-24/index.html">CA-24 · Task difficulty and pilot</a></p>
         <p><strong><a href="stages/ca-27/index.html">CA-27 · Regional coverage</a></strong> — Inspect the five-node and six-node examples. All 36 station summaries matched offline. A live performance gain remains untested.</p>
         <p><strong><a href="stages/ca-25/index.html">CA-25 · Recording-only pilot</a></strong> — In Tier 2, native Pi passed 1/2 and both plugin modes passed 2/2. All three passed 1/2 in Tier 3. Neither model called the lightweight tool.</p>
@@ -154,9 +170,16 @@
 <tr><th>Mistral 5 Flash · 422B</th><td>44/54<small>81.5%</small></td><td>52/54<small>96.3%</small></td><td>+14.8 pp</td></tr>
         </tbody></table>
         <p><strong>Tier 1 complete · 540 attempts.</strong> Native Pi passed 90/270 (33.3%) and AutoCARP passed 156/270 (57.8%). The dedicated Nemotron comparison excludes the interrupted lab run and <a href="stages/ca-19/tier1/pilot/index.html">four pilot attempts</a>.</p>
-        <p><strong>Each study is scored separately.</strong> CA-29 through CA-31 show one attempt per mode and task. Token counts cover the whole attempt. Percentages compare AutoCARP with native Pi only when both passed and both totals are complete. Negative values mean fewer tokens with AutoCARP. The corrected CA-20 benchmark has 12 attempts per model and arm. One extra pass changes the gain by 8.3 percentage points. <a href="stages/ca-20/failures/index.html">Switch between original and corrected grades</a>. The later Python fix has only been tested on saved simulation data.</p>
+        <p><strong>Each study is scored separately.</strong> CA-29 through CA-32 show one attempt per mode and task. Token counts cover the whole attempt. Percentages compare AutoCARP with native Pi only when both passed and both totals are complete. Negative values mean fewer tokens with AutoCARP. The corrected CA-20 benchmark has 12 attempts per model and arm. One extra pass changes the gain by 8.3 percentage points. <a href="stages/ca-20/failures/index.html">Switch between original and corrected grades</a>. The later Python fix has only been tested on saved simulation data.</p>
         <h3 id="tier-2-models">Tier 2 · Accepted attempts and token use</h3>
         <table aria-labelledby="tier-2-models"><thead><tr><th>Model</th><th>Native Pi</th><th>With plugin</th><th>Difference</th></tr></thead>
+        <!-- ca32 tier 2 -->
+        <tbody class="new-pairs">
+        <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-32/index.html#pacing">CA-32 · Ventricular pacing</a> · One attempt per mode · Mac only</th></tr>
+        <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>0/1<small>Timeout · 300.14 s</small><small>Tokens incomplete</small></td><td>1/1<small>Pass · 76.01 s</small><small>23,054 tokens</small><small>Used pace</small></td><td>Plugin +1<small>No token comparison</small></td></tr>
+        <tr class="pilot-total"><th scope="row">CA-32 total</th><td>0/1</td><td>1/1</td><td>Plugin +1</td></tr>
+        </tbody>
+        <!-- /ca32 tier 2 -->
         <!-- ca31 tier 2 -->
         <tbody class="new-pairs">
         <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-31/index.html#pacing">CA-31 · Pacing rate</a> · One attempt per mode</th></tr>
@@ -191,6 +214,13 @@
         </tbody></table>
         <h3 id="tier-3-models">Tier 3 · Accepted attempts and token use</h3>
         <table aria-labelledby="tier-3-models"><thead><tr><th>Model</th><th>Native Pi</th><th>With plugin</th><th>Difference</th></tr></thead>
+        <!-- ca32 tier 3 -->
+        <tbody class="new-pairs">
+        <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-32/index.html#contrast">CA-32 · Ventricular conductance</a> · One attempt per mode · Mac only</th></tr>
+        <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>0/1<small>Timeout · 300.17 s</small><small>Tokens incomplete</small></td><td>0/1<small>Timeout · 300.38 s</small><small>Tokens incomplete</small><small>No call</small></td><td>Tie<small>No token comparison</small></td></tr>
+        <tr class="pilot-total"><th scope="row">CA-32 total</th><td>0/1</td><td>0/1</td><td>Tie</td></tr>
+        </tbody>
+        <!-- /ca32 tier 3 -->
         <!-- ca31 tier 3 -->
         <tbody class="new-pairs">
         <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-31/index.html#contrast">CA-31 · Conductance reduction</a> · One attempt per mode</th></tr>
@@ -223,7 +253,7 @@
 <tr><th>Nemotron 3.5 Super VL · 120B</th><td>2/12<small>16.7%</small></td><td>6/12<small>50.0%</small></td><td>+33.3 pp</td></tr>
 <tr><th>Mistral 5 Flash · 422B</th><td>11/12<small>91.7%</small></td><td>12/12<small>100.0%</small></td><td>+8.3 pp</td></tr>
         </tbody></table>
-        <p>CA-29 through CA-31 differences count passes. CA-20 gains are percentage points (pp) calculated before rounding. Model sizes use published names and lab labels. All 12 Spark reference checks passed. All ten MacBook isolation and live Pi checks passed. Compare paired wins and losses, timeouts, runtime, tool calls and token coverage for each model.</p>
+        <p>CA-29 through CA-32 differences count passes. CA-20 gains are percentage points (pp) calculated before rounding. Model sizes use published names and lab labels. All 12 Spark reference checks passed. All ten MacBook isolation and live Pi checks passed. Compare paired wins and losses, timeouts, runtime, tool calls and token coverage for each model.</p>
         <p><a class="stage-link" href="lab-notes/index.html">Lab notebook &amp; CSV files</a> · <a class="stage-link" href="stages/ca-19/tier1/index.html">Results and resources</a> · <a class="stage-link" href="stages/ca-20/index.html">Task guide and reference plots</a> · <a class="stage-link" href="stages/ca-19/fleet-full/results/index.html">First two model galleries</a></p>
       </section>
 

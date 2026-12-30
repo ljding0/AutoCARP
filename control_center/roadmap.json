@@ -847,9 +847,9 @@
     {
       "id": "CA-32",
       "title": "Test pacing across ionic models and streamline analysis",
-      "status": "in_progress",
+      "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Validate broader pacing support, compact tool selection, curve analysis, numerical exports and native fallback. Compare fresh simulations using Glimmer and GPT-OSS.",
+      "summary": "Mac completed all four attempts. AutoCARP passed pacing and both modes timed out on contrast. Ana awaits SSH authentication. The contrast failure blocks expansion.",
       "depends_on": [
         "CA-31"
       ],
@@ -859,15 +859,17 @@
         "Freeze protocols and assignments, verify both hosts and retain all eight attempts. Distinguish simulation and measurement use from acceptance."
       ],
       "evidence": [
-        "See lab-notes/ca32-pilot.md for the prospective gate and docs/focus.md for tool selection."
+        "See lab-notes/ca32-pilot.md for the prospective gate and docs/focus.md for tool selection.",
+        "See stages/ca-32/index.html for reference traces, lab-notes/ca32-results.md for the audit and lab-notes/ca32-attempts.csv for all four Mac attempts. Only slot 004 qualified.",
+        "Verified four model configurations, 17 conductance changes, focused tool discovery, fallback and curve exports offline. Only paced analysis was available in the pilot."
       ]
     },
     {
       "id": "CA-33",
       "title": "Replicate the full Tier 2 and Tier 3 benchmark",
-      "status": "planned",
+      "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Conditional on CA-32 qualifying all four treatments. Preserve the original six tasks per tier and both trials on all five models.",
+      "summary": "CA-32 did not meet the four-treatment requirement. The 240 assignments were checked offline. No full replication has started.",
       "depends_on": [
         "CA-32"
       ],
@@ -876,15 +878,16 @@
         "Verify raw and graded results, adoption, elapsed time, complete token coverage and missing data across both tiers."
       ],
       "evidence": [
-        "See lab-notes/ca33-reporting.md for the paired comparison and handling of incomplete usage."
+        "See lab-notes/ca33-reporting.md for the paired comparison and handling of incomplete usage.",
+        "See stages/ca-33/index.html for CA-21 scores and matched token coverage across five models and twelve tasks."
       ]
     },
     {
       "id": "CA-34",
       "title": "Evaluate transfer to fresh openCARP examples and prepare the paper",
-      "status": "planned",
+      "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Keep the new examples separate from development results. Record negative findings and limitations alongside successes.",
+      "summary": "Model evaluation awaits CA-33. The manuscript outline and methods draft are ready for review.",
       "depends_on": [
         "CA-33"
       ],
@@ -893,7 +896,8 @@
         "Verify the new cohort separately and reconcile paper tables with audited records."
       ],
       "evidence": [
-        "See lab-notes/ca34-guardrails.md and lab-notes/manuscript-outline.md."
+        "See lab-notes/ca34-guardrails.md and lab-notes/manuscript-outline.md.",
+        "Screened 50 tutorial scripts and checked two candidates in three offline simulations. No model trials. See lab-notes/methods-limitations.md."
       ]
     }
   ]
