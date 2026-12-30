@@ -6,7 +6,9 @@
 
 ## CA-29 independent tutorial pilot
 
-[Prospective protocol](ca29-pilot.md) · Eight planned attempts. Both models and examples change, so no cross-pilot model comparison is planned. CA-28 remains blocked.
+[Terminal report](ca29-results.md) · Only 002 qualified through validation. Expansion blocked.
+
+[Prospective protocol](ca29-pilot.md) · Eight attempts retained. Both models and examples changed, so no cross-pilot model effect can be inferred. CA-28 remains blocked.
 
 ## CA-28 public tutorial pilot
 
