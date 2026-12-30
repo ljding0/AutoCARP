@@ -1,3 +1,5 @@
 slot,simulation_source,linked_calls,returned_metrics_use,independent_trace_calculation,accepted,decision
+001,direct,0,unavailable from direct runs,True,False,blocked
+002,direct,0,unavailable from direct runs,True,False,blocked
 004,pace,2,direct use,False,True,qualified
 007,direct,0,unavailable from direct runs,False,False,blocked
