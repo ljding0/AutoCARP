@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-27 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-28 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-28 public tutorial pilot
+
+[Prospective protocol](ca28-pilot.md) · Fixed native and measurement arms. Independent review of acceptance, integrity and contribution precedes any expansion.
 
 ## CA-27 regional coverage
 
