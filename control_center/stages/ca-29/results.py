@@ -28,15 +28,16 @@ def load(source):
     return rows
 
 
-def tier_rows(page, rows, tier):
+def tier_rows(page, rows, tier, *, pairs_by_tier=PAIRS, number=29, describe=None):
     """Keep the single matched pairs separate from the original 12-attempt groups."""
-    task, name, pairs = PAIRS[tier]
-    marker = f"ca29 tier {tier}"
+    task, name, pairs = pairs_by_tier[tier]
+    describe = describe or usage
+    marker = f"ca{number} tier {tier}"
     before, tail = page.split(f"<!-- {marker} -->")
     _, after = tail.split(f"<!-- /{marker} -->")
     lines = [
         '<tbody class="new-pairs">',
-        f'<tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-29/index.html#{task}">CA-29 · {name}</a> · One attempt per mode</th></tr>',
+        f'<tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-{number}/index.html#{task}">CA-{number} · {name}</a> · One attempt per mode</th></tr>',
     ]
     for host, slots in pairs.items():
         _, model, machine = MODELS[host]
@@ -47,7 +48,9 @@ def tier_rows(page, rows, tier):
             passed.append(int(row["accepted"] == "True"))
             label = SHARED["outcome"](row)
             note = (
-                f"<small>{usage(row)}</small>" if row["arm"] == "measurements" else ""
+                f"<small>{describe(row)}</small>"
+                if row["arm"] == "measurements"
+                else ""
             )
             cells.append(
                 f"<td>{passed[-1]}/1<small>{label} · {float(row['seconds']):.2f} s</small>{note}</td>"
@@ -65,7 +68,7 @@ def tier_rows(page, rows, tier):
         else f"{'Plugin' if difference > 0 else 'Native'} +{abs(difference)}"
     )
     lines.append(
-        f'<tr class="pilot-total"><th scope="row">CA-29 total</th><td>{native}/2</td><td>{plugin}/2</td><td>{label}</td></tr>'
+        f'<tr class="pilot-total"><th scope="row">CA-{number} total</th><td>{native}/2</td><td>{plugin}/2</td><td>{label}</td></tr>'
     )
     lines.append("</tbody>")
     group = "\n        ".join(lines)

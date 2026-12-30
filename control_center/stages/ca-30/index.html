@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Single-cell simulation pilot · AutoCARP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../ca-26/demo.css">
+<link rel="stylesheet" href="viewer.css">
+<script defer src="signals.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content">
+<div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+<a class="location" href="../../index.html#latest-results">Control center ↗</a>
+</div></header>
+<main class="frame">
+<section class="overview" style="display:block">
+<p class="eyebrow">CA-30 · openCARP v20.0 · bench 1.1</p>
+<h1>From stimulus to recovery</h1>
+<p class="goal">Each agent starts with instructions and an empty output directory. It must run the simulator, save the raw voltage traces and measure how long the cell takes to recover. Explore the <a href="#pacing">three paced beats</a> or the <a href="#contrast">conductance comparison</a>.</p>
+</section>
+<section class="architecture" id="pilot">
+<p class="eyebrow">End-to-end development pilot</p>
+<h2>Native Pi and AutoCARP by model</h2>
+<p>Both modes have the same bench simulator, Python, NumPy, 300 seconds and 120 tool calls. AutoCARP adds one optional tool, <code>pace</code>. A pass requires matching traces, a correct analysis and an on-time finish.</p>
+<!-- results -->
+<p class="eyebrow">Both hosts · 8 of 8 attempts</p>
+<div class="pairs">
+<div class="pair"><h3>Tier 2 · Three paced beats</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th>
+<td class="pass">Pass<small>162.69 s</small></td>
+<td class="pass">Pass<small>259.11 s</small></td>
+<td>No call</td></tr>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="pass">Pass<small>143.85 s</small></td>
+<td class="miss">Timeout<small>300.32 s</small></td>
+<td>Used pace</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>2/2</td><td>1/2</td><td>1/2 used</td></tr></tfoot></table></div>
+<div class="pair"><h3>Tier 3 · Conductance contrast</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th>
+<td class="pass">Pass<small>143.21 s</small></td>
+<td class="pass">Pass<small>187.96 s</small></td>
+<td>Used pace</td></tr>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="miss">Timeout<small>300.08 s</small></td>
+<td class="pass">Pass<small>138.86 s</small></td>
+<td>Used pace</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>2/2</td><td>2/2 used</td></tr></tfoot></table></div>
+</div>
+<details class="resources"><summary>Answers, tool calls and token coverage</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">000</th><td>2</td><td>Muse Glimmer 1.5</td><td>Native Pi</td><td>Yes</td><td>7</td><td>0</td><td>—</td><td>1,854</td><td>190</td><td>44,495</td></tr>
+<tr><th scope="row">001</th><td>2</td><td>Muse Glimmer 1.5</td><td>AutoCARP</td><td>Yes</td><td>8</td><td>0</td><td>0</td><td>2,296</td><td>74</td><td>73,491</td></tr>
+<tr><th scope="row">002</th><td>3</td><td>Muse Glimmer 1.5</td><td>AutoCARP</td><td>Yes</td><td>7</td><td>0</td><td>2</td><td>2,296</td><td>144</td><td>51,703</td></tr>
+<tr><th scope="row">003</th><td>3</td><td>Muse Glimmer 1.5</td><td>Native Pi</td><td>Yes</td><td>11</td><td>0</td><td>—</td><td>1,854</td><td>74</td><td>73,741</td></tr>
+<tr><th scope="row">004</th><td>2</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>No</td><td>8</td><td>5</td><td>1</td><td>1,351</td><td>37</td><td>Unknown</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>Yes</td><td>12</td><td>2</td><td>—</td><td>1,204</td><td>33</td><td>54,970</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>No</td><td>29</td><td>11</td><td>—</td><td>1,204</td><td>38</td><td>Unknown</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>Yes</td><td>10</td><td>0</td><td>2</td><td>1,351</td><td>31</td><td>52,282</td></tr>
+</tbody></table></div>
+<p>Calls include shell and file operations. Linked counts verified pacing calls. File correctness covers both the raw traces and the answer. A correct file alone does not qualify a timed-out run. Unknown totals reflect incomplete usage.</p></details>
+<p><a href="../../lab-notes/ca30-attempts.csv">Download the attempt records</a></p>
+  <!-- /results -->
+<p>Both models passed Tier 3 with <code>pace</code>. Only Glimmer passed it with native Pi. On the Mac, GPT-OSS finished in 138.86 seconds with the tool, while its native run timed out with incorrect conductance settings. In Tier 2, native Pi passed both attempts. With AutoCARP available, GPT-OSS produced the right voltage trace but timed out during analysis. Glimmer passed using bench directly.</p>
+<h3>How much overhead did the tool add?</h3>
+<p>The four native tools require 2,841 bytes of compact JSON. Adding <code>pace</code> brings the total to 4,083 bytes. The previous two analysis tools used 5,987 bytes including the same native tools. The smaller interface saves 1,904 bytes per tool list. It specializes in running simulations and leaves the analysis to the agent.</p>
+<p>On Ana, Glimmer used 51,703 tokens and seven calls with <code>pace</code> for Tier 3, versus 73,741 tokens and eleven calls with native Pi. It still took about 45 seconds longer. For Tier 2, Glimmer ran bench directly in both modes. The two Mac timeouts lack complete token counts.</p>
+<p><a href="../../lab-notes/ca30-pilot.md">Protocol</a> · <a href="../../lab-notes/ca30-results.md">Attempt review</a> · <a href="../../lab-notes/ca30-execution.csv">Simulation receipts (CSV)</a> · <a href="../ca-29/index.html">Earlier recording analysis</a></p>
+</section>
+<section id="pacing" class="architecture">
+<p class="eyebrow">Tier 2 · 01_basic_bench</p>
+<h2>Three beats at a fixed pacing rate</h2>
+<p>The reference run stimulates a Drouhard–Roberge cell every 500 ms. Select a recovery threshold to compare the time from the upward −20 mV crossing to sustained recovery. Dots mark where recovery occurs.</p>
+</section>
+<section id="contrast" class="architecture">
+<p class="eyebrow">Tier 3 · 12_parallel_single_cell</p>
+<h2>How does the second beat change?</h2>
+<p>Two runs use the same stimuli. The perturbed cell has half the sodium conductance (GNa) and 1.5 times the slow inward conductance (Gsi). This paired adaptation of the population tutorial measures the combined effect.</p>
+</section>
+<section class="architecture"><h2>Reading the traces</h2>
+<p>These are independent simulator reference runs. Agents received no prerecorded data. Each plot aligns beats at the stimulus and shows the voltage saved every millisecond. APD80 and APD90 use linear interpolation to find 80% or 90% recovery from peak toward the pre-stimulus baseline. The signal must remain below that level through the end of the window.</p>
+<p>See <code>evaluation/ca30/provenance.json</code> for commands and hashes. The reference model and selected parameters describe this numerical example only.</p>
+</section></main></body></html>

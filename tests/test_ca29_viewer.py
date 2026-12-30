@@ -45,7 +45,7 @@ class TutorialResultsTests(unittest.TestCase):
                 .split("</table>")[0]
             )
             self.assertIn("CA-20", table)
-            current = table.split('<tbody class="new-pairs">')[1].split("</tbody>")[0]
+            current = table.split(f"<!-- ca29 tier {tier} -->")[1].split("</tbody>")[0]
             self.assertIn("CA-29", current)
             for pair in hosts:
                 pos = 0

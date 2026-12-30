@@ -101,15 +101,15 @@ footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; color: var
 .studyplan td small { display:block; }
 @media(max-width:560px) { .studyplan :is(th,td) { padding:.4rem .16rem; font-size:.79rem; overflow-wrap:anywhere; } .studyplan table {table-layout:fixed} .studyplan th:first-child {width:33%} }
 
-:is(#latest-results,#tutorial-pilot,#previous-pilot) { margin-top:0; scroll-margin-top:1rem; }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) p:first-child { margin-top:0; color:var(--green); }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) p:last-child { margin-bottom:0; }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) td:nth-child(3) { color:inherit; font-weight:inherit; }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) td strong { display:inline-block; min-width:5em; }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) .passed { color:#18503a; }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) .failed { color:#8b4210; }
-:is(#latest-results,#tutorial-pilot,#previous-pilot) small { display:block; color:var(--muted); font-weight:400; }
-@media(min-width:760px) { :is(#latest-results,#tutorial-pilot,#previous-pilot) td small { display:inline-block; min-width:6em; } }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) { margin-top:0; scroll-margin-top:1rem; }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) p:first-child { margin-top:0; color:var(--green); }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) p:last-child { margin-bottom:0; }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) td:nth-child(3) { color:inherit; font-weight:inherit; }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) td strong { display:inline-block; min-width:5em; }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) .passed { color:#18503a; }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) .failed { color:#8b4210; }
+:is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) small { display:block; color:var(--muted); font-weight:400; }
+@media(min-width:760px) { :is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) td small { display:inline-block; min-width:6em; } }
 
 .studyplan .cohort th { background:#edf3eb; color:#19513c; text-align:left; padding:.65rem; }
 .studyplan .new-pairs td { font-variant-numeric:tabular-nums; color:inherit; font-weight:500; }

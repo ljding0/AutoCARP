@@ -803,6 +803,26 @@
         "See lab-notes/ca29-results.md and lab-notes/ca29-attempts.csv for all eight outcomes and measurement use.",
         "See evaluation/ca29/provenance.json and tests/test_ca29_independent.py for source evidence and numerical checks. Verify the Tier 3 table with python3 control_center/stages/ca-29/results.py --check."
       ]
+    },
+    {
+      "id": "CA-30",
+      "title": "Run and analyze single-cell simulations with a smaller pacing interface",
+      "status": "verified",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Verified all eight attempts. The pacing interface reduced tool list size by 32% versus CA-29. AutoCARP passed 2/2 in Tier 3 and 1/2 in Tier 2. Only the two Tier 3 attempts qualified for helper use and acceptance. Expansion remains blocked.",
+      "depends_on": [
+        "CA-29"
+      ],
+      "acceptance": [
+        "Verify the compact tool with the pinned simulator and compare Pi request sizes against the previous interface.",
+        "Lock two tutorial-based tasks, profiles, references and assignments. Verify both hosts before launch.",
+        "Audit simulator execution, retained traces, answers, tool use, timing and usage for every admitted attempt. Keep earlier cohorts separate."
+      ],
+      "evidence": [
+        "See evaluation/ca30/provenance.json for the simulator, protocol and reference hashes. See lab-notes/ca30-pilot.md for the matched design.",
+        "See lab-notes/ca30-results.md and lab-notes/ca30-attempts.csv for execution checks, timeouts and costs. See lab-notes/ca30-execution.csv for trace verification.",
+        "Explore the reference voltage traces at stages/ca-30/index.html and verify both tables with python3 control_center/stages/ca-30/results.py --check."
+      ]
     }
   ]
 }
