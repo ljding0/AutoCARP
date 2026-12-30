@@ -1,0 +1,63 @@
+{
+  "campaign": "CA-30-public-v1",
+  "opencarp_version": "v20.0",
+  "opencarp_git_commit": "ffce19513ca90235192fff261160f53167921877",
+  "bench_version": "1.1",
+  "mac_bench_sha256": "0c1a4097b1698aeb6d535c8be0ad9ab6e6150b99d641459b748f54b155a52a44",
+  "carputils_version": "0.0.0",
+  "carputils_py_tree_sha256": "028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156",
+  "prompt_sha256": "9eb9592a6776d1164455b443108ddc8e57448ddf803ae5319cfe201b26f7b736",
+  "tasks": {
+    "pacing": {
+      "tier": "tier_2_single_cell_pacing",
+      "upstream_example": "01_EP_single_cell/01_basic_bench",
+      "upstream_files": {
+        "run.py": "38b548413d326514f8fb977c4b554cee174536c0c859f9ca7ebf5e7f5c4e7a46"
+      },
+      "command": "bench --imp=DrouhardRoberge --bcl=500 --numstim=3 --duration=1500 --dt=0.01 --dt-out=1.0 --stim-start=10 --stim-curr=60 --stim-dur=1 --bin --validate --fout=cell --no-trace",
+      "output_dirs": [
+        "pacing"
+      ],
+      "packet_files": {
+        "task.md": "b016053d3e6a3cb980507262fcdbda3178da55487056d1ee703027447942275f"
+      },
+      "reference_files": {
+        "pacing": {
+          "cell.Vm.bin": "86fdc28cb6f43b8c1bb1a083705a5d60fe30504a1cb5237b6f2937a689727ae8",
+          "cell.t.bin": "06dbdf42a0fe3350cd8141defa5ca92990d4844f3bf533d6f1ee5df766e19efa",
+          "cell_header.txt": "d3faba6d70e816680713a492f1e99f2b7fa9863e88eb1493cfb57a42a71ae0b5"
+        }
+      }
+    },
+    "contrast": {
+      "tier": "tier_3_conductance_contrast",
+      "upstream_example": "01_EP_single_cell/12_parallel_single_cell",
+      "upstream_files": {
+        "run.py": "ae83ab374f0d8ceb11e45e5137eb97334b399ce8c828bd5c7743efd6315d390e"
+      },
+      "commands": {
+        "control": "bench --imp=DrouhardRoberge --bcl=500 --numstim=2 --duration=1000 --dt=0.01 --dt-out=1.0 --stim-start=10 --stim-curr=60 --stim-dur=1 --imp-par=GNa*1.0,Gsi*1.0 --bin --validate --fout=cell --no-trace",
+        "perturbed": "bench --imp=DrouhardRoberge --bcl=500 --numstim=2 --duration=1000 --dt=0.01 --dt-out=1.0 --stim-start=10 --stim-curr=60 --stim-dur=1 --imp-par=GNa*0.5,Gsi*1.5 --bin --validate --fout=cell --no-trace"
+      },
+      "output_dirs": [
+        "control",
+        "perturbed"
+      ],
+      "packet_files": {
+        "task.md": "d99f9234464968bc568ca060a2b7aca92edb8f93285ced0317acedc484fb66c0"
+      },
+      "reference_files": {
+        "control": {
+          "cell.Vm.bin": "60de89209cbee3e90d55dc1617ced0e101ec77700001478b3f58e5cad360c11a",
+          "cell.t.bin": "5e0924ec4ae801801cc5f532c4439777a9a810c1883ec4e8cd38848d8d43f2dc",
+          "cell_header.txt": "18247e60885b0b2d4c12d8f631372c0a2858253d79d5ee26dd1e489894ee3d44"
+        },
+        "perturbed": {
+          "cell.Vm.bin": "17a86fcf2e684460e87d0b60d814c26dc8d1bc9cbd22ed0af9b480bd6904bd21",
+          "cell.t.bin": "5e0924ec4ae801801cc5f532c4439777a9a810c1883ec4e8cd38848d8d43f2dc",
+          "cell_header.txt": "18247e60885b0b2d4c12d8f631372c0a2858253d79d5ee26dd1e489894ee3d44"
+        }
+      }
+    }
+  }
+}
