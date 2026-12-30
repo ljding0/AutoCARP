@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-31 · 30 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-32 · 30 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-32 development pilot
+
+[Prospective protocol](ca32-pilot.md) · Four matched pairs. Expansion requires all four treatments to qualify.
 
 ## CA-31 combined pacing pilot
 
