@@ -187,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="autocarp", description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
 
+    pacing = commands.add_parser("pace", help="Run explicit single-cell bench pacing")
+    pacing.add_argument("--options", type=_measurement_options, required=True, help="JSON pacing arguments")
+
     recording = commands.add_parser("measure", help="Measure scalar IGB fields or grouped CSV beats")
     recording.add_argument("operation", choices=["field-crossings", "beat-measurements"])
     recording.add_argument("--options", type=_measurement_options, required=True,
@@ -261,6 +264,12 @@ def main(argv: list[str] | None = None) -> int:
     add_parsers(commands)
     add_analyze_parser(commands)
     args = parser.parse_args(argv)
+
+    if args.command == "pace":
+        from autocarp.pacing import pace
+        result = pace(Path.cwd(), args.options)
+        print(json.dumps(result, allow_nan=False))
+        return 0 if result["ok"] else 1
 
     if args.command == "measure":
         from autocarp.measurements import measure
