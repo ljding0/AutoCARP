@@ -1,6 +1,6 @@
 # CA-29 · Independent paired tutorial pilot
 
-**CA-29-public-v1 · Prospective protocol · Freeze pending** · [Evidence index](evidence.md)
+**CA-29-public-v1 · Prospective protocol · Frozen plan** · [Evidence index](evidence.md)
 
 Can each agent answer a new openCARP tutorial question within budget and demonstrate how a measurement contributed to the answer? CA-29 is a standalone public development check. [CA-28 remains blocked](ca28-results.md) because slot 004 timed out. No CA-29 outcome replaces an earlier observation or changes that decision.
 
@@ -8,7 +8,10 @@ Can each agent answer a new openCARP tutorial question within budget and demonst
 
 Use two new packets of actual openCARP tutorial outputs, one per tier. Preserve each tutorial’s scientific question. Exclude synthetic replacements and previously tested packets. Fix the examples, scoring rules and model assignments before observing attempts. Do not adapt the task or choose a baseline based on performance.
 
-Record the upstream tutorial revisions, simulator and carputils versions, resolved parameters, export steps, units and file hashes with the frozen plan. Pin the prompt, oracle, tolerances, independent reference checks and model profiles. Keep reference answers outside the assigned workspace.
+- **Tier 2 · Mapping.** The default `02_EP_tissue/06_lats` run supplies transmembrane and extracellular voltage fields for 2,601 nodes. Compare threshold crossings across four zones using the specified 80% coverage rule for reporting medians.
+- **Tier 3 · Population.** The `01_EP_single_cell/12_parallel_single_cell` tutorial’s `run()` entry point supplies DrouhardRoberge traces for a deterministic 3 × 3 grid of GNa and Gsi scalings. Describe onset and APD90 across the grid. The 100 mV amplitude cutoff is an operational filter and does not establish physiological capture.
+
+The benchmark uses openCARP v20.0, bench 1.1 and carputils 0.0.0. The pinned `evaluation/ca29/provenance.json` records upstream scripts, resolved commands and raw output hashes. The plan binds all six packet files. Keep reference answers outside the assigned workspace.
 
 Both models and examples change from CA-28. Report CA-29 separately without cross-pilot pooling or attribution of differences to model choice. The results cannot establish calibration, held-out performance or a general treatment effect.
 
@@ -19,21 +22,27 @@ Within each pair give both arms identical tutorial files, prompt, scientific cri
 | Model and host | Tier 2 · `mapping` | Tier 3 · `population` |
 |---|---|---|
 | Muse Glimmer 1.5 on Ana | 000 native → 001 measurements | 002 measurements → 003 native |
-| GPT-OSS 120B on Mac (listing pending) | 004 measurements → 005 native | 006 native → 007 measurements |
+| GPT-OSS 120B on Mac | 004 measurements → 005 native | 006 native → 007 measurements |
 
 One serial lane per host gives four matched pairs and eight planned attempts. Each model has one trial per arm per task. Keep the CA-28 limits of 300 seconds, 120 tool calls and eight identical calls without artifact progress. Both arms use Pi 1.9.0 with read, write, edit and bash. Only the measurements arm adds `field_crossings` and `beat_measurements` through MCP. Neither arm has AutoCARP skills or the CLI on PATH.
 
-Both task IDs are provisional pending successful smoke checks. The following profiles match the published CA-23 plan. Confirm both against the frozen CA-29 plan before release.
+The frozen CA-29 model profiles match the published CA-23 plan.
 
-| Planned profile | SHA-256 |
+| Frozen profile | SHA-256 |
 |---|---|
 | `glimmer-local/glimmer-1.5-30b` | `a74e29f063df13e3897c478ce059eca4b04affe9b44f398c976668ff351c9cf5` |
 | `gptoss-local/gpt-oss-120b-mxfp4` | `bf645302b53ec0e1e8dc73a9a47f55813a957e1cbe2a3b64bf05ba5d687af144` |
 
 Confirm the GPT-OSS 120B listing before Mac release. If unavailable, report the unstarted slots separately and leave the four-treatment requirement unmet. No substitution is planned.
 
-| Configuration inherited from [CA-28](ca28-pilot.md) | Git revision or SHA-256 |
+| Frozen record | Git revision or SHA-256 |
 |---|---|
+| Plan | `a0cc55aa7530029361844c4459bd607b1357d9333eff6e884a47b4940cdcfa63` |
+| Benchmark source | `1a7be19e1970f7952d4497c952092d46433be498` |
+| Oracle | `6f764bbb7f555516d3878c7757267a8a391963b152593e3b39857dce53ec765f` |
+| Provenance manifest | `14563bad99954e2bffc240cbacd13ea7ebbd096f6056483d8d70d362f416578d` |
+| openCARP | `ffce19513ca90235192fff261160f53167921877` |
+| carputils Python tree | `028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156` |
 | CA-27 candidate | `c510f5d8d7b06b2514fe0945786c5ee51b7dab23` |
 | Wheel SHA-256 | `db4e35f4b9543030bd40c118c84faa5ffa93f87fe2d3bc816cd9dd5ee1ae150a` |
 
