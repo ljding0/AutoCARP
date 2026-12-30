@@ -192,15 +192,51 @@ def render(page, rows):
     )
 
 
+def dashboard(page, rows):
+    before, tail = page.split("<!-- pilot table -->")
+    _, after = tail.split("<!-- /pilot table -->")
+    lines = [
+        '<table aria-label="CA-26 paired outcomes and elapsed seconds">',
+        "<thead><tr><th>Model</th><th>Task</th><th>Native Pi</th><th>AutoCARP</th></tr></thead><tbody>",
+    ]
+    for tier, (_, name, pairs) in PAIRS.items():
+        for host, slots in pairs.items():
+            _, model, machine = MODELS[host]
+            cells = [
+                f'<th scope="row">{model}<small>{machine}</small></th>',
+                f"<td>Tier {tier}<small>{name}</small></td>",
+            ]
+            for slot in slots:
+                r = rows[slot]
+                label = "passed" if r["accepted"] == "True" else "failed"
+                cells.append(
+                    f'<td><strong class="{label}">{outcome(r)}</strong>'
+                    f"<small>{Decimal(r['seconds']):.2f} s</small></td>"
+                )
+            lines.append("<tr>" + "".join(cells) + "</tr>")
+    lines.append("</tbody></table>")
+    return (
+        before
+        + "<!-- pilot table -->\n        "
+        + "\n        ".join(lines)
+        + "\n        <!-- /pilot table -->"
+        + after
+    )
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    index = HERE / "index.html"
-    page = index.read_text(encoding="utf-8")
-    output = render(page, load(SOURCE))
-    if args.check:
-        if output != page:
-            raise SystemExit("Run results.py to refresh the comparisons.")
-    else:
-        index.write_text(output, encoding="utf-8")
+    rows = load(SOURCE)
+    for index, generate in [
+        (HERE / "index.html", render),
+        (HERE.parents[1] / "index.html", dashboard),
+    ]:
+        page = index.read_text(encoding="utf-8")
+        output = generate(page, rows)
+        if args.check:
+            if output != page:
+                raise SystemExit(f"Run results.py to refresh {index}.")
+        else:
+            index.write_text(output, encoding="utf-8")

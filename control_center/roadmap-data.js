@@ -742,7 +742,7 @@ globalThis.autocarpRoadmap = {
         "Report every attempt by tier and model, including failures, elapsed time and token coverage. Review whether each treatment used a verified measurement before considering wider evaluation."
       ],
       "evidence": [
-        "See stages/ca-26/index.html, lab-notes/ca26-pilot.md and lab-notes/ca26-results.md for the protocol, both hosts and measurement review. All eight records are in lab-notes/ca26-attempts.csv.",
+        "See index.html#latest-results for all four pairs. See stages/ca-26/index.html, lab-notes/ca26-pilot.md and lab-notes/ca26-results.md for the protocol, both hosts and measurement review. All eight records are in lab-notes/ca26-attempts.csv.",
         "See docs/measurements.md for the opt-in interface, evaluation/ca26/README.md for the public packets and tests/test_ca26_measurements.py for independent checks against the reference."
       ]
     },

@@ -103,6 +103,7 @@ function showRoadmap(roadmap) {
 
   document.getElementById("notice").hidden = true;
   document.getElementById("dashboard").hidden = false;
+  if (location.hash === "#latest-results") document.getElementById("latest-results").scrollIntoView();
 }
 
 function showStage(item) {

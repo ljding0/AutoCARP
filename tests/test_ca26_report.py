@@ -110,3 +110,12 @@ class MeasurementPageTests(unittest.TestCase):
                 self.assertIsNone(values[key])
             else:
                 self.assertAlmostEqual(values[key], expected, delta=1e-9)
+
+    def test_dashboard_displays_both_hosts_and_all_eight_attempts(self):
+        page = (STAGE.parents[1] / "index.html").read_text(encoding="utf-8")
+        rows = REPORT["load"](REPORT["SOURCE"])
+        self.assertEqual(page, REPORT["dashboard"](page, rows))
+        table = page.split("<!-- pilot table -->")[1].split("<!-- /pilot table -->")[0]
+        self.assertEqual(table.count('scope="row"'), 4)
+        for r in rows.values():
+            self.assertIn(f"{float(r['seconds']):.2f} s", table)

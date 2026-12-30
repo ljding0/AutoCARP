@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <title>AutoCARP · Control center</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=4">
-  <script src="dashboard.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <script src="dashboard.js?v=4" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -33,6 +33,23 @@
         </div>
       </section>
 
+      <section class="architecture studyplan" id="latest-results" aria-labelledby="latest-heading">
+        <p class="eyebrow">Latest live results · CA-26 · 8 of 8 attempts complete</p>
+        <h2 id="latest-heading">Tier 2 and Tier 3 by model</h2>
+        <p>Native Pi and AutoCARP each passed <strong>1 of 2 attempts per tier</strong>. This pilot tested two models on one task per tier, once in each mode.</p>
+        <!-- pilot table -->
+        <table aria-label="CA-26 paired outcomes and elapsed seconds">
+        <thead><tr><th>Model</th><th>Task</th><th>Native Pi</th><th>AutoCARP</th></tr></thead><tbody>
+        <tr><th scope="row">Mistral 5 Flash<small>Ana</small></th><td>Tier 2<small>Pacing delay</small></td><td><strong class="passed">Pass</strong><small>191.74 s</small></td><td><strong class="passed">Pass</strong><small>89.63 s</small></td></tr>
+        <tr><th scope="row">Gemma 4<small>Mac</small></th><td>Tier 2<small>Pacing delay</small></td><td><strong class="failed">Timeout</strong><small>300.07 s</small></td><td><strong class="failed">Miss</strong><small>287.58 s</small></td></tr>
+        <tr><th scope="row">Mistral 5 Flash<small>Ana</small></th><td>Tier 3<small>Opposite phases</small></td><td><strong class="passed">Pass</strong><small>125.60 s</small></td><td><strong class="passed">Pass</strong><small>125.53 s</small></td></tr>
+        <tr><th scope="row">Gemma 4<small>Mac</small></th><td>Tier 3<small>Opposite phases</small></td><td><strong class="failed">Timeout</strong><small>300.11 s</small></td><td><strong class="failed">Timeout</strong><small>300.33 s</small></td></tr>
+        </tbody></table>
+        <!-- /pilot table -->
+        <p>Mistral used AutoCARP to verify 72 beat measurements in Tier 3. In Tier 2 it used Python alone in both runs. Gemma’s three timeouts had correct files. Its fourth run applied the wrong minimum to a regional median.</p>
+        <p><a class="stage-link" href="stages/ca-26/index.html">Inspect all eight attempts</a> · <a class="stage-link" href="lab-notes/ca26-attempts.csv">Download CSV</a> · <a class="stage-link" href="stages/ca-21/index.html">Earlier five-model results</a></p>
+      </section>
+
       <section class="next" id="next" aria-labelledby="next-heading" hidden>
         <div><p class="eyebrow" id="next-heading">Ready to start</p><p id="next-summary"></p></div>
         <a id="next-link" href="#work-items"></a>
@@ -42,7 +59,6 @@
         <p class="eyebrow">CA-19 to CA-27 · 29 Dec 2026</p>
         <p><a class="stage-link" href="stages/ca-21/index.html">CA-21 · See the rerun by model</a> · <a class="stage-link" href="stages/ca-22/index.html">CA-22 · Inspect the two-probe demo</a> · <a class="stage-link" href="stages/ca-23/index.html#public-results">CA-23 · See all 20 attempts by model</a> · <a class="stage-link" href="stages/ca-24/index.html">CA-24 · Task difficulty and pilot</a></p>
         <p><strong><a href="stages/ca-27/index.html">CA-27 · Regional coverage</a></strong> — Inspect the five-node and six-node examples. All 36 station summaries matched offline. A live performance gain remains untested.</p>
-        <p><strong><a href="stages/ca-26/index.html">CA-26 · Two measurement tools</a></strong> — Mistral passed both tasks in both modes. Gemma passed neither. Mistral used AutoCARP to check all 72 beat measurements in Tier 3.</p>
         <p><strong><a href="stages/ca-25/index.html">CA-25 · Recording-only pilot</a></strong> — In Tier 2, native Pi passed 1/2 and both plugin modes passed 2/2. All three passed 1/2 in Tier 3. Neither model called the lightweight tool.</p>
         <p><strong><a href="stages/ca-24/index.html">CA-24 · Previous paired pilot</a></strong> — Both arms passed 2/2 in Tier 2 and 1/2 in Tier 3. Neither model used a helper for the calculations.</p>
         <p><strong>Previous public pilot · CA-23</strong> — Native Pi passed 10/10 and Pi with AutoCARP passed 9/10 across two new examples. Only one plugin attempt showed helper use. These results are separate from the tier benchmarks below.</p>
