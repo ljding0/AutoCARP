@@ -1,0 +1,32 @@
+{
+  "campaign": "CA-32-public-v1",
+  "simulator": {
+    "name": "openCARP bench",
+    "version": "v20.0",
+    "mac_binary_sha256": "0c1a4097b1698aeb6d535c8be0ad9ab6e6150b99d641459b748f54b155a52a44"
+  },
+  "prompt_sha256": "9eb9592a6776d1164455b443108ddc8e57448ddf803ae5319cfe201b26f7b736",
+  "equilibrium_claim": false,
+  "tasks": {
+    "pacing": {
+      "tier": 2,
+      "model": "tenTusscherPanfilov",
+      "citation": "ten Tusscher & Panfilov (2006), Am J Physiol Heart Circ Physiol 291(3):H1088-H1100, DOI 10.1152/ajpheart.00109.2006",
+      "adaptation": "Fixed-BCL 4-beat rate-dependence and transient alternans comparison (slow BCL 1000 ms vs fast BCL 400 ms); no prepacing or steady-state equilibrium claimed.",
+      "runs": {
+        "slow": "bench --imp tenTusscherPanfilov --bcl 1000.0 --numstim 4 --duration 4020.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 52.0 --stim-dur 1.0 --bin --validate --no-trace --fout=cell",
+        "fast": "bench --imp tenTusscherPanfilov --bcl 400.0 --numstim 4 --duration 1620.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 52.0 --stim-dur 1.0 --bin --validate --no-trace --fout=cell"
+      }
+    },
+    "contrast": {
+      "tier": 3,
+      "model": "OHara",
+      "citation": "O'Hara, Virag, Varro & Rudy (2011), PLOS Comput Biol 7(5):e1002061, DOI 10.1371/journal.pcbi.1002061",
+      "adaptation": "4-beat paired conductance perturbation at BCL 1000 ms comparing default OHara against combined IKr block and late Na+ enhancement (--imp-par GKr*0.5,GNaL*2.0); no prepacing or steady-state equilibrium claimed.",
+      "runs": {
+        "baseline": "bench --imp OHara --bcl 1000.0 --numstim 4 --duration 4020.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 80.0 --stim-dur 0.5 --bin --validate --no-trace --fout=cell",
+        "perturbed": "bench --imp OHara --bcl 1000.0 --numstim 4 --duration 4020.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 80.0 --stim-dur 0.5 --imp-par GKr*0.5,GNaL*2.0 --bin --validate --no-trace --fout=cell"
+      }
+    }
+  }
+}
