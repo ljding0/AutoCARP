@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-30 bench pilot](ca30-pilot.md) | Eight planned attempts with independent execution and raw-output checks in both arms |
 | [CA-29 terminal report](ca29-results.md) | [Eight sealed attempts](ca29-attempts.csv) · Only 002 qualified |
 | [CA-29 prospective protocol](ca29-pilot.md) | Four matched pairs on mapping and population · Frozen plan |
 | [CA-28 results](ca28-results.md) | [Eight sealed attempts](ca28-attempts.csv) · Three of four treatments qualified |
