@@ -20,13 +20,12 @@ CONDUCTANCES = {
 
 
 class PacedAnalysis(Pacing):
-    """Run openCARP bench in a fresh child directory. Stimulus uA/cm^2,
-    times ms. Returns binary paths, hashes and per-beat Vm (mV), capture and
-    sustained APD80/90 from interpolated onset. Mean [-10,0), earliest peak [0,30],
-    amplitude >=70 and rising -20 by peak. Relative to stimulus through BCL-10
-    or trace end. Null if unavailable. Optional scales: DrouhardRoberge GNa/Gsi;
-    others GNa/GKr/GKs/Gto plus GNaL for OHara or GCaL otherwise. Omit legacy
-    gna_scale/gsi_scale when using scales. For other protocols use native bench."""
+    """Run openCARP bench once per condition. Creates output_dir with cell_header.txt,
+    cell.t.bin, cell.Vm.bin and receipt.json. For --imp-par GKr*0.8 use
+    scales={"GKr":0.8} alone. DrouhardRoberge: GNa/Gsi. Others: GNa/GKr/GKs/Gto
+    plus GNaL (OHara) or GCaL. Returns beats (ms, mV, stim uA/cm^2). Mean [-10,0),
+    earliest peak [0,30], capture if rise >=70 and rising -20 by peak. Sustained
+    APD80/90 from interpolated onset to recovery by BCL-10 or trace end. Null if unavailable."""
 
     model: Literal["DrouhardRoberge", "Courtemanche", "tenTusscherPanfilov", "OHara"]
     scales: dict[str, Annotated[float, Field(ge=0.01, le=10)]] = Field(

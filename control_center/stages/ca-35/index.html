@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pacing tool discovery · AutoCARP</title><link rel="stylesheet" href="../../styles.css"></head>
+<body><main class="frame"><section class="architecture">
+<a href="../ca-32/index.html#pilot">CA-32 pilot results</a>
+<p class="eyebrow">CA-35 · Offline candidate</p><h1>Will agents recognize a supported simulation?</h1>
+<p>In CA-32, both models saw pace alongside the four base tools. Three of four AutoCARP attempts explored bench directly and never called pace. The other attempt used two pace calls and passed. These observations cannot establish why the models chose a route.</p>
+<h2>What changed</h2>
+<p>The tool now names the files it creates and maps an example bench multiplier to the scales argument. Its name and arguments, the base tools and the simulator remain unchanged. Pi 1.9.0 received 4,520 compact UTF-8 bytes across all tools, down from 4,569.</p>
+<h2>Try the example</h2>
+<p>Set AUTOCARP_BENCH to the absolute path of the openCARP v20 bench executable with its libraries configured. Run in a fresh directory.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">autocarp pace --paced-analysis --options '{"output_dir":"perturbed","model":"OHara","bcl_ms":1000,"numstim":4,"duration_ms":4020,"dt_ms":0.01,"dt_out_ms":1,"stim_start_ms":20,"stim_curr":80,"stim_dur_ms":0.5,"scales":{"GKr":0.5,"GNaL":2.0}}'</pre>
+<p>Inspect perturbed/receipt.json and the original cell.t.bin and cell.Vm.bin. Beat four APD90 was 414.753 ms. All twelve reference files and sixteen reconstructed beats across four CA-32 protocols matched. A scripted Pi call separately matched CLI binary outputs. This tests compatibility only.</p>
+<h2>Proposed adoption check</h2>
+<p>Before running, register a small paired test comparing the archived description with the candidate. Keep prompts, tool order, models, host, simulator, time limits and grading fixed. Counterbalance order on fresh matched protocols. Leave direct bench available. Record first execution route, helper outputs used in submitted calculations, acceptance, timeouts, elapsed time and complete token coverage. Include a task outside the supported range to check fallback. Keep these findings separate from CA-32 and predefine a new gate before any expansion.</p>
+</section></main></body></html>

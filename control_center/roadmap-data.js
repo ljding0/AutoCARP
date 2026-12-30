@@ -900,6 +900,23 @@ globalThis.autocarpRoadmap = {
         "See lab-notes/ca34-guardrails.md and lab-notes/manuscript-outline.md.",
         "Screened 50 tutorial scripts and checked two candidates in three offline simulations. No model trials. See lab-notes/methods-limitations.md."
       ]
+    },
+    {
+      "id": "CA-35",
+      "title": "Clarify pacing tool discovery",
+      "status": "verified",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Offline description check complete. Voluntary adoption remains untested for this candidate. CA-32 outcomes and the CA-33 block stand.",
+      "depends_on": [
+        "CA-32"
+      ],
+      "acceptance": [
+        "Check that Pi receives the same five tools with only the pace description changed.",
+        "Match CLI and MCP traces and independently check the four pacing protocols."
+      ],
+      "evidence": [
+        "See stages/ca-35/index.html. Pi 1.9.0 exposed 4,520 compact bytes. All 12 reference files and 16 independently reconstructed beats matched."
+      ]
     }
   ]
 };

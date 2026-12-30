@@ -79,3 +79,18 @@ class ScaleTests(unittest.TestCase):
         ):
             with self.assertRaises(ValueError):
                 PacedAnalysis(**params, model="OHara", scales=values).flags()
+
+    def test_discovery_example_maps_to_bench(self):
+        from autocarp.paced_analysis import PacedAnalysis
+
+        description = " ".join(PacedAnalysis.__doc__.split())
+        for name in ("cell_header.txt", "cell.t.bin", "cell.Vm.bin", "receipt.json"):
+            self.assertIn(name, description)
+        self.assertIn('--imp-par GKr*0.8 use scales={"GKr":0.8}', description)
+        example = PacedAnalysis(
+            output_dir="demo", model="OHara", bcl_ms=500, numstim=1,
+            duration_ms=500, dt_ms=0.01, dt_out_ms=1, stim_start_ms=10,
+            stim_curr=60, stim_dur_ms=1, scales={"GKr": 0.8},
+        )
+        flags = example.flags()
+        self.assertEqual(flags[flags.index("--imp-par")+1], "GKr*0.8")
