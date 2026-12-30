@@ -1,0 +1,75 @@
+"""Opt-in voltage analysis using the shared directed-crossing definitions."""
+
+from bisect import bisect_left, bisect_right
+from dataclasses import dataclass
+
+from autocarp.measurements import _beat
+from autocarp.pacing import Pacing
+
+
+class PacedAnalysis(Pacing):
+    """Run DrouhardRoberge bench in a fresh child directory. Stimulus uA/cm^2,
+    times ms. Returns binary paths, hashes and per-beat Vm (mV), capture and
+    sustained APD80/90 from interpolated onset. Mean [-10,0), earliest peak [0,30],
+    amplitude >=70 and rising -20 by peak. Relative to stimulus through BCL-10
+    or trace end. Null if unavailable. Optional GNa/Gsi multipliers."""
+
+
+@dataclass(frozen=True)
+class _Convention:
+    sign: int = 1
+    baseline_window: tuple = (-10, 0)
+    peak_window: tuple = (0, 30)
+    onset_start: float = 0
+    onset_level: float = -20
+    min_amplitude: float = 70
+    fractions: tuple = (0.8, 0.9)
+    recovery: str = "sustained"
+    group_by: tuple = ()
+
+
+def beats(t, vm, params):
+    convention = _Convention()
+    results = []
+    for i in range(params.numstim):
+        stimulus = params.stim_start_ms + i * params.bcl_ms
+        end = stimulus + params.bcl_ms - 10
+        lo = bisect_left(t, stimulus - 10)
+        hi = bisect_right(t, end)
+        trace = [(t[j] - stimulus, vm[j]) for j in range(lo, hi)]
+        row = dict(
+            beat=i + 1,
+            stimulus_ms=stimulus,
+            clipped=stimulus - 10 < t[0] or end > t[-1],
+            baseline_mv=None,
+            peak_mv=None,
+            amplitude_mv=None,
+            onset_ms=None,
+            captured=None,
+            apd80_ms=None,
+            apd90_ms=None,
+            complete=False,
+        )
+        results.append(row)
+        if not any(x < 0 for x, _ in trace):
+            row["reason"] = "missing_baseline"
+            continue
+        if not any(0 <= x <= 30 for x, _ in trace):
+            row["reason"] = "missing_peak_window"
+            continue
+        m = _beat(convention, (), stimulus, trace)
+        row.update(
+            baseline_mv=m["baseline"],
+            peak_mv=m["peak"],
+            amplitude_mv=m["amplitude"],
+            captured=m["captured"],
+            onset_ms=m["onset"] if m["captured"] else None,
+            complete=m["complete"],
+        )
+        if m["captured"]:
+            row["apd80_ms"], row["apd90_ms"] = [r["duration"] for r in m["recoveries"]]
+        if not row["complete"]:
+            row["reason"] = (
+                ",".join(m["capture_failures"]) or "missing_sustained_recovery"
+            )
+    return results

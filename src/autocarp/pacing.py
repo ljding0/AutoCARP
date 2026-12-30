@@ -84,7 +84,7 @@ def read_file(path, limit):
         return data
 
 
-def traces(folder, params):
+def traces(folder, params, *, analyze=False):
     header = read_file(folder / "cell_header.txt", 65536)
     lines = header.decode("ascii").splitlines()
     if not lines or lines[0].split()[:1] != ["0"]:
@@ -115,7 +115,7 @@ def traces(folder, params):
         )
     ):
         raise ValueError("Trace clock or length disagrees with requested protocol")
-    return dict(
+    result = dict(
         samples=len(t),
         start_ms=t[0],
         end_ms=t[-1],
@@ -127,8 +127,14 @@ def traces(folder, params):
         sha256=files,
     )
 
+    if analyze:
+        from autocarp.paced_analysis import beats
 
-def pace(root: Path, arguments):
+        result["beats"] = beats(t, vm, params)
+    return result
+
+
+def pace(root: Path, arguments, *, analyze=False):
     try:
         params = Pacing.model_validate(arguments)
         flags = params.flags()
@@ -157,7 +163,7 @@ def pace(root: Path, arguments):
             )
         if folder.is_symlink() or folder.resolve() != folder:
             raise ValueError("Output directory changed")
-        trace = traces(folder, params)
+        trace = traces(folder, params, analyze=analyze)
         receipt = dict(
             parameters=params.model_dump(exclude_none=True),
             flags=flags,
