@@ -109,7 +109,7 @@ footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; color: var
 :is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) .passed { color:#18503a; }
 :is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) .failed { color:#8b4210; }
 :is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) small { display:block; color:var(--muted); font-weight:400; }
-@media(min-width:760px) { :is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) td small { display:inline-block; min-width:6em; } }
+@media(min-width:760px) { :is(#latest-results,#population-pilot,#tutorial-pilot,#previous-pilot) td:nth-child(n+3) small { display:inline-block; min-width:6em; } }
 
 .studyplan .cohort th { background:#edf3eb; color:#19513c; text-align:left; padding:.65rem; }
 .studyplan .new-pairs td { font-variant-numeric:tabular-nums; color:inherit; font-weight:500; }

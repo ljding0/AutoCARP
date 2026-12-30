@@ -61,6 +61,12 @@ def tier_table(tier):
             label = (
                 escape(task[3:].replace("-", " ").capitalize()) if task else "All tasks"
             )
+            label = {
+                "t3-ohara-herg-block": "O’Hara hERG block",
+                "t3-voltage-clamp-iv": "Voltage clamp I–V",
+                "t2-supplied-two-probe-cv": "Supplied two-probe CV",
+                "t3-cellular-repol-dispersion": "Cellular repolarization dispersion",
+            }.get(task, label)
             cells = [f"{n}/{len(pairs)}" for n in (*passes, len(complete))]
             cells += [f"{n:,}" if complete else "Unavailable" for n in tokens]
             parts.append(
