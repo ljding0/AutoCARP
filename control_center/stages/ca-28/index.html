@@ -28,10 +28,53 @@
 <h2>Native Pi and AutoCARP by model</h2>
 <p>We ran the upstream examples first. Agents received the same saved recordings and analysis instructions in both modes. This tests how agents interpret simulation outputs. The timing excludes simulation setup and execution.</p>
 <!-- results -->
-<p>Four matched pairs are underway. The plots below show the openCARP simulations used to prepare the inputs.</p>
-<!-- /results -->
+<p class="eyebrow">Both hosts · 8 of 8 attempts</p>
+<div class="pairs">
+<div class="pair"><h3>Tier 2 · Tissue gradient</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash<small>Ana</small></th>
+<td class="pass">Pass<small>161.32 s</small></td>
+<td class="pass">Pass<small>151.45 s</small></td>
+<td>Calculation</td></tr>
+<tr><th scope="row">Gemma 4<small>Mac</small></th>
+<td class="miss">Timeout<small>300.12 s</small></td>
+<td class="miss">Timeout<small>300.34 s</small></td>
+<td>Calculation</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>1/2</td><td>2/2 used</td></tr></tfoot></table></div>
+<div class="pair"><h3>Tier 3 · Cell stretch</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash<small>Ana</small></th>
+<td class="pass">Pass<small>96.56 s</small></td>
+<td class="pass">Pass<small>138.79 s</small></td>
+<td>Cross-check</td></tr>
+<tr><th scope="row">Gemma 4<small>Mac</small></th>
+<td class="miss">Incomplete<small>212.14 s</small></td>
+<td class="pass">Pass<small>236.79 s</small></td>
+<td>Calculation</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>2/2</td><td>2/2 used</td></tr></tfoot></table></div>
+</div>
+<details class="resources"><summary>Answers, tool calls and token coverage</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">000</th><td>2</td><td>Mistral 5 Flash</td><td>Native Pi</td><td>Yes</td><td>8</td><td>0</td><td>—</td><td>1,295</td><td>102</td><td>44,421</td></tr>
+<tr><th scope="row">001</th><td>2</td><td>Mistral 5 Flash</td><td>AutoCARP</td><td>Yes</td><td>12</td><td>0</td><td>2</td><td>2,286</td><td>98</td><td>145,459</td></tr>
+<tr><th scope="row">002</th><td>3</td><td>Mistral 5 Flash</td><td>AutoCARP</td><td>Yes</td><td>10</td><td>0</td><td>2</td><td>2,286</td><td>84</td><td>66,074</td></tr>
+<tr><th scope="row">003</th><td>3</td><td>Mistral 5 Flash</td><td>Native Pi</td><td>Yes</td><td>7</td><td>0</td><td>—</td><td>1,295</td><td>74</td><td>49,778</td></tr>
+<tr><th scope="row">004</th><td>2</td><td>Gemma 4</td><td>AutoCARP</td><td>Yes</td><td>13</td><td>2</td><td>2</td><td>2,117</td><td>107</td><td>Unknown</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>Gemma 4</td><td>Native Pi</td><td>No</td><td>21</td><td>5</td><td>—</td><td>1,376</td><td>80</td><td>Unknown</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>Gemma 4</td><td>Native Pi</td><td>No</td><td>0</td><td>0</td><td>—</td><td>1,376</td><td>8,192</td><td>9,568</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>Gemma 4</td><td>AutoCARP</td><td>Yes</td><td>6</td><td>0</td><td>2</td><td>2,117</td><td>86</td><td>53,055</td></tr>
+</tbody></table></div>
+<p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>
+<p><a href="../../lab-notes/ca28-attempts.csv">Download the attempt records</a></p>
+  <!-- /results -->
+<h3>What changed in the analysis?</h3>
+<p><strong>Mistral 5 Flash on Ana.</strong> In the tissue task, Mistral calculated durations from AutoCARP’s crossing times. It finished 9.87 seconds faster, using 145,459 tokens versus 44,421 with native Pi. In the stretch task, it checked its own calculations against AutoCARP before submitting. That run took 42.23 seconds longer and used 66,074 tokens versus 49,778.</p>
+<p><strong>Gemma 4 on Mac.</strong> Both tissue attempts timed out. With AutoCARP, Gemma used both sets of crossing times and read back a correct answer at 288.7 seconds. Native Pi left no answer. Its script treated the 301 successive frames of 441 nodes as 441 contiguous traces. Repeating that indexing on the region-wise recording loses upward crossings at 260 of the 315 analyzed nodes. Reading each node across frames recovers all 315.</p>
+<p>On cell stretch, Gemma used AutoCARP to measure voltage and tension, then wrote its answer without running a separate script. All 48 reported measurements matched the tool outputs exactly. Native Pi exhausted its 8,192 output tokens before calling a tool.</p>
+<p><strong>Three of four AutoCARP attempts qualified.</strong> All four used measurements, but the tissue timeout on Mac prevents expansion. One win and three ties leave the size and consistency of any benefit uncertain.</p>
 <p>Each task has one attempt per model and mode, with 300 seconds and 120 tool calls. Both modes provide Python and NumPy. AutoCARP adds two optional measurement tools. A pass requires a correct answer and an on-time finish.</p>
-<p><a href="../../lab-notes/ca28-pilot.md">Protocol and source versions</a> · <a href="../ca-26/index.html">Previous synthetic pilot</a></p>
+<p><a href="../../lab-notes/ca28-results.md">Full report</a> · <a href="../../lab-notes/ca28-pilot.md">Protocol and source versions</a> · <a href="../ca-26/index.html">Previous synthetic pilot</a></p>
 </section>
 <section id="gradient" class="architecture">
 <p class="eyebrow">Tier 2 · 05C_Regions_vs_Gradients</p>

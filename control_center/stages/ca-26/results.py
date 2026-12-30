@@ -111,7 +111,7 @@ def call_note(r):
     return "Use unconfirmed" if int(r["linked_calls"]) else "No linked result"
 
 
-def table(rows, tier, task_name, pairs):
+def table(rows, tier, task_name, pairs, usage=call_note):
     yield f'<div class="pair"><h3>Tier {tier} · {task_name}</h3>'
     yield "<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>"
     for host, (native, treatment) in pairs.items():
@@ -123,7 +123,7 @@ def table(rows, tier, task_name, pairs):
             r = rows[slot]
             status = "pass" if r["accepted"] == "True" else "miss"
             yield f'<td class="{status}">{outcome(r)}<small>{Decimal(r["seconds"]):.2f} s</small></td>'
-        yield f"<td>{call_note(rows[treatment])}</td></tr>"
+        yield f"<td>{usage(rows[treatment])}</td></tr>"
     totals = [
         [rows[slots[i]] for slots in pairs.values() if slots[i] in rows]
         for i in range(2)
@@ -167,7 +167,7 @@ def resources(rows):
     yield "<p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>"
 
 
-def render(page, rows, assignments=PAIRS, campaign="ca26"):
+def render(page, rows, assignments=PAIRS, campaign="ca26", usage=call_note):
     before, tail = page.split("<!-- results -->")
     _, after = tail.split("<!-- /results -->")
     coverage = (
@@ -177,7 +177,7 @@ def render(page, rows, assignments=PAIRS, campaign="ca26"):
     )
     block = [f'<p class="eyebrow">{coverage}</p>', '<div class="pairs">']
     for tier, (_, name, pairs) in assignments.items():
-        block.extend(table(rows, tier, name, pairs))
+        block.extend(table(rows, tier, name, pairs, usage))
     block.append("</div>")
     block.extend(resources(rows))
     block.append(

@@ -101,12 +101,12 @@ footer { border-top: 1px solid var(--line); padding-block: 1rem 2rem; color: var
 .studyplan td small { display:block; }
 @media(max-width:560px) { .studyplan :is(th,td) { padding:.4rem .16rem; font-size:.79rem; overflow-wrap:anywhere; } .studyplan table {table-layout:fixed} .studyplan th:first-child {width:33%} }
 
-#latest-results { margin-top:0; scroll-margin-top:1rem; }
-#latest-results p:first-child { margin-top:0; color:var(--green); }
-#latest-results p:last-child { margin-bottom:0; }
-#latest-results td:nth-child(3) { color:inherit; font-weight:inherit; }
-#latest-results td strong { display:inline-block; min-width:5em; }
-#latest-results .passed { color:#18503a; }
-#latest-results .failed { color:#8b4210; }
-#latest-results small { display:block; color:var(--muted); font-weight:400; }
-@media(min-width:760px) { #latest-results td small { display:inline-block; min-width:6em; } }
+:is(#latest-results,#previous-pilot) { margin-top:0; scroll-margin-top:1rem; }
+:is(#latest-results,#previous-pilot) p:first-child { margin-top:0; color:var(--green); }
+:is(#latest-results,#previous-pilot) p:last-child { margin-bottom:0; }
+:is(#latest-results,#previous-pilot) td:nth-child(3) { color:inherit; font-weight:inherit; }
+:is(#latest-results,#previous-pilot) td strong { display:inline-block; min-width:5em; }
+:is(#latest-results,#previous-pilot) .passed { color:#18503a; }
+:is(#latest-results,#previous-pilot) .failed { color:#8b4210; }
+:is(#latest-results,#previous-pilot) small { display:block; color:var(--muted); font-weight:400; }
+@media(min-width:760px) { :is(#latest-results,#previous-pilot) td small { display:inline-block; min-width:6em; } }

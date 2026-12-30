@@ -6,7 +6,7 @@
   <meta name="color-scheme" content="light">
   <title>AutoCARP · Control center</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <script src="dashboard.js?v=4" defer></script>
 </head>
 <body>
@@ -34,8 +34,25 @@
       </section>
 
       <section class="architecture studyplan" id="latest-results" aria-labelledby="latest-heading">
-        <p class="eyebrow">Latest live results · CA-26 · 8 of 8 attempts complete</p>
-        <h2 id="latest-heading">Tier 2 and Tier 3 by model</h2>
+        <p class="eyebrow">CA-28 · New openCARP tutorials · 8 of 8 attempts complete</p>
+        <h2 id="latest-heading">Tier 2 and Tier 3 on real recordings</h2>
+        <p>We ran two additional openCARP v20.0 examples and gave both modes the same outputs to analyze. Each row is one matched pair. Times cover the analysis only.</p>
+        <!-- tutorial table -->
+        <table aria-label="CA-28 paired outcomes and elapsed seconds">
+        <thead><tr><th>Model</th><th>Task</th><th>Native Pi</th><th>AutoCARP</th></tr></thead><tbody>
+        <tr><th scope="row">Mistral 5 Flash<small>Ana</small></th><td>Tier 2<small>Tissue gradient</small></td><td><strong class="passed">Pass</strong><small>161.32 s</small></td><td><strong class="passed">Pass</strong><small>151.45 s</small></td></tr>
+        <tr><th scope="row">Gemma 4<small>Mac</small></th><td>Tier 2<small>Tissue gradient</small></td><td><strong class="failed">Timeout</strong><small>300.12 s</small></td><td><strong class="failed">Timeout</strong><small>300.34 s</small></td></tr>
+        <tr><th scope="row">Mistral 5 Flash<small>Ana</small></th><td>Tier 3<small>Cell stretch</small></td><td><strong class="passed">Pass</strong><small>96.56 s</small></td><td><strong class="passed">Pass</strong><small>138.79 s</small></td></tr>
+        <tr><th scope="row">Gemma 4<small>Mac</small></th><td>Tier 3<small>Cell stretch</small></td><td><strong class="failed">Incomplete</strong><small>212.14 s</small></td><td><strong class="passed">Pass</strong><small>236.79 s</small></td></tr>
+        </tbody></table>
+        <!-- /tutorial table -->
+        <p><strong>Tier 2 tied at 1/2 each. In Tier 3, AutoCARP passed 2/2 and native Pi passed 1/2.</strong> Gemma completed the cell-stretch analysis only with AutoCARP. Mistral passed both tasks in both modes. Each pair ran once.</p>
+        <p><a class="stage-link" href="stages/ca-28/index.html">Outcomes and tool use</a> · <a class="stage-link" href="stages/ca-28/index.html#gradient">Explore the tissue map</a> · <a class="stage-link" href="stages/ca-28/index.html#stretch">Explore cell tension</a> · <a class="stage-link" href="lab-notes/ca28-attempts.csv">Download CSV</a></p>
+      </section>
+
+      <section class="architecture studyplan" id="previous-pilot" aria-labelledby="previous-heading">
+        <p class="eyebrow">Previous synthetic pilot · CA-26 · 8 of 8 attempts complete</p>
+        <h2 id="previous-heading">Tier 2 and Tier 3 by model</h2>
         <p>Native Pi and AutoCARP each passed <strong>1 of 2 attempts per tier</strong>. This pilot tested two models on one task per tier, once in each mode.</p>
         <!-- pilot table -->
         <table aria-label="CA-26 paired outcomes and elapsed seconds">
@@ -57,7 +74,6 @@
 
       <section class="architecture studyplan" id="evaluation" aria-labelledby="benchmark-heading">
         <p class="eyebrow">CA-19 to CA-28 · 29 Dec 2026</p>
-        <p><strong><a href="stages/ca-28/index.html">CA-28 · Two additional openCARP examples</a></strong> — Explore the tissue gradient and cell stretch simulations. Paired model trials are underway.</p>
         <p><a class="stage-link" href="stages/ca-21/index.html">CA-21 · See the rerun by model</a> · <a class="stage-link" href="stages/ca-22/index.html">CA-22 · Inspect the two-probe demo</a> · <a class="stage-link" href="stages/ca-23/index.html#public-results">CA-23 · See all 20 attempts by model</a> · <a class="stage-link" href="stages/ca-24/index.html">CA-24 · Task difficulty and pilot</a></p>
         <p><strong><a href="stages/ca-27/index.html">CA-27 · Regional coverage</a></strong> — Inspect the five-node and six-node examples. All 36 station summaries matched offline. A live performance gain remains untested.</p>
         <p><strong><a href="stages/ca-25/index.html">CA-25 · Recording-only pilot</a></strong> — In Tier 2, native Pi passed 1/2 and both plugin modes passed 2/2. All three passed 1/2 in Tier 3. Neither model called the lightweight tool.</p>

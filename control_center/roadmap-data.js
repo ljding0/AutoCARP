@@ -768,9 +768,9 @@ globalThis.autocarpRoadmap = {
     {
       "id": "CA-28",
       "title": "Compare native Pi and AutoCARP on two additional openCARP tutorials",
-      "status": "in_progress",
+      "status": "verified",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Testing the new regional measurement option on real openCARP output. Two models, two tutorial questions and four matched pairs. Earlier benchmarks are unchanged.",
+      "summary": "Completed four matched comparisons on real openCARP outputs. Tier 2 tied at 1/2 each. In Tier 3, AutoCARP passed 2/2 and native Pi passed 1/2. A timeout blocked expansion.",
       "depends_on": [
         "CA-27"
       ],
@@ -780,7 +780,9 @@ globalThis.autocarpRoadmap = {
         "Audit the original submissions, scientific decisions, resource use and actual measurement use before considering any expansion."
       ],
       "evidence": [
-        "See lab-notes/ca28-pilot.md for the matched design and the limits of this public development check."
+        "See lab-notes/ca28-pilot.md for the matched design and the limits of this public development check.",
+        "See lab-notes/ca28-results.md and lab-notes/ca28-attempts.csv for all eight outcomes, resource use and measurement checks.",
+        "See evaluation/ca28/provenance.json for simulation settings and input hashes. Run control_center/stages/ca-28/results.py --check to verify both tables against the CSV."
       ]
     }
   ]

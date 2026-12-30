@@ -24,10 +24,19 @@ def load(source):
     return rows
 
 
+def usage(row):
+    if row["substantive_use"] == "True":
+        if row["slot"] == "002":
+            return "Cross-check"
+        if row["slot"] in {"001", "004", "007"}:
+            return "Calculation"
+    return SHARED["call_note"](row)
+
+
 def render(index, page, rows):
     return (
         SHARED["dashboard"](index, rows, PAIRS, "CA-28", "tutorial table"),
-        SHARED["render"](page, rows, PAIRS, "ca28"),
+        SHARED["render"](page, rows, PAIRS, "ca28", usage),
     )
 
 
