@@ -22,7 +22,7 @@
   <p class="goal">Two new synthetic tasks test whether an agent can use AutoCARP measurements to reach the right conclusion. <a href="#recording">Explore a recovery trace</a> or <a href="#threshold">inspect the Tier 2 error</a>.</p>
 </section>
 <section class="architecture" id="pilot">
-  <p class="eyebrow">CA-26 · New public pilot</p>
+  <p class="eyebrow">CA-26 · Completed public pilot</p>
   <h2>Native Pi and AutoCARP by model</h2>
   <p>In the <a href="../ca-25/index.html">single-tool pilot</a>, both models wrote their own calculations. Here AutoCARP offers two tools with named parameters for voltage fields and grouped recordings. Both conditions get the same instructions, 300 seconds and up to 120 calls.</p>
   <div class="tasks">
@@ -30,39 +30,59 @@
     <div><h3>Tier 3 · Opposite phases</h3><p>Do two sites alternate in opposite directions after allowing for a slow trend? Check 72 responses, including missing beats and temporary recoveries.</p></div>
   </div>
   <!-- results -->
-<p class="eyebrow">Mac only · 4 of 8 attempts</p>
+<p class="eyebrow">Both hosts · 8 of 8 attempts</p>
 <div class="pairs">
 <div class="pair"><h3>Tier 2 · Pacing delay</h3>
 <table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash<small>Ana</small></th>
+<td class="pass">Pass<small>191.74 s</small></td>
+<td class="pass">Pass<small>89.63 s</small></td>
+<td>No call</td></tr>
 <tr><th scope="row">Gemma 4<small>Mac</small></th>
 <td class="miss">Timeout<small>300.07 s</small></td>
 <td class="miss">Miss<small>287.58 s</small></td>
 <td>Used in answer</td></tr>
-</tbody></table></div>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>1/2</td><td>1/2 used</td></tr></tfoot></table></div>
 <div class="pair"><h3>Tier 3 · Opposite phases</h3>
 <table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Mistral 5 Flash<small>Ana</small></th>
+<td class="pass">Pass<small>125.60 s</small></td>
+<td class="pass">Pass<small>125.53 s</small></td>
+<td>Used in answer</td></tr>
 <tr><th scope="row">Gemma 4<small>Mac</small></th>
 <td class="miss">Timeout<small>300.11 s</small></td>
 <td class="miss">Timeout<small>300.33 s</small></td>
 <td>No call</td></tr>
-</tbody></table></div>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>1/2</td><td>1/2 used</td></tr></tfoot></table></div>
 </div>
 <details class="resources"><summary>Answers, tool calls and token coverage</summary>
 <div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
-<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>Total tokens</th></tr></thead><tbody>
-<tr><th scope="row">004</th><td>2</td><td>Gemma 4</td><td>AutoCARP</td><td>No</td><td>7</td><td>0</td><td>1</td><td>2,016</td><td>65,063</td></tr>
-<tr><th scope="row">005</th><td>2</td><td>Gemma 4</td><td>Native Pi</td><td>Yes</td><td>11</td><td>3</td><td>—</td><td>1,376</td><td>Unknown</td></tr>
-<tr><th scope="row">006</th><td>3</td><td>Gemma 4</td><td>Native Pi</td><td>Yes</td><td>7</td><td>1</td><td>—</td><td>1,376</td><td>Unknown</td></tr>
-<tr><th scope="row">007</th><td>3</td><td>Gemma 4</td><td>AutoCARP</td><td>Yes</td><td>5</td><td>0</td><td>0</td><td>2,016</td><td>Unknown</td></tr>
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">000</th><td>2</td><td>Mistral 5 Flash</td><td>Native Pi</td><td>Yes</td><td>8</td><td>0</td><td>—</td><td>1,295</td><td>72</td><td>43,566</td></tr>
+<tr><th scope="row">001</th><td>2</td><td>Mistral 5 Flash</td><td>AutoCARP</td><td>Yes</td><td>7</td><td>0</td><td>0</td><td>2,152</td><td>90</td><td>43,859</td></tr>
+<tr><th scope="row">002</th><td>3</td><td>Mistral 5 Flash</td><td>AutoCARP</td><td>Yes</td><td>8</td><td>0</td><td>1</td><td>2,152</td><td>69</td><td>83,965</td></tr>
+<tr><th scope="row">003</th><td>3</td><td>Mistral 5 Flash</td><td>Native Pi</td><td>Yes</td><td>8</td><td>0</td><td>—</td><td>1,295</td><td>81</td><td>117,678</td></tr>
+<tr><th scope="row">004</th><td>2</td><td>Gemma 4</td><td>AutoCARP</td><td>No</td><td>7</td><td>0</td><td>1</td><td>2,016</td><td>94</td><td>65,063</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>Gemma 4</td><td>Native Pi</td><td>Yes</td><td>11</td><td>3</td><td>—</td><td>1,376</td><td>92</td><td>Unknown</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>Gemma 4</td><td>Native Pi</td><td>Yes</td><td>7</td><td>1</td><td>—</td><td>1,376</td><td>116</td><td>Unknown</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>Gemma 4</td><td>AutoCARP</td><td>Yes</td><td>5</td><td>0</td><td>0</td><td>2,016</td><td>112</td><td>Unknown</td></tr>
 </tbody></table></div>
 <p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>
 <p><a href="../../lab-notes/ca26-attempts.csv">Download the attempt records</a></p>
   <!-- /results -->
+  <p><strong>Mistral passed both tasks in both modes.</strong> On Tier 2 it used Python alone, so the shorter AutoCARP run gives no evidence that a measurement helped. On Tier 3 it used AutoCARP as a cross-check. Both runs took about 126 seconds and eight calls.</p>
   <p><strong>Neither mode passed either task on the Mac.</strong> On Tier 2, native Pi timed out with a correct file. Gemma used AutoCARP’s crossing times and finished, but drew the wrong conclusion. On Tier 3 both files were correct, and both attempts ran out of time. Gemma never called the beat tool.</p>
-  <p>In the three timeouts, Gemma read back a correct file about 213, 282 and 261 seconds into attempts 005, 006 and 007. The protocol also requires finishing by 300 seconds. All three remain failures. <a href="../../lab-notes/ca26-results.md">Review the Mac evidence</a>.</p>
-  <p>Mistral’s four Ana attempts await SSH sign-in. They do not enter these counts. The Mac results already rule out expanding this version.</p>
+  <p>In the three timeouts, Gemma read back a correct file about 213, 282 and 261 seconds into attempts 005, 006 and 007. The protocol also requires finishing by 300 seconds. All three remain failures. <a href="../../lab-notes/ca26-results.md">Review all eight attempts</a>.</p>
+  <p>Only one of four AutoCARP attempts passed with verified measurement use. Wider testing remains on hold. Each comparison has one attempt per mode, and the two models ran on different hosts.</p>
   <p>We check answer quality and tool use separately. To qualify for wider evaluation, all four AutoCARP attempts must pass on time, pass the integrity checks and use a verified measurement in the submitted analysis.</p>
   <p><a href="../../lab-notes/ca26-pilot.md">Protocol and schedule</a> · <a href="https://github.com/ljding94/AutoCARP/tree/213c8989b708f53b9ad722d5e8779297463ece73/evaluation/ca26">Public recordings and grading rules</a> · <a href="https://github.com/ljding94/AutoCARP/blob/59416b8730677e56d77d2f6015d2ff3d50d71f24/docs/measurements.md">Tool guide</a></p>
+</section>
+<section class="architecture" id="validation">
+  <p class="eyebrow">Tier 3 · Mistral 5 Flash · Attempt 002</p>
+  <h2>What did AutoCARP verify?</h2>
+  <p>Mistral computed action potential durations in Python. Before comparing the two sites, it checked all 72 results against <code>beat_measurements</code>. All 70 measured durations agreed within 10⁻⁹ ms. Both methods flagged the same two missing durations.</p>
+  <p>At preparation C, the left site missed capture on beat 2. At D, the right site failed sustained recovery on beat 5. That left D with only two usable windows, too few to draw a conclusion.</p>
+  <p>The AutoCARP run used 83,965 total tokens versus 117,678 for native Pi. One pair cannot establish a typical saving. <a href="slot-002.json">Inspect all 72 measurements and verification records</a>.</p>
 </section>
 <section class="architecture" id="threshold">
   <p><a href="../ca-27/index.html">Explore the later coverage check on these recordings</a></p>
@@ -110,7 +130,7 @@
   <p><code>beat_measurements</code> uses a separate clock for each group. The caller supplies the reference time, baseline and peak windows, capture threshold, recovery levels and crossing rule. The tool reports missing measurements and keeps each trace separate.</p>
   <p><code>field_crossings</code> handles multiple voltage or calcium recordings and thresholds. It checks the physical unit and file clock, then writes per-node times. The researcher still needs to match fields and decide which differences matter.</p>
   <p><strong>Try a missing response.</strong> Select E at 400 ms to see a failed capture, then F at 600 ms and compare the two recovery levels. An incomplete observation at 90% can still supply a duration at 80%.</p>
-  <p>This demo uses CA-24 synthetic recordings. In separate direct checks on the new CA-26 recordings, the tools agreed with the reference across 324 node traces and 72 grouped responses, including missing values. Only the live trials can show whether the agents use those measurements.</p>
+  <p>This demo uses CA-24 synthetic recordings. In separate direct checks on the new CA-26 recordings, the tools agreed with the reference across 324 node traces and 72 grouped responses, including missing values. The live pilot above tracks tool use separately.</p>
   <p><a href="../ca-24/index.html">See the paired decision</a> · <a href="traces.js">Inspect trace samples and measurements</a> · <a href="build.py">Rebuild the demo</a></p>
 </section>
 </main>

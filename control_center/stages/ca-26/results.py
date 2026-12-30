@@ -124,13 +124,25 @@ def table(rows, tier, task_name, pairs):
             status = "pass" if r["accepted"] == "True" else "miss"
             yield f'<td class="{status}">{outcome(r)}<small>{Decimal(r["seconds"]):.2f} s</small></td>'
         yield f"<td>{call_note(rows[treatment])}</td></tr>"
-    yield "</tbody></table></div>"
+    totals = [
+        [rows[slots[i]] for slots in pairs.values() if slots[i] in rows]
+        for i in range(2)
+    ]
+    scores = [
+        f"{sum(r['accepted'] == 'True' for r in arm)}/{len(arm)}" for arm in totals
+    ]
+    used = sum(r["substantive_use"] == "True" for r in totals[1])
+    yield (
+        '</tbody><tfoot><tr><th scope="row">Accepted</th>'
+        f"<td>{scores[0]}</td><td>{scores[1]}</td>"
+        f"<td>{used}/{len(totals[1])} used</td></tr></tfoot></table></div>"
+    )
 
 
 def resources(rows):
     yield '<details class="resources"><summary>Answers, tool calls and token coverage</summary>'
     yield '<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">'
-    yield "<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>Total tokens</th></tr></thead><tbody>"
+    yield "<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>"
     for i, r in sorted(rows.items()):
         mode = "Native Pi" if r["arm"] == "native" else "AutoCARP"
         fields = [
@@ -143,7 +155,7 @@ def resources(rows):
             str(int(r["linked_calls"])) if r["arm"] != "native" else "—",
             *[
                 f"{int(r[k]):,}" if r[k] else "Unknown"
-                for k in ("first_input_tokens", "total_tokens")
+                for k in ("first_input_tokens", "first_output_tokens", "total_tokens")
             ],
         ]
         yield (

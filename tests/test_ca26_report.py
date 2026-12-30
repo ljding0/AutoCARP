@@ -32,6 +32,9 @@ class MeasurementPageTests(unittest.TestCase):
         rows = REPORT["load"](REPORT["SOURCE"])
         self.assertEqual(index, REPORT["render"](index, rows))
         self.assertEqual(index.count('class="pair"'), 2)
+        self.assertEqual(index.count("<tfoot>"), 2)
+        self.assertIn("Both hosts · 8 of 8", index)
+        self.assertEqual(index.count('<th scope="row">Mistral'), 2)
         self.assertEqual(
             index.count("Used in answer"),
             sum(r["substantive_use"] == "True" for r in rows.values()),
@@ -70,3 +73,40 @@ class MeasurementPageTests(unittest.TestCase):
         ]:
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 load([{**rows[0], **changes}, *rows[1:]])
+
+    def test_ana_validation_against_original_beats(self):
+        from collections import defaultdict
+        import hashlib
+        from evaluation.ca26 import oracle
+
+        data = json.loads((STAGE / "slot-002.json").read_bytes())
+        source = oracle.PUBLIC / "phase" / "beats.csv"
+        self.assertEqual(
+            hashlib.sha256(source.read_bytes()).hexdigest(), data["input_sha256"]
+        )
+        groups = defaultdict(list)
+        with source.open(newline="") as f:
+            for row in csv.DictReader(f):
+                key = row["preparation"] + row["site"], row["beat"]
+                groups[key].append(
+                    (
+                        float(row["time_ms"]) - float(row["stimulus_ms"]),
+                        float(row["Vm_mV"]),
+                    )
+                )
+        values = {
+            (k, b): t
+            for k, beats in data["durations_ms"].items()
+            for b, t in beats.items()
+        }
+        self.assertEqual(set(groups), set(values))
+        self.assertEqual(len(values), 72)
+        self.assertEqual(
+            {k for k, v in values.items() if v is None}, {("CL", "2"), ("DR", "5")}
+        )
+        for key, samples in groups.items():
+            expected = oracle.duration(samples)
+            if expected is None:
+                self.assertIsNone(values[key])
+            else:
+                self.assertAlmostEqual(values[key], expected, delta=1e-9)
