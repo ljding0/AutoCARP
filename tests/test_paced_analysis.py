@@ -41,3 +41,41 @@ class PacedAnalysisTests(unittest.TestCase):
         missing = self.analyze([0, 10, 20], [-80, 40, -80], start=0)[0]
         self.assertIsNone(missing["captured"])
         self.assertEqual(missing["reason"], "missing_baseline")
+
+
+class ScaleTests(unittest.TestCase):
+    def test_model_specific_flags(self):
+        from autocarp.paced_analysis import PacedAnalysis
+
+        params = dict(
+            output_dir="demo",
+            bcl_ms=250,
+            numstim=1,
+            duration_ms=250,
+            dt_ms=0.01,
+            dt_out_ms=1,
+            stim_start_ms=20,
+            stim_curr=60,
+            stim_dur_ms=1,
+        )
+        for model, target in (
+            ("Courtemanche", "GCaL"),
+            ("OHara", "GNaL"),
+            ("tenTusscherPanfilov", "GKr"),
+            ("DrouhardRoberge", "Gsi"),
+        ):
+            args = dict(params, model=model, scales={target: 0.85})
+            self.assertIn(target + "*0.85", PacedAnalysis(**args).flags())
+            with self.assertRaises(ValueError):
+                PacedAnalysis(**args, gna_scale=1).flags()
+        for values in (
+            {},
+            {"GCaL": 1},
+            {"GNa": True},
+            {"GKr": float("nan")},
+            {"GKr": 0},
+            {"GKr": 11},
+            {"GNa,foo": 1},
+        ):
+            with self.assertRaises(ValueError):
+                PacedAnalysis(**params, model="OHara", scales=values).flags()
