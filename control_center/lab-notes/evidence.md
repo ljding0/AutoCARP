@@ -10,7 +10,7 @@
 
 ## CA-26 paired measurement pilot
 
-[Mac-only report](ca26-results.md) · Neither treatment qualified. Ana unstarted.
+[Combined report](ca26-results.md) · Only 002 qualified through validation of 72 records. Expansion blocked.
 
 [Prospective protocol](ca26-pilot.md) · Both tiers require independent evidence of acceptance, integrity and measurement use for each treatment. Report any partial host results separately.
 
