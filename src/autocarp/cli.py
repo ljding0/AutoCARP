@@ -191,10 +191,10 @@ def main(argv: list[str] | None = None) -> int:
     pacing.add_argument("--paced-analysis", action="store_true", help="Include per-beat Vm analysis")
     pacing.add_argument("--options", type=_measurement_options, required=True, help="JSON pacing arguments")
 
-    recording = commands.add_parser("measure", help="Measure scalar IGB fields or grouped CSV beats")
-    recording.add_argument("operation", choices=["field-crossings", "beat-measurements"])
+    recording = commands.add_parser("measure", help="Measure fields, beats, restitution or clamp I-V curves")
+    recording.add_argument("operation", choices=["field-crossings", "beat-measurements", "restitution-slope", "clamp-iv"])
     recording.add_argument("--options", type=_measurement_options, required=True,
-                           help="JSON arguments including a fresh workspace output .json path")
+                           help="JSON arguments with fresh output file or curve output_dir")
 
     route = commands.add_parser("route", help="Check study support without running a simulation")
     route.add_argument("study_id", nargs="?")
@@ -273,7 +273,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if result["ok"] else 1
 
     if args.command == "measure":
-        from autocarp.measurements import measure
+        if args.operation in ("restitution-slope", "clamp-iv"):
+            from autocarp.curves import analyze as measure
+        else:
+            from autocarp.measurements import measure
         result = measure(Path.cwd(), args.operation.replace("-", "_"), args.options)
         print(json.dumps(result, allow_nan=False))
         return 0 if result["ok"] else 1
