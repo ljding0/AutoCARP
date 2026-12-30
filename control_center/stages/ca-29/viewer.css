@@ -1,0 +1,10 @@
+.maps {display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr)); gap:2rem}
+.maps figure {margin:0;text-align:center}
+.maps canvas {width:min(100%,340px); aspect-ratio:1; image-rendering:pixelated; cursor:crosshair}
+.maps figcaption, #detail, #node {font-variant-numeric:tabular-nums; font-weight:600}
+#beats {display:block;max-width:880px;width:100%;margin:auto;overflow:visible}
+#beats text {font-size:14px;fill:var(--muted)}
+.choices {display:flex;flex-wrap:wrap;gap:.65rem 1.5rem}
+.choices select {font:inherit;color:var(--green);border:1px solid var(--line);border-radius:.5rem;background:white;padding:.35rem .6rem}
+#key {color:var(--muted);font-size:.92rem}
+section[id] {scroll-margin-top:5rem}

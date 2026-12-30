@@ -18,7 +18,7 @@ PAIRS = {
 ARMS = ("native", "measurements")
 
 
-def load(path, assignments=PAIRS):
+def load(path, assignments=PAIRS, models=MODELS):
     with path.open(encoding="utf-8", newline="") as source:
         rows = list(csv.DictReader(source))
     keys = sorted(r["slot"] for r in rows)
@@ -40,7 +40,7 @@ def load(path, assignments=PAIRS):
                     r["tier"],
                     r["task"],
                     r["arm"],
-                ) != (host, MODELS[host][0], "1", tier, task, arm):
+                ) != (host, models[host][0], "1", tier, task, arm):
                     raise ValueError(f"Assignment mismatch in {slot}")
                 validate(r)
     return records
@@ -111,13 +111,13 @@ def call_note(r):
     return "Use unconfirmed" if int(r["linked_calls"]) else "No linked result"
 
 
-def table(rows, tier, task_name, pairs, usage=call_note):
+def table(rows, tier, task_name, pairs, usage=call_note, models=MODELS):
     yield f'<div class="pair"><h3>Tier {tier} · {task_name}</h3>'
     yield "<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>"
     for host, (native, treatment) in pairs.items():
         if native not in rows:
             continue
-        _, model, machine = MODELS[host]
+        _, model, machine = models[host]
         yield f'<tr><th scope="row">{model}<small>{machine}</small></th>'
         for slot in (native, treatment):
             r = rows[slot]
@@ -139,7 +139,7 @@ def table(rows, tier, task_name, pairs, usage=call_note):
     )
 
 
-def resources(rows):
+def resources(rows, models=MODELS):
     yield '<details class="resources"><summary>Answers, tool calls and token coverage</summary>'
     yield '<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">'
     yield "<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>"
@@ -147,7 +147,7 @@ def resources(rows):
         mode = "Native Pi" if r["arm"] == "native" else "AutoCARP"
         fields = [
             r["tier"],
-            MODELS[r["host"]][1],
+            models[r["host"]][1],
             mode,
             "Yes" if r["artifact_correct"] == "True" else "No",
             str(int(r["tools"])),
@@ -167,7 +167,9 @@ def resources(rows):
     yield "<p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>"
 
 
-def render(page, rows, assignments=PAIRS, campaign="ca26", usage=call_note):
+def render(
+    page, rows, assignments=PAIRS, campaign="ca26", usage=call_note, models=MODELS
+):
     before, tail = page.split("<!-- results -->")
     _, after = tail.split("<!-- /results -->")
     coverage = (
@@ -177,9 +179,9 @@ def render(page, rows, assignments=PAIRS, campaign="ca26", usage=call_note):
     )
     block = [f'<p class="eyebrow">{coverage}</p>', '<div class="pairs">']
     for tier, (_, name, pairs) in assignments.items():
-        block.extend(table(rows, tier, name, pairs, usage))
+        block.extend(table(rows, tier, name, pairs, usage, models))
     block.append("</div>")
-    block.extend(resources(rows))
+    block.extend(resources(rows, models))
     block.append(
         f'<p><a href="../../lab-notes/{campaign}-attempts.csv">Download the attempt records</a></p>'
     )
@@ -192,7 +194,9 @@ def render(page, rows, assignments=PAIRS, campaign="ca26", usage=call_note):
     )
 
 
-def dashboard(page, rows, assignments=PAIRS, title="CA-26", marker="pilot table"):
+def dashboard(
+    page, rows, assignments=PAIRS, title="CA-26", marker="pilot table", models=MODELS
+):
     before, tail = page.split(f"<!-- {marker} -->")
     _, after = tail.split(f"<!-- /{marker} -->")
     lines = [
@@ -201,7 +205,7 @@ def dashboard(page, rows, assignments=PAIRS, title="CA-26", marker="pilot table"
     ]
     for tier, (_, name, pairs) in assignments.items():
         for host, slots in pairs.items():
-            _, model, machine = MODELS[host]
+            _, model, machine = models[host]
             cells = [
                 f'<th scope="row">{model}<small>{machine}</small></th>',
                 f"<td>Tier {tier}<small>{name}</small></td>",

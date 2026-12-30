@@ -103,7 +103,9 @@ function showRoadmap(roadmap) {
 
   document.getElementById("notice").hidden = true;
   document.getElementById("dashboard").hidden = false;
-  if (location.hash === "#latest-results") document.getElementById("latest-results").scrollIntoView();
+  if (["#latest-results", "#tier-2-models", "#tier-3-models"].includes(location.hash)) {
+    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
 }
 
 function showStage(item) {

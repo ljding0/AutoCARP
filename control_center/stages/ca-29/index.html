@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapping and cell populations · AutoCARP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../ca-26/demo.css">
+<link rel="stylesheet" href="viewer.css">
+<script defer src="recordings.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content">
+<div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+<a class="location" href="../../index.html#latest-results">Control center ↗</a>
+</div></header>
+<main class="frame">
+<section class="overview" style="display:block">
+<p class="eyebrow">CA-29 · openCARP v20.0</p>
+<h1>Mapping and cell populations</h1>
+<p class="goal">Compare Muse Glimmer 1.5 and GPT-OSS 120B with and without AutoCARP. Explore the <a href="#mapping">tissue recordings</a> and <a href="#population">single-cell traces</a> behind the questions.</p>
+</section>
+<section id="pilot" class="architecture">
+<p class="eyebrow">Matched development pilot</p>
+<h2>What did the measurement tools contribute?</h2>
+<p>Native Pi and Pi with AutoCARP receive identical recorded outputs, NumPy, 300 seconds and 120 tool calls. Each model gets one attempt per mode on each example. Only a correct answer submitted with an on-time finish passes.</p>
+<!-- results -->
+<p class="eyebrow">Both hosts · 8 of 8 attempts</p>
+<div class="pairs">
+<div class="pair"><h3>Tier 2 · Electrical mapping</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th>
+<td class="pass">Pass<small>233.71 s</small></td>
+<td class="miss">Timeout<small>300.00 s</small></td>
+<td>Calculation</td></tr>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="miss">Timeout<small>300.12 s</small></td>
+<td class="miss">Timeout<small>300.32 s</small></td>
+<td>No downstream use</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>0/2</td><td>1/2 used</td></tr></tfoot></table></div>
+<div class="pair"><h3>Tier 3 · Cell population</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th>
+<td class="pass">Pass<small>151.97 s</small></td>
+<td class="pass">Pass<small>206.22 s</small></td>
+<td>Cross-check</td></tr>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="pass">Pass<small>243.82 s</small></td>
+<td class="pass">Pass<small>284.49 s</small></td>
+<td>No call</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>2/2</td><td>2/2</td><td>1/2 used</td></tr></tfoot></table></div>
+</div>
+<details class="resources"><summary>Answers, tool calls and token coverage</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">000</th><td>2</td><td>Muse Glimmer 1.5</td><td>Native Pi</td><td>Yes</td><td>10</td><td>0</td><td>—</td><td>1,844</td><td>166</td><td>134,268</td></tr>
+<tr><th scope="row">001</th><td>2</td><td>Muse Glimmer 1.5</td><td>AutoCARP</td><td>Yes</td><td>12</td><td>0</td><td>3</td><td>2,821</td><td>155</td><td>88,132</td></tr>
+<tr><th scope="row">002</th><td>3</td><td>Muse Glimmer 1.5</td><td>AutoCARP</td><td>Yes</td><td>9</td><td>0</td><td>1</td><td>2,821</td><td>129</td><td>111,563</td></tr>
+<tr><th scope="row">003</th><td>3</td><td>Muse Glimmer 1.5</td><td>Native Pi</td><td>Yes</td><td>10</td><td>0</td><td>—</td><td>1,844</td><td>165</td><td>121,799</td></tr>
+<tr><th scope="row">004</th><td>2</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>No</td><td>16</td><td>5</td><td>3</td><td>1,573</td><td>64</td><td>Unknown</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>No</td><td>16</td><td>7</td><td>—</td><td>1,194</td><td>50</td><td>Unknown</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>Yes</td><td>8</td><td>2</td><td>—</td><td>1,194</td><td>37</td><td>55,032</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>Yes</td><td>15</td><td>5</td><td>0</td><td>1,573</td><td>37</td><td>147,444</td></tr>
+</tbody></table></div>
+<p>Calls include shell and file operations. Linked counts successful measurement calls tied to the assigned data. Evidence that a value entered the answer is a separate check. Unknown totals reflect incomplete usage.</p></details>
+<p><a href="../../lab-notes/ca29-attempts.csv">Download the attempt records</a></p>
+  <!-- /results -->
+<h3>What happened in the matched runs?</h3>
+<p><strong>Tier 2 · Electrical mapping.</strong> Muse used all three AutoCARP crossing files to calculate a correct answer but timed out before finishing. It passed with native Pi. GPT-OSS timed out in both modes. With AutoCARP it generated three correct measurement files, but its analysis never produced an answer.</p>
+<p><strong>Tier 3 · Cell population.</strong> Muse passed both runs. It used AutoCARP to check its own measurements across nine cells. That run used 10,236 fewer tokens but took 54.25 seconds longer. GPT-OSS also passed both runs. It wrote its own Python script without calling either AutoCARP tool. With the tools available, it took 40.67 seconds longer and used 92,412 more tokens. Each comparison reflects one pair.</p>
+<p>Neither Tier 2 tool-assisted attempt finished on time. The pilot stops here because all four must pass and demonstrate measurement use before a larger study.</p>
+<p>Times cover analysis only. We ran the openCARP examples before distributing the recorded outputs.</p>
+<p>Both the models and examples changed since <a href="../ca-28/index.html">CA-28</a>. Compare modes within each pair. Differences across pilots cannot isolate a model effect.</p>
+<p><a href="../../lab-notes/ca29-pilot.md">Protocol</a> · <a href="../../lab-notes/ca29-results.md">Results and limitations</a></p>
+</section>
+<section id="mapping" class="architecture">
+<p class="eyebrow">Tier 2 · 02_EP_tissue / 06_lats</p>
+<h2>Where does each signal cross the threshold?</h2>
+<p id="map-summary">The same 10 mm sheet shows different coverage at −10 mV. All 2,601 nodes cross in the rising membrane signal. The falling extracellular signal has 309 missing crossings. Point to either map or use the arrow keys to compare the same node.</p>
+<div class="maps"></div>
+<p id="key"><span style="display:inline-block;width:8rem;height:.8rem;background:linear-gradient(to right,#fdd269,#194849)"></span> Early to late (0–22 ms) · Gray marks missing crossings. Times are interpolated between saved frames 1 ms apart.</p>
+<p id="node" aria-live="polite"></p>
+</section>
+<section id="population" class="architecture">
+<p class="eyebrow">Tier 3 · 01_EP_single_cell / 12_parallel_single_cell</p>
+<h2>How does conductance change the voltage trace?</h2>
+<p id="pop-summary">Select a Drouhard–Roberge cell to highlight it in green against the eight others. This fixed conductance sweep adapts the tutorial’s single-cell runner. The amplitude is the peak in the first 60 ms after the stimulus minus the resting sample.</p>
+<div class="choices"></div>
+<svg id="beats" viewBox="0 0 760 300" role="img" aria-label="Transmembrane voltage against time"></svg>
+<p id="detail" aria-live="polite"></p>
+</section>
+</main></body></html>

@@ -784,6 +784,26 @@ globalThis.autocarpRoadmap = {
         "See lab-notes/ca28-results.md and lab-notes/ca28-attempts.csv for all eight outcomes, resource use and measurement checks.",
         "See evaluation/ca28/provenance.json for simulation settings and input hashes. Run control_center/stages/ca-28/results.py --check to verify both tables against the CSV."
       ]
+    },
+    {
+      "id": "CA-29",
+      "title": "Test two fresh openCARP examples with Muse Glimmer and GPT-OSS",
+      "status": "verified",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "All eight attempts audited. Tier 3 tied at 2/2 each. Native Pi passed 1/2 on Tier 2 and AutoCARP passed 0/2. Only Muse on Tier 3 qualified for tool use, correctness and integrity. No expansion.",
+      "depends_on": [
+        "CA-28"
+      ],
+      "acceptance": [
+        "Run two additional examples from the pinned openCARP teaching library and verify the exported recordings independently.",
+        "Freeze the common inputs, independent reference, two model profiles and time limits before measuring either arm.",
+        "Audit the original submissions, scientific decisions, resource use and actual measurement use before considering any expansion."
+      ],
+      "evidence": [
+        "See lab-notes/ca29-pilot.md for the matched design and the limits of this public development check.",
+        "See lab-notes/ca29-results.md and lab-notes/ca29-attempts.csv for all eight outcomes and measurement use.",
+        "See evaluation/ca29/provenance.json and tests/test_ca29_independent.py for source evidence and numerical checks. Verify the Tier 3 table with python3 control_center/stages/ca-29/results.py --check."
+      ]
     }
   ]
 };
