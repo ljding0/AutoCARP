@@ -27,20 +27,20 @@ def _tool(name, model):
     return Tool(name=name, description=description, inputSchema=schema)
 
 
-async def run():
+async def run(requests=REQUESTS, execute=measure):
     root = Path.cwd()
     server = Server("autocarp")
 
     @server.list_tools()
     async def list_tools():
-        return [_tool(name, model) for name, model in REQUESTS.items()]
+        return [_tool(name, model) for name, model in requests.items()]
 
     # Validate once in the core so CLI and MCP return the same bounded diagnostics.
     @server.call_tool(validate_input=False)
     async def call_tool(name, arguments):
-        if name not in REQUESTS:
+        if name not in requests:
             raise ValueError("Unknown measurement tool")
-        result = measure(root, name, arguments)
+        result = execute(root, name, arguments)
         if not result["ok"]:
             return CallToolResult(
                 isError=True,

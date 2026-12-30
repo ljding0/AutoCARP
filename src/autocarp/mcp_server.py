@@ -956,10 +956,16 @@ def cli(argv: list[str] | None = None) -> None:
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--recording-only", action="store_true",
                         help="Expose only CSV and Vm IGB batch measurements under the current directory")
+    modes.add_argument("--pacing-only", action="store_true", help="Expose only single-cell bench pacing")
     modes.add_argument("--measurements", action="store_true",
                        help="Expose scalar field crossings and grouped beat measurements only")
     args = parser.parse_args(argv)
-    if args.measurements:
+    if args.pacing_only:
+        import asyncio
+        from autocarp.measurement_mcp import run
+        from autocarp.pacing import Pacing, pace
+        asyncio.run(run({"pace": Pacing}, lambda root, name, args: pace(root, args)))
+    elif args.measurements:
         import asyncio
         from autocarp.measurement_mcp import run
         asyncio.run(run())
