@@ -10,6 +10,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 | [CA-34 guardrails](ca34-guardrails.md) | Fresh example selection and independent review |
 | [Manuscript outline](manuscript-outline.md) | Historical evidence and prospective questions |
 | [Methods and limitations](methods-limitations.md) | Initial manuscript draft with historical and prospective stages separated |
+| [CA-32 Mac-only results](ca32-results.md) | [Attempts](ca32-attempts.csv) · [Execution](ca32-execution.csv) · [Attribution](ca32-attribution.csv) |
 | [CA-32 prospective pilot](ca32-pilot.md) | Eight assignments and four required treatment qualifications |
 | [CA-31 results](ca31-results.md) | [Attempts](ca31-attempts.csv) · [Execution](ca31-execution.csv) · [Attribution](ca31-attribution.csv) |
 | [CA-31 combined pacing pilot](ca31-pilot.md) | Eight planned attempts with separate simulation, measurement and acceptance findings |
