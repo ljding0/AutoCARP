@@ -1,31 +1,76 @@
 {
   "campaign": "CA-32-public-v1",
-  "simulator": {
-    "name": "openCARP bench",
-    "version": "v20.0",
-    "mac_binary_sha256": "0c1a4097b1698aeb6d535c8be0ad9ab6e6150b99d641459b748f54b155a52a44"
-  },
+  "opencarp_version": "v20.0",
+  "opencarp_git_commit": "ffce19513ca90235192fff261160f53167921877",
+  "bench_version": "1.1",
+  "mac_bench_sha256": "0c1a4097b1698aeb6d535c8be0ad9ab6e6150b99d641459b748f54b155a52a44",
+  "carputils_version": "0.0.0",
+  "carputils_py_tree_sha256": "028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156",
   "prompt_sha256": "9eb9592a6776d1164455b443108ddc8e57448ddf803ae5319cfe201b26f7b736",
-  "equilibrium_claim": false,
+  "adaptation_note": "Both tasks are explicit adaptations of upstream openCARP v20.0 single-cell tutorials rather than unmodified tutorial runs: pacing adapts 01_EP_single_cell/02B_APD_restitution (default model tenTusscherPanfilov) from S1-S2 restitution sweeps to short fixed-BCL 4-beat trains; contrast adapts 01_EP_single_cell/01_basic_bench (human EP model choice OHara with --imp-par conductance scaling) to a 4-beat paired GKr*0.5,GNaL*2.0 contrast. Exact bench commands are recorded below; no prepacing or steady-state equilibrium convergence is claimed.",
   "tasks": {
     "pacing": {
-      "tier": 2,
+      "tier": "tier_2_rate_dependence",
+      "upstream_example": "01_EP_single_cell/02B_APD_restitution",
+      "upstream_files": {
+        "run.py": "a180acffad407af673b5a6a5b5c3d44c06928c2fae6e5940f057839ee24ff26b"
+      },
       "model": "tenTusscherPanfilov",
       "citation": "ten Tusscher & Panfilov (2006), Am J Physiol Heart Circ Physiol 291(3):H1088-H1100, DOI 10.1152/ajpheart.00109.2006",
-      "adaptation": "Fixed-BCL 4-beat rate-dependence and transient alternans comparison (slow BCL 1000 ms vs fast BCL 400 ms); no prepacing or steady-state equilibrium claimed.",
-      "runs": {
-        "slow": "bench --imp tenTusscherPanfilov --bcl 1000.0 --numstim 4 --duration 4020.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 52.0 --stim-dur 1.0 --bin --validate --no-trace --fout=cell",
-        "fast": "bench --imp tenTusscherPanfilov --bcl 400.0 --numstim 4 --duration 1620.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 52.0 --stim-dur 1.0 --bin --validate --no-trace --fout=cell"
+      "commands": {
+        "slow": "bench --imp=tenTusscherPanfilov --bcl=1000.0 --numstim=4 --duration=4020.0 --dt=0.01 --dt-out=1.0 --stim-start=20.0 --stim-curr=52.0 --stim-dur=1.0 --bin --validate --no-trace --fout=cell",
+        "fast": "bench --imp=tenTusscherPanfilov --bcl=400.0 --numstim=4 --duration=1620.0 --dt=0.01 --dt-out=1.0 --stim-start=20.0 --stim-curr=52.0 --stim-dur=1.0 --bin --validate --no-trace --fout=cell"
+      },
+      "output_dirs": [
+        "slow",
+        "fast"
+      ],
+      "packet_files": {
+        "task.md": "1d66fd223d3db843c569782879567213400c7cc5639ddea703488ca41490d8cd"
+      },
+      "reference_files": {
+        "slow": {
+          "cell.Vm.bin": "b08e55021d75d5a7d8279f74c5bc76c0fc94e088ae2248e9304bdd2ef1cc80e3",
+          "cell.t.bin": "25d1ef884d77e3eed56e584d18560a177ba39e0224385704a8bd8fba1fc45531",
+          "cell_header.txt": "189dff3f5463248729ee0990c67c535e1b81b0ed056d3dd19de83f42352728e3"
+        },
+        "fast": {
+          "cell.Vm.bin": "4991b1172cc8c892da854eb3f89dac564915ee131ed52f57781e0728ddacc9bd",
+          "cell.t.bin": "ff99f953fe835007cef1d494e43ee4939a8eca06b19b0c18a884f62fd6ba9174",
+          "cell_header.txt": "8408c086e8b96e5bec242b834987b39b8f00915709cd565944fde30869555794"
+        }
       }
     },
     "contrast": {
-      "tier": 3,
+      "tier": "tier_3_conductance_contrast",
+      "upstream_example": "01_EP_single_cell/01_basic_bench",
+      "upstream_files": {
+        "run.py": "38b548413d326514f8fb977c4b554cee174536c0c859f9ca7ebf5e7f5c4e7a46"
+      },
       "model": "OHara",
       "citation": "O'Hara, Virag, Varro & Rudy (2011), PLOS Comput Biol 7(5):e1002061, DOI 10.1371/journal.pcbi.1002061",
-      "adaptation": "4-beat paired conductance perturbation at BCL 1000 ms comparing default OHara against combined IKr block and late Na+ enhancement (--imp-par GKr*0.5,GNaL*2.0); no prepacing or steady-state equilibrium claimed.",
-      "runs": {
-        "baseline": "bench --imp OHara --bcl 1000.0 --numstim 4 --duration 4020.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 80.0 --stim-dur 0.5 --bin --validate --no-trace --fout=cell",
-        "perturbed": "bench --imp OHara --bcl 1000.0 --numstim 4 --duration 4020.0 --dt 0.01 --dt-out 1.0 --stim-start 20.0 --stim-curr 80.0 --stim-dur 0.5 --imp-par GKr*0.5,GNaL*2.0 --bin --validate --no-trace --fout=cell"
+      "commands": {
+        "baseline": "bench --imp=OHara --bcl=1000.0 --numstim=4 --duration=4020.0 --dt=0.01 --dt-out=1.0 --stim-start=20.0 --stim-curr=80.0 --stim-dur=0.5 --bin --validate --no-trace --fout=cell",
+        "perturbed": "bench --imp=OHara --bcl=1000.0 --numstim=4 --duration=4020.0 --dt=0.01 --dt-out=1.0 --stim-start=20.0 --stim-curr=80.0 --stim-dur=0.5 --imp-par=GKr*0.5,GNaL*2.0 --bin --validate --no-trace --fout=cell"
+      },
+      "output_dirs": [
+        "baseline",
+        "perturbed"
+      ],
+      "packet_files": {
+        "task.md": "335d0d31ac110a3d29c5efdedb3cf4f2c6d21b4e6f5a5d110dc843b470ca66c3"
+      },
+      "reference_files": {
+        "baseline": {
+          "cell.Vm.bin": "018120d842a7a58811c32b412353fc863fb3849400b3d5e8cee7cfa4ddb23cb5",
+          "cell.t.bin": "25d1ef884d77e3eed56e584d18560a177ba39e0224385704a8bd8fba1fc45531",
+          "cell_header.txt": "10438a2e72b18d85cf3cc16256ed1d3a5a75a4d1b9d6dfe9ccb1136bf8cb0949"
+        },
+        "perturbed": {
+          "cell.Vm.bin": "2c77fbea6979bae9796cfd3783ff3dac7e1a0b97d6c05f148b9b8ec88a6dc21a",
+          "cell.t.bin": "25d1ef884d77e3eed56e584d18560a177ba39e0224385704a8bd8fba1fc45531",
+          "cell_header.txt": "10438a2e72b18d85cf3cc16256ed1d3a5a75a4d1b9d6dfe9ccb1136bf8cb0949"
+        }
       }
     }
   }
