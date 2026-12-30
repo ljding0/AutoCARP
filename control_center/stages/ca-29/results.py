@@ -43,6 +43,7 @@ def tier_rows(page, rows, tier, *, pairs_by_tier=PAIRS, number=29, describe=None
         _, model, machine = MODELS[host]
         cells = [f'<th scope="row">{model}<small>{machine}</small></th>']
         passed = []
+        tokens = []
         for slot in slots:
             row = rows[slot]
             passed.append(int(row["accepted"] == "True"))
@@ -52,10 +53,20 @@ def tier_rows(page, rows, tier, *, pairs_by_tier=PAIRS, number=29, describe=None
                 if row["arm"] == "measurements"
                 else ""
             )
+            count = (
+                int(row["total_tokens"]) if row["usage_complete"] == "True" else None
+            )
+            tokens.append(count)
+            cost = f"{count:,} tokens" if count is not None else "Tokens incomplete"
             cells.append(
-                f"<td>{passed[-1]}/1<small>{label} · {float(row['seconds']):.2f} s</small>{note}</td>"
+                f"<td>{passed[-1]}/1<small>{label} · {float(row['seconds']):.2f} s</small><small>{cost}</small>{note}</td>"
             )
         diff = {0: "Tie", 1: "Plugin +1", -1: "Native +1"}[passed[1] - passed[0]]
+        if all(passed) and None not in tokens and tokens[0]:
+            change = (tokens[1] - tokens[0]) / tokens[0]
+            diff += f"<small>{change:+.1%} tokens</small>"
+        else:
+            diff += "<small>No token comparison</small>"
         lines.append("<tr>" + "".join(cells) + f"<td>{diff}</td></tr>")
     native, plugin = (
         sum(rows[slot]["accepted"] == "True" for slot in slots)

@@ -824,6 +824,26 @@ globalThis.autocarpRoadmap = {
         "See lab-notes/ca30-results.md and lab-notes/ca30-attempts.csv for execution checks, timeouts and costs. See lab-notes/ca30-execution.csv for trace verification.",
         "Explore the reference voltage traces at stages/ca-30/index.html and verify both tables with python3 control_center/stages/ca-30/results.py --check."
       ]
+    },
+    {
+      "id": "CA-31",
+      "title": "Run openCARP and measure recovery in one call",
+      "status": "verified",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Both modes passed Tier 2 twice. AutoCARP passed Tier 3 twice and native Pi once. Three of four AutoCARP attempts used pace. One used returned metrics directly and one checked them against independent calculations. Expansion remains blocked.",
+      "depends_on": [
+        "CA-30"
+      ],
+      "acceptance": [
+        "Verify the combined pacing interface against the simulator and independently measure the same voltage traces.",
+        "Freeze two tutorial-based protocols, paired assignments, model profiles and budgets before launching on Ana and Mac.",
+        "Reconcile each attempt with process receipts, scientific results, actual use of returned measurements, elapsed time and token coverage."
+      ],
+      "evidence": [
+        "See lab-notes/ca31-pilot.md for the design and the limits of the comparison.",
+        "See lab-notes/ca31-results.md, lab-notes/ca31-attempts.csv and lab-notes/ca31-execution.csv for all eight attempts and 16 required simulations.",
+        "Explore all 16 reference beats at stages/ca-31/index.html. Rebuild the plots with python3 control_center/stages/ca-31/export.py and verify both tables with python3 control_center/stages/ca-31/results.py --check."
+      ]
     }
   ]
 };

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pacing and beat analysis · AutoCARP</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../ca-26/demo.css">
+<link rel="stylesheet" href="../ca-30/viewer.css">
+<script defer src="signals.js"></script>
+<script defer src="viewer.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="frame bar-content">
+<div class="brand"><span class="brand-mark" aria-hidden="true">A</span> AutoCARP</div>
+<a class="location" href="../../index.html#latest-results">Control center ↗</a>
+</div></header>
+<main class="frame">
+<section class="overview" style="display:block">
+<p class="eyebrow">CA-31 · openCARP v20.0 · bench 1.1</p>
+<h1>How pacing changes recovery</h1>
+<p class="goal">Compare four beats at <a href="#pacing">two pacing rates</a> or with <a href="#contrast">reduced conductance</a>. Each trace comes from a fresh openCARP simulation using the Drouhard–Roberge model.</p>
+</section>
+<section class="architecture" id="pilot">
+<p class="eyebrow">CA-31 · End-to-end pilot</p>
+<h2>Simulation and analysis in one call</h2>
+<p>Both modes have access to bench, Python and NumPy. AutoCARP adds one optional tool, <code>pace</code>, that runs bench and returns measurements for each beat. Agents have 300 seconds and 120 calls to produce two sets of traces and a correct comparison.</p>
+<!-- results -->
+<p class="eyebrow">Both hosts · 8 of 8 attempts</p>
+<div class="pairs">
+<div class="pair"><h3>Tier 2 · Pacing rate</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th>
+<td class="pass">Pass<small>156.49 s</small></td>
+<td class="pass">Pass<small>74.85 s</small></td>
+<td>Used pace</td></tr>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="pass">Pass<small>293.55 s</small></td>
+<td class="pass">Pass<small>190.41 s</small></td>
+<td>No call</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>2/2</td><td>2/2</td><td>1/2 used</td></tr></tfoot></table></div>
+<div class="pair"><h3>Tier 3 · Conductance reduction</h3>
+<table><thead><tr><th>Model</th><th>Native Pi</th><th>AutoCARP</th><th>Tool use</th></tr></thead><tbody>
+<tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th>
+<td class="pass">Pass<small>288.88 s</small></td>
+<td class="pass">Pass<small>119.03 s</small></td>
+<td>Used pace</td></tr>
+<tr><th scope="row">GPT-OSS 120B<small>Mac</small></th>
+<td class="miss">Timeout<small>300.13 s</small></td>
+<td class="pass">Pass<small>134.18 s</small></td>
+<td>Used pace</td></tr>
+</tbody><tfoot><tr><th scope="row">Accepted</th><td>1/2</td><td>2/2</td><td>2/2 used</td></tr></tfoot></table></div>
+</div>
+<details class="resources"><summary>Answers, tool calls and token coverage</summary>
+<div class="scroll" tabindex="0" role="region" aria-label="Resources by attempt">
+<table><thead><tr><th>Slot</th><th>Tier</th><th>Model</th><th>Mode</th><th>File correct</th><th>Calls</th><th>Failed</th><th>Linked</th><th>First input</th><th>First output</th><th>Total tokens</th></tr></thead><tbody>
+<tr><th scope="row">000</th><td>2</td><td>Muse Glimmer 1.5</td><td>Native Pi</td><td>Yes</td><td>8</td><td>0</td><td>—</td><td>1,854</td><td>74</td><td>58,489</td></tr>
+<tr><th scope="row">001</th><td>2</td><td>Muse Glimmer 1.5</td><td>AutoCARP</td><td>Yes</td><td>8</td><td>0</td><td>2</td><td>2,338</td><td>170</td><td>67,286</td></tr>
+<tr><th scope="row">002</th><td>3</td><td>Muse Glimmer 1.5</td><td>AutoCARP</td><td>Yes</td><td>6</td><td>0</td><td>2</td><td>2,338</td><td>143</td><td>44,521</td></tr>
+<tr><th scope="row">003</th><td>3</td><td>Muse Glimmer 1.5</td><td>Native Pi</td><td>Yes</td><td>10</td><td>0</td><td>—</td><td>1,854</td><td>78</td><td>88,601</td></tr>
+<tr><th scope="row">004</th><td>2</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>Yes</td><td>30</td><td>5</td><td>0</td><td>1,395</td><td>37</td><td>167,399</td></tr>
+<tr><th scope="row">005</th><td>2</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>Yes</td><td>23</td><td>4</td><td>—</td><td>1,204</td><td>38</td><td>132,282</td></tr>
+<tr><th scope="row">006</th><td>3</td><td>GPT-OSS 120B</td><td>Native Pi</td><td>No</td><td>30</td><td>15</td><td>—</td><td>1,204</td><td>37</td><td>Unknown</td></tr>
+<tr><th scope="row">007</th><td>3</td><td>GPT-OSS 120B</td><td>AutoCARP</td><td>Yes</td><td>6</td><td>1</td><td>2</td><td>1,395</td><td>33</td><td>31,991</td></tr>
+</tbody></table></div>
+<p>Calls include shell and file operations. Linked counts verified pacing calls. File correctness covers both the raw traces and the answer. A correct file alone does not qualify a timed-out run. Unknown totals reflect incomplete usage.</p></details>
+<p><a href="../../lab-notes/ca31-attempts.csv">Download the attempt records</a></p>
+  <!-- /results -->
+<p>Both models passed Tier 3 with AutoCARP. GPT-OSS used the returned measurements directly and finished in 134 seconds. Its native run timed out after the baseline simulation. Tier 2 tied at two passes per mode. GPT-OSS used bench directly for Tier 2 in both modes.</p>
+<h3>What changed in the tool list?</h3>
+<p>Native Pi sends 2,841 bytes of tool definitions. AutoCARP brings the total to 4,220 bytes, up 137 bytes from CA-30, which left all analysis to the agent.</p>
+<p>On Tier 3, Glimmer used 44,521 tokens with AutoCARP and 88,601 with native Pi. It used the simulator outputs and recalculated the measurements. On Tier 2, both models finished sooner with the plugin available but used more tokens. With one attempt per model and mode, these timings cannot establish a general speedup.</p>
+<p><a href="../../lab-notes/ca31-pilot.md">Protocol</a> · <a href="../../lab-notes/ca31-results.md">Attempt review</a> · <a href="../../lab-notes/ca31-attribution.csv">Tool use (CSV)</a> · <a href="../../lab-notes/ca31-execution.csv">Simulation receipts (CSV)</a></p>
+</section>
+<section id="pacing" class="architecture">
+<p class="eyebrow">Tier 2 · Pacing rate</p>
+<h2>How quickly do the two trains diverge?</h2>
+<p>Slow stimuli arrive every 800 ms and fast stimuli every 350 ms. Switch from beat 4 to beat 1 to see where the two runs started. Each line ends 10 ms before the next scheduled stimulus.</p>
+<div id="pacing-plot"></div>
+</section>
+<section id="contrast" class="architecture">
+<p class="eyebrow">Tier 3 · Conductance reduction</p>
+<h2>Does blocking two currents change recovery?</h2>
+<p>Both cells receive stimuli every 400 ms. The blocked condition retains 70% of sodium conductance and 60% of slow inward conductance. Compare the combined effect across beats.</p>
+<div id="contrast-plot"></div>
+</section>
+<section class="architecture"><h2>Reading the traces</h2>
+<p>Each plot aligns voltage at the stimulus. Dots mark sustained recovery by 80% or 90% of the rise above baseline. APD measures elapsed time from the upward −20 mV crossing to that recovery point. Crossings use linear interpolation between 1 ms samples.</p>
+<p>These independent reference runs adapt the openCARP 02B_APD_restitution example to four stimuli at a fixed rate per train. They show early adaptation. Four beats cannot establish equilibrium. See <code>evaluation/ca31/provenance.json</code> for the commands and source hashes.</p>
+<details class="resources"><summary>Reproduce the fast train</summary>
+<p>Use a clean directory with AutoCARP installed and <code>AUTOCARP_BENCH</code> set to the absolute path of the openCARP v20 bench executable. Configure the library path for the simulator first.</p>
+<pre style="white-space:pre-wrap;overflow-wrap:anywhere">autocarp pace --paced-analysis --options '{"output_dir":"fast","model":"DrouhardRoberge","bcl_ms":350,"numstim":4,"duration_ms":1420,"dt_ms":0.01,"dt_out_ms":1,"stim_start_ms":20,"stim_curr":50,"stim_dur_ms":1}' &gt;summary.json 2&gt;stderr.log</pre>
+<p>Check <code>fast/receipt.json</code> and <code>summary.json</code> for APD90 of 240.912 ms on beat 1 and 220.787 ms on beat 4. The raw traces are <code>fast/cell.t.bin</code> and <code>fast/cell.Vm.bin</code>.</p></details>
+</section></main></body></html>
