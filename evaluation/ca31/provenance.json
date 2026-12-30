@@ -1,0 +1,73 @@
+{
+  "campaign": "CA-31-public-v1",
+  "opencarp_version": "v20.0",
+  "opencarp_git_commit": "ffce19513ca90235192fff261160f53167921877",
+  "bench_version": "1.1",
+  "mac_bench_sha256": "0c1a4097b1698aeb6d535c8be0ad9ab6e6150b99d641459b748f54b155a52a44",
+  "carputils_version": "0.0.0",
+  "carputils_py_tree_sha256": "028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156",
+  "prompt_sha256": "9eb9592a6776d1164455b443108ddc8e57448ddf803ae5319cfe201b26f7b736",
+  "adaptation_note": "Adapted from 01_EP_single_cell/02B_APD_restitution (which runs S1-S2 restitution sweeps) to short fixed-BCL 4-beat DrouhardRoberge trains using direct bench invocations; no steady-state equilibrium convergence is claimed.",
+  "tasks": {
+    "pacing": {
+      "tier": "tier_2_rate_dependence",
+      "upstream_example": "01_EP_single_cell/02B_APD_restitution",
+      "upstream_files": {
+        "run.py": "a180acffad407af673b5a6a5b5c3d44c06928c2fae6e5940f057839ee24ff26b"
+      },
+      "commands": {
+        "slow": "bench --imp=DrouhardRoberge --bcl=800 --numstim=4 --duration=3220 --dt=0.01 --dt-out=1.0 --stim-start=20 --stim-curr=50 --stim-dur=1 --bin --validate --fout=cell --no-trace",
+        "fast": "bench --imp=DrouhardRoberge --bcl=350 --numstim=4 --duration=1420 --dt=0.01 --dt-out=1.0 --stim-start=20 --stim-curr=50 --stim-dur=1 --bin --validate --fout=cell --no-trace"
+      },
+      "output_dirs": [
+        "slow",
+        "fast"
+      ],
+      "packet_files": {
+        "task.md": "50de07e5fcd68bc6c187d6967a629ded0e914ae932f167494360a9113f167bc5"
+      },
+      "reference_files": {
+        "slow": {
+          "cell.Vm.bin": "455f02a73dc76d4642646b6dea4594074be3de6412dfc11c69efb9adc52fafb7",
+          "cell.t.bin": "7eb08a44ea8036ae857fc5a27fc0a3b57233a8b02edc8f6e9a6144a9f61477de",
+          "cell_header.txt": "70a2e7e2dc5e1d5a888eb53f9a9e8a1f34e4fbcf0a7a0a207cc3b4dd4c3803cf"
+        },
+        "fast": {
+          "cell.Vm.bin": "0cd4e6e9bc177be074898e70538c64af46e6796bf2887a71ce75ceb83a856a70",
+          "cell.t.bin": "7ea7e380b23be7c7f9951e1ed945e446a41a4bd95df7a38505227a6a56bf9c72",
+          "cell_header.txt": "a9f60e637e198e09be16099adfa1b1a8146f7bb6d0711a906dd4d0ba81aaaea4"
+        }
+      }
+    },
+    "contrast": {
+      "tier": "tier_3_rapid_conductance_contrast",
+      "upstream_example": "01_EP_single_cell/02B_APD_restitution",
+      "upstream_files": {
+        "run.py": "a180acffad407af673b5a6a5b5c3d44c06928c2fae6e5940f057839ee24ff26b"
+      },
+      "commands": {
+        "baseline": "bench --imp=DrouhardRoberge --bcl=400 --numstim=4 --duration=1620 --dt=0.01 --dt-out=1.0 --stim-start=20 --stim-curr=50 --stim-dur=1 --imp-par=GNa*1.0,Gsi*1.0 --bin --validate --fout=cell --no-trace",
+        "blocked": "bench --imp=DrouhardRoberge --bcl=400 --numstim=4 --duration=1620 --dt=0.01 --dt-out=1.0 --stim-start=20 --stim-curr=50 --stim-dur=1 --imp-par=GNa*0.7,Gsi*0.6 --bin --validate --fout=cell --no-trace"
+      },
+      "output_dirs": [
+        "baseline",
+        "blocked"
+      ],
+      "packet_files": {
+        "task.md": "ce83fc782305507f5738f74cc9b44fd1ac969ede170b32fbabe0b3692f31af2d"
+      },
+      "reference_files": {
+        "baseline": {
+          "cell.Vm.bin": "01e824729b0d9e0ae35443bcc58c041ded07700a930f80a44929deddc42ada49",
+          "cell.t.bin": "ff99f953fe835007cef1d494e43ee4939a8eca06b19b0c18a884f62fd6ba9174",
+          "cell_header.txt": "f65cfebc675ed59c8caa03b7c957a2bd590d6f1c9120f0e62e8720519b72eabd"
+        },
+        "blocked": {
+          "cell.Vm.bin": "0e19dc1044def31a50c1ddabe6f93a01c84ee67bf919b168151b2309d47a4a1b",
+          "cell.t.bin": "ff99f953fe835007cef1d494e43ee4939a8eca06b19b0c18a884f62fd6ba9174",
+          "cell_header.txt": "f65cfebc675ed59c8caa03b7c957a2bd590d6f1c9120f0e62e8720519b72eabd"
+        }
+      }
+    }
+  }
+}

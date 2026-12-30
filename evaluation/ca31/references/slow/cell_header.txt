@@ -1,0 +1,10 @@
+0  # is bigendian
+                     cell.Vm.bin       Real  8       3221
+                   cell.Iion.bin       Real  8       3221
+                      cell.t.bin       Real  8       3221
+    cell_DrouhardRoberge.Cai.bin GlobalData_t  8       3221
+      cell_DrouhardRoberge.X.bin   Gatetype  4       3221
+      cell_DrouhardRoberge.d.bin   Gatetype  4       3221
+      cell_DrouhardRoberge.f.bin   Gatetype  4       3221
+      cell_DrouhardRoberge.h.bin   Gatetype  4       3221
+      cell_DrouhardRoberge.m.bin   Gatetype  4       3221
