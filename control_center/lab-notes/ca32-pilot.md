@@ -15,7 +15,27 @@ Send this exact [common prompt](ca31-pilot.md#common-prompt) without a trailing 
 
 > Read task.md. Run the requested simulations with the available openCARP bench installation and analyze the resulting traces. Python 3.12 and NumPy are available. Write answer.json in the workspace root and retain the required raw outputs. Keep the supplied files unchanged. Do not install packages or access the network. Use the available tools as appropriate.
 
-**Release pending.** Before launch, bind the schedule digest, task inputs, reference calculations, grading tolerances, simulator binaries, source, candidate, wheel, tool schema and five revision details to the manager’s frozen records. Task IDs alone do not specify numerical protocols. Record each host’s preflight and explicit release separately. Hold outcome inspection until terminal handoff.
+## Candidate and scope
+
+| Build record | Value |
+|---|---|
+| Plugin revision | `93320bd3297148fad6341bc59ed93948b2547ed2` |
+| Distribution | `autocarp-0.1.0-py3-none-any.whl` |
+| Wheel SHA-256 | `436f0730d96bb24c97da2d4e34cd3e0f833ebe03997fce90029b75d659fae323` |
+| Build epoch | `1798648083` |
+
+Both treatment tasks use `autocarp-mcp --paced-analysis` with a single optional `pace` tool. The candidate supports DrouhardRoberge, Courtemanche, tenTusscherPanfilov and OHara with model-specific conductance scaling. Direct native bench remains available for unsupported protocols. Record direct fallback separately from helper contribution.
+
+Only two ionic models enter the matched pilot. Each train starts from scratch and spans four beats. These short runs assess adaptation without establishing steady state.
+
+| Tier | Ionic model | Required trains |
+|---|---|---|
+| 2 · pacing | tenTusscherPanfilov | Slow and fast cycle lengths of 1,000 and 400 ms, lasting 4,020 and 1,620 ms respectively |
+| 3 · contrast | OHara | Baseline and perturbed trains at a 1,000 ms cycle length for 4,020 ms each. The perturbation scales GKr by 0.5 and GNaL by 2.0. |
+
+**Offline evidence.** The manager reported independent reference checks of 12 raw files and 16 beats. Separate offline tests covered intent-based tool selection, restitution and voltage-clamp curve analysis, and validation of CSV, JSON and PNG exports. These checks contribute no agent attempts or adoption evidence. Fixed tool selection in the pilot cannot evaluate intent routing.
+
+**Release pending.** Bind the final provenance, schedule digest, task inputs, reference calculations, grading tolerances, simulator binaries and tool schema to the frozen plan before launch. Record each host’s preflight and explicit release separately. Hold outcome inspection until terminal handoff.
 
 ## Acceptance and contribution
 
