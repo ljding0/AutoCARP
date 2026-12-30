@@ -6,6 +6,9 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-33 reporting plan](ca33-reporting.md) | Conditional matched replication |
+| [CA-34 guardrails](ca34-guardrails.md) | Fresh example selection and independent review |
+| [Manuscript outline](manuscript-outline.md) | Historical evidence and prospective questions |
 | [CA-32 prospective pilot](ca32-pilot.md) | Eight assignments and four required treatment qualifications |
 | [CA-31 results](ca31-results.md) | [Attempts](ca31-attempts.csv) · [Execution](ca31-execution.csv) · [Attribution](ca31-attribution.csv) |
 | [CA-31 combined pacing pilot](ca31-pilot.md) | Eight planned attempts with separate simulation, measurement and acceptance findings |
