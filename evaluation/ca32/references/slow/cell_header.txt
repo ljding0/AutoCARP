@@ -1,0 +1,26 @@
+0  # is bigendian
+                     cell.Vm.bin       Real  8       4021
+                   cell.Iion.bin       Real  8       4021
+                      cell.t.bin       Real  8       4021
+cell_tenTusscherPanfilov.CaSR.bin GlobalData_t  8       4021
+cell_tenTusscherPanfilov.CaSS.bin GlobalData_t  8       4021
+cell_tenTusscherPanfilov.Cai.bin GlobalData_t  8       4021
+  cell_tenTusscherPanfilov.D.bin   Gatetype  4       4021
+  cell_tenTusscherPanfilov.F.bin   Gatetype  4       4021
+ cell_tenTusscherPanfilov.F2.bin   Gatetype  4       4021
+cell_tenTusscherPanfilov.FCaSS.bin   Gatetype  4       4021
+cell_tenTusscherPanfilov.GCaL.bin GlobalData_t  8       4021
+cell_tenTusscherPanfilov.GKr.bin GlobalData_t  8       4021
+cell_tenTusscherPanfilov.GKs.bin GlobalData_t  8       4021
+cell_tenTusscherPanfilov.Gto.bin GlobalData_t  8       4021
+  cell_tenTusscherPanfilov.H.bin   Gatetype  4       4021
+  cell_tenTusscherPanfilov.J.bin   Gatetype  4       4021
+ cell_tenTusscherPanfilov.Ki.bin GlobalData_t  8       4021
+  cell_tenTusscherPanfilov.M.bin   Gatetype  4       4021
+cell_tenTusscherPanfilov.Nai.bin GlobalData_t  8       4021
+  cell_tenTusscherPanfilov.R.bin   Gatetype  4       4021
+ cell_tenTusscherPanfilov.R_.bin GlobalData_t  8       4021
+  cell_tenTusscherPanfilov.S.bin   Gatetype  4       4021
+cell_tenTusscherPanfilov.Xr1.bin   Gatetype  4       4021
+cell_tenTusscherPanfilov.Xr2.bin   Gatetype  4       4021
+ cell_tenTusscherPanfilov.Xs.bin   Gatetype  4       4021
