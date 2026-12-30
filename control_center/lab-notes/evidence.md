@@ -1,10 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-30 · 29 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-30 · 30 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
 
 ## CA-30 end-to-end bench pilot
+
+[Terminal report](ca30-results.md) · Only 002 and 007 qualified. Expansion blocked. [Execution evidence](ca30-execution.csv) separates parameter checks from trace agreement.
 
 [Prospective protocol](ca30-pilot.md) · Four matched pairs. Both arms must run bench and retain verifiable raw outputs. Execution evidence remains separate from the attempt table.
 
