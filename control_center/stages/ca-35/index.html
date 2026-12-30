@@ -1,6 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pacing tool discovery · AutoCARP</title><link rel="stylesheet" href="../../styles.css"></head>
-<body><main class="frame"><section class="architecture">
+<body><main class="frame"><section class="architecture studyplan">
+<!-- ca35 results -->
+<p class="eyebrow">CA-35 · Mac only · 6 of 12 attempts · Development pilot</p>
+<h2>Does clearer wording change tool use?</h2>
+<p>All modes offer pace and direct bench access. The revised description names the raw files and shows how to specify conductances. Guided adds a startup hint. Each reported model tried each mode once per task.</p>
+<p><strong>Current passed 1/2 · Revised passed 2/2 · Guided passed 1/2</strong></p>
+<h3 id="ca35-tier2">Tier 2 · Pacing</h3>
+<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B</th><td>Current</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>88.45</td><td>23,409</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>98.26</td><td>33,657</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>130.47</td><td>38,156</td></tr>
+</tbody></table></div>
+<h3 id="ca35-tier3">Tier 3 · Conductance</h3>
+<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B</th><td>Current</td><td>bench</td><td>5</td><td>Yes</td><td>Mismatch</td><td>129.89</td><td>61,163</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>86.26</td><td>23,589</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Timeout</td><td>300.39</td><td>Incomplete</td></tr>
+</tbody></table></div>
+<p>First route includes failed simulation requests. Calls count all pace attempts. Use requires evidence that an output contributed to the submitted answer. Tokens cover the whole attempt when available.</p>
+<!-- /ca35 results -->
+<p><a href="../../index.html#latest-results">Control Center</a> · <a href="../../lab-notes/ca35-pilot.md">Protocol</a> · <a href="../../lab-notes/ca35-results.md">Report</a> · <a href="../../lab-notes/ca35-execution.csv">Simulation records</a> · <a href="../../lab-notes/ca35-attribution.csv">Attribution</a></p></section>
+<section class="architecture">
 <a href="../ca-32/index.html#pilot">CA-32 pilot results</a>
 <p class="eyebrow">CA-35 · Offline candidate</p><h1>Will agents recognize a supported simulation?</h1>
 <p>In CA-32, both models saw pace alongside the four base tools. Three of four AutoCARP attempts explored bench directly and never called pace. The other attempt used two pace calls and passed. These observations cannot establish why the models chose a route.</p>
@@ -10,6 +31,8 @@
 <p>Set AUTOCARP_BENCH to the absolute path of the openCARP v20 bench executable with its libraries configured. Run in a fresh directory.</p>
 <pre style="white-space:pre-wrap;overflow-wrap:anywhere">autocarp pace --paced-analysis --options '{"output_dir":"perturbed","model":"OHara","bcl_ms":1000,"numstim":4,"duration_ms":4020,"dt_ms":0.01,"dt_out_ms":1,"stim_start_ms":20,"stim_curr":80,"stim_dur_ms":0.5,"scales":{"GKr":0.5,"GNaL":2.0}}'</pre>
 <p>Inspect perturbed/receipt.json and the original cell.t.bin and cell.Vm.bin. Beat four APD90 was 414.753 ms. All twelve reference files and sixteen reconstructed beats across four CA-32 protocols matched. A scripted Pi call separately matched CLI binary outputs. This tests compatibility only.</p>
-<h2>Proposed adoption check</h2>
-<p>Before running, register a small paired test comparing the archived description with the candidate. Keep prompts, tool order, models, host, simulator, time limits and grading fixed. Counterbalance order on fresh matched protocols. Leave direct bench available. Record first execution route, helper outputs used in submitted calculations, acceptance, timeouts, elapsed time and complete token coverage. Include a task outside the supported range to check fallback. Keep these findings separate from CA-32 and predefine a new gate before any expansion.</p>
+<h2>What this pilot tests</h2>
+<p>The two CA-32 tasks were reused with unchanged prompts, budgets, reference traces and graders. Each condition retained direct bench access. The guided condition appended this guidance at startup.</p>
+<blockquote>AutoCARP pace runs openCARP bench and returns raw files and beat measurements. Use it when its inputs and analysis fit the requested protocol. Direct bench and Python remain available.</blockquote>
+<p>These trials measure adoption on familiar tasks. They cannot establish performance on unseen tasks or authorize a full rerun.</p>
 </section></main></body></html>

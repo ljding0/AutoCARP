@@ -904,18 +904,20 @@ globalThis.autocarpRoadmap = {
     {
       "id": "CA-35",
       "title": "Clarify pacing tool discovery",
-      "status": "verified",
+      "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Offline description check complete. Voluntary adoption remains untested for this candidate. CA-32 outcomes and the CA-33 block stand.",
+      "summary": "Mac complete. GPT-OSS used pace in all six attempts. Revised passed both tasks. Ana requires interactive SSH authentication for the six Glimmer attempts. CA-33 remains blocked.",
       "depends_on": [
         "CA-32"
       ],
       "acceptance": [
         "Check that Pi receives the same five tools with only the pace description changed.",
-        "Match CLI and MCP traces and independently check the four pacing protocols."
+        "Match CLI and MCP traces and independently check the four pacing protocols.",
+        "Compare voluntary and guided use, correctness, time and token coverage across the twelve assigned attempts."
       ],
       "evidence": [
-        "See stages/ca-35/index.html. Pi 1.9.0 exposed 4,520 compact bytes. All 12 reference files and 16 independently reconstructed beats matched."
+        "See stages/ca-35/index.html. Pi 1.9.0 exposed 4,520 compact bytes. All 12 reference files and 16 independently reconstructed beats matched.",
+        "See lab-notes/ca35-results.md and lab-notes/ca35-attempts.csv for Mac results. All 12 required simulations verified. Five of six attempts had complete token counts."
       ]
     }
   ]

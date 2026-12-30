@@ -33,7 +33,31 @@
         </div>
       </section>
 
-      <section class="architecture studyplan" id="latest-results" aria-labelledby="latest-heading">
+      <section class="architecture studyplan" id="latest-results" aria-label="CA-35 pacing adoption">
+        <!-- ca35 results -->
+<p class="eyebrow">CA-35 · Mac only · 6 of 12 attempts · Development pilot</p>
+<h2>Does clearer wording change tool use?</h2>
+<p>All modes offer pace and direct bench access. The revised description names the raw files and shows how to specify conductances. Guided adds a startup hint. Each reported model tried each mode once per task.</p>
+<p><strong>Current passed 1/2 · Revised passed 2/2 · Guided passed 1/2</strong></p>
+<h3 id="ca35-tier2">Tier 2 · Pacing</h3>
+<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B</th><td>Current</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>88.45</td><td>23,409</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>98.26</td><td>33,657</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>130.47</td><td>38,156</td></tr>
+</tbody></table></div>
+<h3 id="ca35-tier3">Tier 3 · Conductance</h3>
+<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B</th><td>Current</td><td>bench</td><td>5</td><td>Yes</td><td>Mismatch</td><td>129.89</td><td>61,163</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>86.26</td><td>23,589</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Timeout</td><td>300.39</td><td>Incomplete</td></tr>
+</tbody></table></div>
+<p>First route includes failed simulation requests. Calls count all pace attempts. Use requires evidence that an output contributed to the submitted answer. Tokens cover the whole attempt when available.</p>
+<!-- /ca35 results -->
+        <p id="adoption-summary">GPT-OSS used pace in every Mac answer. It chose pace first in five of six attempts. With the revised description it passed both tasks. On Tier 2 the current description was faster and used 10,248 fewer tokens. On Tier 3 the current answer reversed the sign of the APD90 change. The guided attempt timed out.</p>
+        <p>Ana is pending. One attempt per condition cannot establish a reliable improvement. The CA-32 decision to hold the full rerun stands.</p>
+        <p><a class="stage-link" href="stages/ca-35/index.html">Tool changes and evidence</a> · <a href="lab-notes/ca35-results.md">Analysis</a> · <a href="lab-notes/ca35-attempts.csv">Attempts CSV</a> · <a href="#ca32-results">CA-32 native comparison</a></p>
+      </section>
+      <section class="architecture studyplan" id="ca32-results" aria-labelledby="latest-heading">
         <p class="eyebrow">CA-32 · Ana and Mac · 8 of 8 attempts complete</p>
         <h2 id="latest-heading">Pacing across ventricular models</h2>
         <p>Each attempt requires two fresh single-cell simulations and a comparison within 300 seconds. Tier 2 tests the response to a faster pacing rate. Tier 3 changes two conductances together.</p>
@@ -143,7 +167,7 @@
       </section>
 
       <section class="architecture studyplan" id="evaluation" aria-labelledby="benchmark-heading">
-        <p class="eyebrow">CA-19 to CA-32 · 30 Dec 2026</p>
+        <p class="eyebrow">CA-19 to CA-35 · 30 Dec 2026</p>
         <p><a class="stage-link" href="stages/ca-21/index.html">CA-21 · See the rerun by model</a> · <a class="stage-link" href="stages/ca-22/index.html">CA-22 · Inspect the two-probe demo</a> · <a class="stage-link" href="stages/ca-23/index.html#public-results">CA-23 · See all 20 attempts by model</a> · <a class="stage-link" href="stages/ca-24/index.html">CA-24 · Task difficulty and pilot</a></p>
         <p><strong><a href="stages/ca-27/index.html">CA-27 · Regional coverage</a></strong> — Inspect the five-node and six-node examples. All 36 station summaries matched offline. A live performance gain remains untested.</p>
         <p><strong><a href="stages/ca-25/index.html">CA-25 · Recording-only pilot</a></strong> — In Tier 2, native Pi passed 1/2 and both plugin modes passed 2/2. All three passed 1/2 in Tier 3. Neither model called the lightweight tool.</p>
