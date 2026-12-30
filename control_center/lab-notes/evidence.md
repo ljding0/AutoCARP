@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-30 · 30 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-31 · 30 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-31 combined pacing pilot
+
+[Prospective protocol](ca31-pilot.md) · New pacing and contrast protocols. Track use of simulator outputs separately from use of returned voltage measurements.
 
 ## CA-30 end-to-end bench pilot
 

@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-31 combined pacing pilot](ca31-pilot.md) | Eight planned attempts with separate simulation, measurement and acceptance findings |
 | [CA-30 results](ca30-results.md) | [Eight attempts](ca30-attempts.csv) and [twelve required simulations](ca30-execution.csv) |
 | [CA-30 bench pilot](ca30-pilot.md) | Eight planned attempts with independent execution and raw-output checks in both arms |
 | [CA-29 terminal report](ca29-results.md) | [Eight sealed attempts](ca29-attempts.csv) · Only 002 qualified |
