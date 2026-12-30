@@ -6,7 +6,7 @@
 
 ## CA-32 development pilot
 
-[Mac-only report](ca32-results.md) · 004 qualified and 007 failed. Expansion blocked. Ana had not started at this cutoff.
+[Combined report](ca32-results.md) · All eight attempts sealed. Only 004 qualified. Slot 002 timed out with a correct answer file. Expansion blocked.
 
 [Prospective protocol](ca32-pilot.md) · Four matched pairs. Expansion requires all four treatments to qualify.
 
