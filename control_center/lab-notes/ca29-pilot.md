@@ -1,6 +1,6 @@
 # CA-29 · Independent paired tutorial pilot
 
-**Prospective protocol · Packet and release details pending** · [Evidence index](evidence.md)
+**CA-29-public-v1 · Prospective protocol · Freeze pending** · [Evidence index](evidence.md)
 
 Can each agent answer a new openCARP tutorial question within budget and demonstrate how a measurement contributed to the answer? CA-29 is a standalone public development check. [CA-28 remains blocked](ca28-results.md) because slot 004 timed out. No CA-29 outcome replaces an earlier observation or changes that decision.
 
@@ -16,12 +16,19 @@ Both models and examples change from CA-28. Report CA-29 separately without cros
 
 Within each pair give both arms identical tutorial files, prompt, scientific criteria, model profile, host and limits. The prompt must allow direct analysis without requiring a plugin call. Use fresh native Pi runs for the baseline. Keep the baseline and measurement configuration fixed throughout.
 
-| Model and host | Tier 2 order | Tier 3 order |
+| Model and host | Tier 2 · `mapping` | Tier 3 · `population` |
 |---|---|---|
 | Muse Glimmer 1.5 on Ana | 000 native → 001 measurements | 002 measurements → 003 native |
 | GPT-OSS 120B on Mac (listing pending) | 004 measurements → 005 native | 006 native → 007 measurements |
 
 One serial lane per host gives four matched pairs and eight planned attempts. Each model has one trial per arm per task. Keep the CA-28 limits of 300 seconds, 120 tool calls and eight identical calls without artifact progress. Both arms use Pi 1.9.0 with read, write, edit and bash. Only the measurements arm adds `field_crossings` and `beat_measurements` through MCP. Neither arm has AutoCARP skills or the CLI on PATH.
+
+Both task IDs are provisional pending successful smoke checks. The following profiles match the published CA-23 plan. Confirm both against the frozen CA-29 plan before release.
+
+| Planned profile | SHA-256 |
+|---|---|
+| `glimmer-local/glimmer-1.5-30b` | `a74e29f063df13e3897c478ce059eca4b04affe9b44f398c976668ff351c9cf5` |
+| `gptoss-local/gpt-oss-120b-mxfp4` | `bf645302b53ec0e1e8dc73a9a47f55813a957e1cbe2a3b64bf05ba5d687af144` |
 
 Confirm the GPT-OSS 120B listing before Mac release. If unavailable, report the unstarted slots separately and leave the four-treatment requirement unmet. No substitution is planned.
 
