@@ -62,3 +62,54 @@ class PacedAnalysisViewerTests(unittest.TestCase):
         page = run_path(str(history / "history.py"))["render"]()
         self.assertEqual(page, (history / "index.html").read_text())
         self.assertEqual(page.count('<th scope="row">'), 70)
+
+    def test_terminal_evidence(self):
+        import csv
+
+        def read(name):
+            with (CENTER / f"lab-notes/ca32-{name}.csv").open(newline="") as f:
+                return list(csv.DictReader(f))
+
+        attempts = read("attempts")
+        executions = read("execution")
+        uses = read("attribution")
+        self.assertEqual([a["slot"] for a in attempts], [f"{i:03}" for i in range(8)])
+        self.assertEqual(len(executions), 16)
+        self.assertEqual([int(a["slot"]) for a in uses], [1, 2, 4, 7])
+        for a in attempts:
+            slot = a["slot"]
+            jobs = [e for e in executions if e["slot"] == slot]
+            names = {"slow", "fast"} if a["tier"] == "2" else {"baseline", "perturbed"}
+            self.assertEqual({e["simulation"] for e in jobs}, names)
+            for e in jobs:
+                self.assertEqual((a["task"], a["arm"]), (e["task"], e["arm"]))
+                if a["accepted"] == "True":
+                    self.assertEqual(e["execution_verified"], "True")
+                if e["execution_verified"] == "True":
+                    for key in (
+                        "process_ok",
+                        "parameters_match",
+                        "hashes_match",
+                        "raw_verified",
+                    ):
+                        self.assertEqual(e[key], "True")
+                    self.assertEqual(e["endian"], "0")
+            if a["usage_complete"] == "True":
+                self.assertEqual(
+                    int(a["total_tokens"]),
+                    int(a["input_tokens"]) + int(a["output_tokens"]),
+                )
+            else:
+                self.assertEqual(a["total_tokens"], "")
+            if a["arm"] == "measurements":
+                (use,) = (u for u in uses if u["slot"] == slot)
+                for key in ("accepted", "decision", "linked_calls"):
+                    self.assertEqual(a[key], use[key])
+                if a["decision"] == "qualified":
+                    self.assertTrue(
+                        all(
+                            a[k] == "True"
+                            for k in ("accepted", "integrity", "substantive_use")
+                        )
+                    )
+                    self.assertGreater(int(a["linked_calls"]), 0)

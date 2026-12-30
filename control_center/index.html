@@ -34,17 +34,20 @@
       </section>
 
       <section class="architecture studyplan" id="latest-results" aria-labelledby="latest-heading">
-        <p class="eyebrow">CA-32 · Mac only · 4 of 8 attempts</p>
+        <p class="eyebrow">CA-32 · Ana and Mac · 8 of 8 attempts complete</p>
         <h2 id="latest-heading">Pacing across ventricular models</h2>
         <p>Each attempt requires two fresh single-cell simulations and a comparison within 300 seconds. Tier 2 tests the response to a faster pacing rate. Tier 3 changes two conductances together.</p>
         <!-- ventricular pairs -->
         <table aria-label="CA-32 paired outcomes and elapsed seconds">
         <thead><tr><th>Model</th><th>Task</th><th>Native Pi</th><th>AutoCARP</th></tr></thead><tbody>
+        <tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th><td>Tier 2<small>Ventricular pacing</small></td><td><strong class="passed">Pass</strong><small>127.07 s</small></td><td><strong class="failed">Timeout</strong><small>300.00 s</small></td></tr>
         <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>Tier 2<small>Ventricular pacing</small></td><td><strong class="failed">Timeout</strong><small>300.14 s</small></td><td><strong class="passed">Pass</strong><small>76.01 s</small></td></tr>
+        <tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th><td>Tier 3<small>Ventricular conductance</small></td><td><strong class="failed">Timeout</strong><small>300.00 s</small></td><td><strong class="failed">Timeout</strong><small>300.00 s</small></td></tr>
         <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>Tier 3<small>Ventricular conductance</small></td><td><strong class="failed">Timeout</strong><small>300.17 s</small></td><td><strong class="failed">Timeout</strong><small>300.38 s</small></td></tr>
         </tbody></table>
         <!-- /ventricular pairs -->
-        <p>GPT-OSS used both AutoCARP simulations to answer Tier 2 in 76 seconds. Both Tier 3 attempts timed out. Three incomplete token records prevent a paired cost comparison. Ana is pending, and the full rerun is blocked.</p>
+        <p><strong>Tier 2 tied at 1/2 per mode.</strong> Native Pi passed on Ana and AutoCARP passed on Mac. <strong>Tier 3 tied at 0/2 per mode.</strong> Glimmer saved a correct conductance answer with AutoCARP available, then timed out.</p>
+        <p>Glimmer used 102,908 tokens in native mode and 124,923 with AutoCARP available across both tasks. It never called <code>pace</code>. Three Mac totals are incomplete. Only one of four AutoCARP attempts passed with verified tool use, so the full rerun remains blocked.</p>
         <p><a class="stage-link" href="stages/ca-33/index.html">Last full benchmark · CA-21 · All models and tasks</a> · <a href="lab-notes/manuscript-outline.md">Paper outline</a> · <a href="lab-notes/methods-limitations.md">Methods and limitations</a></p>
         <p><a class="stage-link" href="stages/ca-32/index.html#pilot">Execution and overhead</a> · <a class="stage-link" href="#tier-2-models">Tier 2 table</a> · <a class="stage-link" href="#tier-3-models">Tier 3 table</a> · <a class="stage-link" href="stages/ca-32/index.html#contrast">Voltage traces</a> · <a class="stage-link" href="lab-notes/ca32-attempts.csv">Download CSV</a></p>
       </section>
@@ -175,9 +178,10 @@
         <table aria-labelledby="tier-2-models"><thead><tr><th>Model</th><th>Native Pi</th><th>With plugin</th><th>Difference</th></tr></thead>
         <!-- ca32 tier 2 -->
         <tbody class="new-pairs">
-        <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-32/index.html#pacing">CA-32 · Ventricular pacing</a> · One attempt per mode · Mac only</th></tr>
+        <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-32/index.html#pacing">CA-32 · Ventricular pacing</a> · One attempt per mode</th></tr>
+        <tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th><td>1/1<small>Pass · 127.07 s</small><small>66,055 tokens</small></td><td>0/1<small>Timeout · 300.00 s</small><small>74,009 tokens</small><small>No call</small></td><td>Native +1<small>No token comparison</small></td></tr>
         <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>0/1<small>Timeout · 300.14 s</small><small>Tokens incomplete</small></td><td>1/1<small>Pass · 76.01 s</small><small>23,054 tokens</small><small>Used pace</small></td><td>Plugin +1<small>No token comparison</small></td></tr>
-        <tr class="pilot-total"><th scope="row">CA-32 total</th><td>0/1</td><td>1/1</td><td>Plugin +1</td></tr>
+        <tr class="pilot-total"><th scope="row">CA-32 total</th><td>1/2</td><td>1/2</td><td>Tie</td></tr>
         </tbody>
         <!-- /ca32 tier 2 -->
         <!-- ca31 tier 2 -->
@@ -216,9 +220,10 @@
         <table aria-labelledby="tier-3-models"><thead><tr><th>Model</th><th>Native Pi</th><th>With plugin</th><th>Difference</th></tr></thead>
         <!-- ca32 tier 3 -->
         <tbody class="new-pairs">
-        <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-32/index.html#contrast">CA-32 · Ventricular conductance</a> · One attempt per mode · Mac only</th></tr>
+        <tr class="cohort"><th colspan="4" scope="rowgroup"><a href="stages/ca-32/index.html#contrast">CA-32 · Ventricular conductance</a> · One attempt per mode</th></tr>
+        <tr><th scope="row">Muse Glimmer 1.5<small>Ana</small></th><td>0/1<small>Timeout · 300.00 s</small><small>36,853 tokens</small></td><td>0/1<small>Timeout · 300.00 s</small><small>50,914 tokens</small><small>No call</small></td><td>Tie<small>No token comparison</small></td></tr>
         <tr><th scope="row">GPT-OSS 120B<small>Mac</small></th><td>0/1<small>Timeout · 300.17 s</small><small>Tokens incomplete</small></td><td>0/1<small>Timeout · 300.38 s</small><small>Tokens incomplete</small><small>No call</small></td><td>Tie<small>No token comparison</small></td></tr>
-        <tr class="pilot-total"><th scope="row">CA-32 total</th><td>0/1</td><td>0/1</td><td>Tie</td></tr>
+        <tr class="pilot-total"><th scope="row">CA-32 total</th><td>0/2</td><td>0/2</td><td>Tie</td></tr>
         </tbody>
         <!-- /ca32 tier 3 -->
         <!-- ca31 tier 3 -->

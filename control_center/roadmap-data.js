@@ -848,9 +848,9 @@ globalThis.autocarpRoadmap = {
     {
       "id": "CA-32",
       "title": "Test pacing across ionic models and streamline analysis",
-      "status": "blocked",
+      "status": "verified",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Mac completed all four attempts. AutoCARP passed pacing and both modes timed out on contrast. Ana awaits SSH authentication. The contrast failure blocks expansion.",
+      "summary": "All eight attempts audited. Each mode passed 1/2 on pacing and 0/2 on contrast. Only one of four AutoCARP attempts qualified, blocking CA-33.",
       "depends_on": [
         "CA-31"
       ],
@@ -861,7 +861,7 @@ globalThis.autocarpRoadmap = {
       ],
       "evidence": [
         "See lab-notes/ca32-pilot.md for the prospective gate and docs/focus.md for tool selection.",
-        "See stages/ca-32/index.html for reference traces, lab-notes/ca32-results.md for the audit and lab-notes/ca32-attempts.csv for all four Mac attempts. Only slot 004 qualified.",
+        "See stages/ca-32/index.html for reference traces, lab-notes/ca32-results.md for the audit and lab-notes/ca32-attempts.csv for all eight attempts. Only slot 004 qualified. See lab-notes/ca32-execution.csv and lab-notes/ca32-attribution.csv for simulation and tool use checks.",
         "Verified four model configurations, 17 conductance changes, focused tool discovery, fallback and curve exports offline. Only paced analysis was available in the pilot."
       ]
     },
