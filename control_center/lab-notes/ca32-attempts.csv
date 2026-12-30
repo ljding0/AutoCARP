@@ -1,0 +1,5 @@
+slot,tier,task,model,host,arm,trial,outcome,accepted,finished,artifact_correct,seconds,tools,failed_calls,tools_bytes,first_input_tokens,first_output_tokens,first_usage_complete,usage_complete,input_tokens,output_tokens,total_tokens,skill_reads,mcp_calls,linked_calls,cli_calls,helper_errors,substantive_use,integrity,decision
+004,2,pacing,gpt-oss-120b-mxfp4,mac,measurements,1,accepted,True,True,True,76.00706537498627,5,0,4569,1478,37,True,True,21089,1965,23054,0,2,2,0,0,True,True,qualified
+005,2,pacing,gpt-oss-120b-mxfp4,mac,native,1,time_limit,False,False,False,300.1425459170714,28,14,2841,1204,33,True,False,,,,0,0,0,0,0,,True,comparator
+006,3,contrast,gpt-oss-120b-mxfp4,mac,native,1,time_limit,False,False,False,300.1722345419694,22,9,2841,1204,42,True,False,,,,0,0,0,0,0,,True,comparator
+007,3,contrast,gpt-oss-120b-mxfp4,mac,measurements,1,time_limit,False,False,False,300.3829756670166,14,4,4569,1478,37,True,False,,,,0,0,0,0,0,False,True,blocked
