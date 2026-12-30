@@ -6,6 +6,8 @@
 
 ## CA-31 combined pacing pilot
 
+[Terminal report](ca31-results.md) · Three treatments qualified. Direct bench use without helper contribution in 004 blocked expansion.
+
 [Prospective protocol](ca31-pilot.md) · New pacing and contrast protocols. Track use of simulator outputs separately from use of returned voltage measurements.
 
 ## CA-30 end-to-end bench pilot

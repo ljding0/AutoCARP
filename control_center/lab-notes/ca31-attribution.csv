@@ -1,0 +1,5 @@
+slot,simulation_source,linked_calls,returned_metrics_use,independent_trace_calculation,accepted,decision
+001,pace,2,cross-check,True,True,qualified
+002,pace,2,not demonstrated,True,True,qualified
+004,direct,0,unavailable from direct runs,True,True,blocked
+007,pace,2,direct use,False,True,qualified

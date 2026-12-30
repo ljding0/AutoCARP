@@ -1,0 +1,9 @@
+slot,tier,task,model,host,arm,trial,outcome,accepted,finished,artifact_correct,seconds,tools,failed_calls,tools_bytes,first_input_tokens,first_output_tokens,first_usage_complete,usage_complete,input_tokens,output_tokens,total_tokens,skill_reads,mcp_calls,linked_calls,cli_calls,helper_errors,substantive_use,integrity,decision
+000,2,pacing,glimmer-1.5-30b,ana,native,1,pass,True,True,True,156.4881329400232,8,0,2841,1854,74,True,True,54462,4027,58489,0,0,0,0,0,,True,comparator
+001,2,pacing,glimmer-1.5-30b,ana,measurements,1,pass,True,True,True,74.85378132201731,8,0,4220,2338,170,True,True,62938,4348,67286,0,2,2,0,0,True,True,qualified
+002,3,contrast,glimmer-1.5-30b,ana,measurements,1,pass,True,True,True,119.02619961899472,6,0,4220,2338,143,True,True,40684,3837,44521,0,2,2,0,0,True,True,qualified
+003,3,contrast,glimmer-1.5-30b,ana,native,1,pass,True,True,True,288.87925523499143,10,0,2841,1854,78,True,True,82661,5940,88601,0,0,0,0,0,,True,comparator
+004,2,pacing,gpt-oss-120b-mxfp4,mac,measurements,1,accepted,True,True,True,190.41211704106536,30,5,4220,1395,37,True,True,163209,4190,167399,0,0,0,0,0,False,True,blocked
+005,2,pacing,gpt-oss-120b-mxfp4,mac,native,1,accepted,True,True,True,293.549807665986,23,4,2841,1204,38,True,True,124880,7402,132282,0,0,0,0,0,,True,comparator
+006,3,contrast,gpt-oss-120b-mxfp4,mac,native,1,time_limit,False,False,False,300.12981408298947,30,15,2841,1204,37,True,False,,,,0,0,0,0,0,,True,comparator
+007,3,contrast,gpt-oss-120b-mxfp4,mac,measurements,1,accepted,True,True,True,134.17578699998558,6,1,4220,1395,33,True,True,28398,3593,31991,0,2,2,0,0,True,True,qualified
