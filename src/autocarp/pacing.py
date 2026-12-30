@@ -136,7 +136,11 @@ def traces(folder, params, *, analyze=False):
 
 def pace(root: Path, arguments, *, analyze=False):
     try:
-        params = Pacing.model_validate(arguments)
+        if analyze:
+            from autocarp.paced_analysis import PacedAnalysis
+            params = PacedAnalysis.model_validate(arguments)
+        else:
+            params = Pacing.model_validate(arguments)
         flags = params.flags()
         exe = Path(os.environ.get("AUTOCARP_BENCH", ""))
         if not exe.is_absolute() or not exe.is_file() or not os.access(exe, os.X_OK):
@@ -187,7 +191,7 @@ def pace(root: Path, arguments, *, analyze=False):
         return dict(ok=False, error="Use a fresh output_dir")
     except subprocess.TimeoutExpired:
         return dict(ok=False, error="bench exceeded 45 seconds")
-    except (OSError, UnicodeError):
+    except (OSError, UnicodeError, ArithmeticError):
         return dict(
             ok=False, error="Check bench executable and fresh, readable trace files"
         )

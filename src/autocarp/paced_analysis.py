@@ -3,16 +3,55 @@
 from bisect import bisect_left, bisect_right
 from dataclasses import dataclass
 
+from typing import Annotated, Literal
+from pydantic import Field
+
 from autocarp.measurements import _beat
 from autocarp.pacing import Pacing
 
 
+COMMON = ("GNa", "GKr", "GKs", "Gto")
+CONDUCTANCES = {
+    "DrouhardRoberge": ("GNa", "Gsi"),
+    "Courtemanche": (*COMMON, "GCaL"),
+    "tenTusscherPanfilov": (*COMMON, "GCaL"),
+    "OHara": (*COMMON, "GNaL"),
+}
+
+
 class PacedAnalysis(Pacing):
-    """Run DrouhardRoberge bench in a fresh child directory. Stimulus uA/cm^2,
+    """Run openCARP bench in a fresh child directory. Stimulus uA/cm^2,
     times ms. Returns binary paths, hashes and per-beat Vm (mV), capture and
     sustained APD80/90 from interpolated onset. Mean [-10,0), earliest peak [0,30],
     amplitude >=70 and rising -20 by peak. Relative to stimulus through BCL-10
-    or trace end. Null if unavailable. Optional GNa/Gsi multipliers."""
+    or trace end. Null if unavailable. Optional scales: DrouhardRoberge GNa/Gsi;
+    others GNa/GKr/GKs/Gto plus GNaL for OHara or GCaL otherwise. Omit legacy
+    gna_scale/gsi_scale when using scales. For other protocols use native bench."""
+
+    model: Literal["DrouhardRoberge", "Courtemanche", "tenTusscherPanfilov", "OHara"]
+    scales: dict[str, Annotated[float, Field(ge=0.01, le=10)]] = Field(
+        default=None, min_length=1, max_length=5
+    )
+
+    def flags(self):
+        allowed = CONDUCTANCES[self.model]
+        if self.scales is not None and (
+            self.gna_scale is not None or self.gsi_scale is not None
+        ):
+            raise ValueError("Use scales or legacy multipliers separately")
+        if (self.gsi_scale is not None and "Gsi" not in allowed) or any(
+            name not in allowed for name in self.scales or {}
+        ):
+            raise ValueError(
+                f"{self.model} supports {', '.join(allowed)}. Use native bench for other parameters"
+            )
+        flags = super().flags()
+        if self.scales:
+            flags[-4:-4] = [
+                "--imp-par",
+                ",".join(f"{k}*{v}" for k, v in self.scales.items()),
+            ]
+        return flags
 
 
 @dataclass(frozen=True)
