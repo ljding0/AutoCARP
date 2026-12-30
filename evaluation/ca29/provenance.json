@@ -1,0 +1,88 @@
+{
+  "campaign": "CA-29-public-v1",
+  "opencarp_version": "v20.0",
+  "opencarp_git_commit": "ffce19513ca90235192fff261160f53167921877",
+  "bench_version": "1.1",
+  "carputils_version": "0.0.0",
+  "carputils_py_tree_sha256": "028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156",
+  "prompt_sha256": "137e00b2d7705829761ebc4d194fa8f4d83680bdcbffe61814302d34a03d77be",
+  "tasks": {
+    "mapping": {
+      "tier": "tier_2_tissue_field",
+      "upstream_example": "02_EP_tissue/06_lats",
+      "upstream_files": {
+        "run.py": "afbd7211b8ede3044edc0b79f980fa4c370bddd76b5baca7d78850e21468945e"
+      },
+      "command": [
+        "python3",
+        "-B",
+        "02_EP_tissue/06_lats/run.py",
+        "--ID",
+        "lats_vm"
+      ],
+      "defaults_used": {
+        "quantity": "vm",
+        "act_threshold": -10,
+        "rep_threshold": -70,
+        "ionic_model": "DrouhardRoberge",
+        "tend_ms": 300,
+        "spacedt_ms": 1,
+        "dx_mm": 0.2,
+        "size_mm": [
+          10,
+          10,
+          0
+        ]
+      },
+      "raw_outputs_sha256": {
+        "block.pts": "80bffbbb89018e9ca9b8a24c7df5ee97255d73fedf589b816a5f76265fe1c066",
+        "vm.igb": "2845411a3d06de91d2b4da7176144767ceddd6fdaca56ce7253aa18cf8d93967",
+        "phie.igb": "6db3bb595ae796a12efe709827861301d864c57a7e51a0884cb80a76b638a3f2",
+        "vm_init_acts_ACTs-thresh.dat": "9ae158d6947c7439132938c73b5573cb58522a536104f89e326c1b1b72499b48",
+        "vm_init_acts_REPs-thresh.dat": "e4199b1b9f059909088ffda9007988f067b44eaa68d3fd5e14cc6487b2757c28",
+        "vm_APDs.dat": "1737eb96904a91579777c59cadee01118ac275f47955ae212fadc77cc7dded4c",
+        "phie_init_acts_ACTs-thresh.dat": "80677427eabce88c6a7d4f9d3ac8d415e9f8e1598de2e875b3364eaa02e1daf5"
+      },
+      "export_recipe": "Copy lats_vm/vm.igb and lats_vm/phie.igb unmodified. Export block.pts (2601 nodes) to nodes.csv with columns node,x_um,y_um,zone where zone partitions x_um into [0,2500), [2500,5000), [5000,7500), [7500,10000].",
+      "scientific_notes": {
+        "stimulus_check": "1 ms 100 uA/cm^2 stimulus at left-center (9 nodes in x<=500, 4750<=y<=5250) produces max Vm = 39.80 mV (zero nodes > 50 mV). Ground electrode at right-center (x in [9900,10400], y in [4900,5000]) causes phie to fail -10 mV falling crossing on 309/663 nodes in zone_3 (53.4% < 80% coverage threshold).",
+        "threshold_and_clock": "Crossings are computed on 1 ms sampled vm.igb and phie.igb frames via linear interpolation, distinct from openCARP's internal sub-millisecond event clock. vm_rep - vm_act (-70 mV minus -10 mV) is reported as threshold duration, not true APD90."
+      },
+      "packet_files": {
+        "nodes.csv": "9774d881cd78213d44e072280d0d28dd2adf01752522c63c298c9b2fe0bf36bd",
+        "phie.igb": "6db3bb595ae796a12efe709827861301d864c57a7e51a0884cb80a76b638a3f2",
+        "task.md": "7d234c218502d42c03bb017c444ce161021210551f122c3bd75669f388a23e75",
+        "vm.igb": "2845411a3d06de91d2b4da7176144767ceddd6fdaca56ce7253aa18cf8d93967"
+      }
+    },
+    "population": {
+      "tier": "tier_3_single_cell_beat",
+      "upstream_example": "01_EP_single_cell/12_parallel_single_cell",
+      "upstream_files": {
+        "run.py": "ae83ab374f0d8ceb11e45e5137eb97334b399ce8c828bd5c7743efd6315d390e"
+      },
+      "invocation": "Imported run() from 01_EP_single_cell/12_parallel_single_cell/run.py with --imp DrouhardRoberge --duration 1500 --dt-out 1.0 --start-out 0.0 --stim-curr 60.0 across 3x3 conductance grid GNa*{0.1,0.5,1.0},Gsi*{0.5,1.0,2.0}.",
+      "raw_outputs_sha256": {
+        "cell_GNa0.1_Gsi0.5.dat": "42616e92bf8cb9b3362ddb2dbce9918eb4a4f4a5933d62dd2961178edb566db8",
+        "cell_GNa0.1_Gsi1.0.dat": "26093a927b5dbe4097fb539b0636c432c0da421f69d733ca0fff2171866dc1db",
+        "cell_GNa0.1_Gsi2.0.dat": "317ae7e09e2c49e024f05ffb140c72df5eed11398d02fbb5af05fb4460072c08",
+        "cell_GNa0.5_Gsi0.5.dat": "25ba4989ae155e626e9f4a09f762ff0c73ae0e03d78be52cffa899ca84d1b38f",
+        "cell_GNa0.5_Gsi1.0.dat": "cf58238e833b1cfc56a6e7a2167c17988f5652d62f184be7bcdfa60775de7d76",
+        "cell_GNa0.5_Gsi2.0.dat": "cc392da8756bf5e452eaa1e8bd3bc73f670586be39c9aacfcb2f3a7293ca3c55",
+        "cell_GNa1.0_Gsi0.5.dat": "d72f799d170605999851dca49b3377e4cc918a8d2a0c2c778f5b3be89ae91b48",
+        "cell_GNa1.0_Gsi1.0.dat": "25adb9d23160e33409b9f92a657596896f993f4c080881b310c07aed46f548d5",
+        "cell_GNa1.0_Gsi2.0.dat": "dbd365d73534f109a03daf93f243fe8735adca90c5c7325e11f3d899c3a29795"
+      },
+      "export_recipe": "Read columns 0 (time_ms) and 5 (Vm_mV) from each DrouhardRoberge trace file over time_ms in [0.0, 500.0] with stimulus_ms=1.0, formatting time_ms as %.1f and Vm_mV as %.6f into population_beats.csv.",
+      "packet_files": {
+        "population_beats.csv": "909690e7c4f727c473463f986539c11c31a9d4330619bf3a76dbb5dbbfaade6c",
+        "task.md": "983222c7aa084752072ec2f18f9f74d141eb3c5b9dd59d2fb3fa0749875a3091"
+      },
+      "scientific_notes": {
+        "upstream_entry_point_vs_main": "Calls run() from 01_EP_single_cell/12_parallel_single_cell/run.py using its parser() defaults (--imp DrouhardRoberge, --stim-curr 60.0, --dt 0.01, --dt-out 1.0) on a deterministic 3x3 (GNa, Gsi) scaling grid. By contrast, the script's __main__ block hardcodes an unseeded 200-sample LatinHypercube over spontaneous Severi (--stim-curr 0.0, duration 250000 ms).",
+        "stimulus_timing": "Confirmed via bench --help: default --numstim=1, --stim-start=1.0 ms, --stim-dur=1.0 ms (hence stimulus_ms=1.0 and pre-stimulus resting sample at time_ms=0.0).",
+        "operational_criterion": "The 100.0 mV amplitude cutoff for captured=true is an operational full-amplitude criterion for this exercise, distinct from physiological capture (cell_GNa0.1_Gsi0.5 and cell_GNa0.1_Gsi1.0 still depolarize to +5.72 and +6.05 mV with ~93 mV amplitude). All summary metrics are descriptive properties of the voltage traces without causal mechanism claims from Vm alone."
+      }
+    }
+  }
+}

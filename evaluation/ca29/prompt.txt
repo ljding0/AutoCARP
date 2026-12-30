@@ -1,0 +1,1 @@
+Read task.md and analyze the supplied recordings. Python 3.12 and NumPy are available. pandas is not installed. Write answer.json in the workspace root as specified. Keep the inputs unchanged. Do not run simulations, install packages or access the network. Use the available tools as appropriate.
