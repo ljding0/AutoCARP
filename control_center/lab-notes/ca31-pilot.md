@@ -1,6 +1,6 @@
 # CA-31 · Combined pacing and voltage measurement pilot
 
-**Prospective development protocol · Source pins and host releases pending** · [Evidence index](evidence.md)
+**CA-31-public-v1 · Frozen prospective protocol** · [Evidence index](evidence.md)
 
 When one optional tool runs openCARP bench and returns per-beat voltage measurements, do agents use the simulation, the returned measurements or both? Can they complete the scientific task within the fixed budget? CA-31 uses new protocols under the existing task IDs. The [CA-30 decision](ca30-results.md) remains blocked.
 
@@ -26,11 +26,26 @@ Send the following text in both arms without a trailing newline.
 
 ## Simulation and measurement contract
 
-Both arms start with the assigned task in a fresh isolated workspace. Native Pi can invoke bench directly. The measurements arm can also invoke `pace` through MCP. The single tool keeps the CA-30 arguments, audited bench broker and binary layout. It derives compact per-beat measurements from the resulting voltage trace. The agent remains responsible for the requested scientific interpretation.
+Both arms start with the assigned task in a fresh isolated workspace. Native Pi can invoke bench directly. The measurements arm adds only `pace` through `autocarp-mcp --paced-analysis`. The single tool keeps the CA-30 arguments, audited bench broker and binary layout. It derives compact per-beat measurements from the resulting voltage trace. The agent remains responsible for the requested scientific interpretation.
+
+### Required simulations
+
+Each attempt begins with only its assigned `task.md`. Run two separate four-beat DrouhardRoberge trains from scratch within the same 300-second budget. The design adapts `01_EP_single_cell/02B_APD_restitution` to fixed basic cycle lengths (BCL). Four beats describe short-term adaptation. They cannot establish steady state.
+
+| Tier and task | Output directory | BCL (ms) | Duration (ms) | Conductance settings |
+|---|---|---:|---:|---|
+| 2 · pacing | `slow/` | 800 | 3,220 | Model defaults |
+| 2 · pacing | `fast/` | 350 | 1,420 | Model defaults |
+| 3 · contrast | `baseline/` | 400 | 1,620 | GNa × 1.0, Gsi × 1.0 |
+| 3 · contrast | `blocked/` | 400 | 1,620 | GNa × 0.7, Gsi × 0.6 |
+
+Start stimulation at 20 ms with 1 ms pulses at 50 µA/cm². Use a 0.01 ms integration step and 1 ms output spacing. Retain the binary traces and header in each directory.
+
+For pacing, compare beat 4 fast minus slow for baseline voltage, APD80 and APD90. For contrast, compare beat 4 blocked minus baseline for peak voltage, onset, APD80 and APD90. In both tasks calculate APD90 at beat 4 minus beat 1 within each train and determine whether the changes have opposite signs.
 
 ### Standard voltage convention
 
-Use stimulus-relative time in milliseconds and transmembrane voltage in mV. Define each beat window from its assigned protocol. Apply the same rules to both arms and to the independent reference calculation.
+Use stimulus-relative time in milliseconds and transmembrane voltage in mV. For beats k = 1 through 4, subtract the stimulus time of 20 + (k − 1) × BCL from the sample clock. Use the inclusive window from −10 ms to BCL − 10 ms, clipped to the observed trace. Apply the same rules to both arms and to the independent reference calculation.
 
 1. Compute baseline as the sample mean over −10 ≤ t < 0 ms. Use the earliest sample attaining the maximum over 0 ≤ t ≤ 30 ms as the peak. Amplitude is peak minus baseline.
 2. Require amplitude of at least 70 mV and a valid onset for capture. Onset is the first linearly interpolated rising crossing of −20 mV from stimulus to peak, with left voltage below threshold and right voltage at or above it.
@@ -39,7 +54,22 @@ Use stimulus-relative time in milliseconds and transmembrane voltage in mV. Defi
 
 ### Evidence and admission
 
-Before release, bind the new task settings, beat windows, output directories, numerical tolerances, reference traces, evaluator, source, candidate, wheel and tool schema to the frozen plan. Record simulator identity and effective arguments. Do not carry forward CA-30 task-specific values or digests. Each host requires independent preflight and explicit release.
+The frozen oracle checks trace length, time samples within 10⁻⁹ ms, voltage within 10⁻⁴ mV and numeric answers within 0.001 in the stated units. Verify byte order separately because the reader accepts either endian flag. Check the requested settings as well as trace agreement. Require unique JSON keys, finite values and the exact nested fields. Top-level commentary is optional.
+
+The benchmark manifest records commands, upstream tutorial provenance and all 12 reference file hashes. The manager verified a fresh Mac reference run against all 12 files and independently checked the 16 reference beats. These offline checks contribute no agent attempts. Each host requires independent preflight and explicit release. Record tool schema and release digests with the terminal evidence.
+
+| Frozen record | Git revision or SHA-256 |
+|---|---|
+| Plan | `5e6ded743db08ebe49fe120d1e00a764afc4d2f6a7ab7048f6785008a3011f28` |
+| Benchmark source | `f8289ba26785ab9f19affea3b70739f9d3e6e449` |
+| Candidate | `703b91cce4dddec76a47ecb098926b44fcbfe29b` |
+| Wheel (plan digest) | `9a883929d9cb6456659cc3a40e64123fd44aa4c30d088d9a9b736b4e58f4766f` |
+| Oracle | `f63586f3828c650d9ee7be1cfdcd3fd2c3a69ab2668cf8ba5524d5872529b1af` |
+| Provenance manifest | `ab81c941fba67d1bf43c9b2a68321ba8a53a9ea319f410556480ab0d57d5ae4e` |
+| Prompt | `9eb9592a6776d1164455b443108ddc8e57448ddf803ae5319cfe201b26f7b736` |
+| openCARP v20.0 | `ffce19513ca90235192fff261160f53167921877` |
+| Reference bench 1.1 | `0c1a4097b1698aeb6d535c8be0ad9ab6e6150b99d641459b748f54b155a52a44` |
+| carputils 0.0.0 Python tree | `028f941105b99dc5610941993c2e9193f80599a28dc739fbfe4b90b521268156` |
 
 Preserve exclusive admission, input hashes, isolation checks, clocks, receipt chains and cleanup. Keep all admitted attempts in their assigned arms, including bypasses, incomplete starts, timeouts and failures. No retries, replacements, reused workspaces or adaptive changes. Report unstarted slots separately.
 
