@@ -9,3 +9,11 @@ autocarp pace --options '{"output_dir":"wave","model":"DrouhardRoberge","bcl_ms"
 Only the two conductance multipliers are optional. Omit either to leave it unchanged. Times use milliseconds and stimulus current uses pA/pF. Include the last pulse in the duration and use an integer output stride. This profile supports DrouhardRoberge only. It uses binary output with validation and disables redundant text traces. The execution limit is 45 seconds.
 
 Choose a new child directory for each run. Keep partial outputs after failure. Use cell_header.txt for the field names and storage widths. The compact receipt identifies the executable invoked (a shim if configured), flags, elapsed seconds, header and time and voltage hashes. It checks the recorded clock and finite voltage samples. A successful run does not establish capture, protocol suitability or the identity of a simulator behind a shim. For brokered deployments verify separate trusted backend receipts.
+
+## Optional beat analysis
+
+Use `autocarp-mcp --paced-analysis` to expose just `pace` with the same arguments and additional measurements. For the example above add `--paced-analysis` after `autocarp pace`. The response includes a one-based `beats` array, also stored under `trace.beats` in the receipt. The original pacing-only mode omits it.
+
+Each beat spans −10 through BCL − 10 ms relative to its scheduled stimulus, clipped to recorded samples. The baseline is the mean in [−10, 0) ms and the peak is the earliest maximum in [0, 30] ms. Capture requires a rise of at least 70 mV from baseline to peak and an upward crossing of −20 mV from stimulus through peak. Onset is relative to the stimulus. APD80 and APD90 measure milliseconds from onset to the first post-peak downward crossing of peak minus 80% or 90% of amplitude that stays at or below that level through the observed window. Crossings use linear interpolation with a strict left and inclusive right endpoint.
+
+Missing windows yield unknown capture. Uncaptured beats return null onset and durations. Missing sustained recovery leaves the affected duration null. Inspect `reason` on incomplete beats. A clipped window can still yield both durations, but recovery beyond the recorded interval is unverified. These conventions are specific to this analysis profile.

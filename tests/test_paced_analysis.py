@@ -1,0 +1,43 @@
+import unittest
+from types import SimpleNamespace
+
+from autocarp.paced_analysis import beats
+
+
+class PacedAnalysisTests(unittest.TestCase):
+    def analyze(self, t, v, start=10, count=1):
+        return beats(
+            t, v, SimpleNamespace(stim_start_ms=start, bcl_ms=60, numstim=count)
+        )
+
+    def test_sustained_recovery_and_endpoint(self):
+        trace = self.analyze(
+            [0, 10, 11, 14, 30, 35, 40, 50, 60],
+            [-80, -20, 20, 20, -80, -40, -60, -70, -80],
+        )[0]
+        self.assertTrue(trace["complete"])
+        self.assertEqual(trace["onset_ms"], 0)
+        self.assertEqual(trace["apd80_ms"], 30)
+        self.assertEqual(trace["apd90_ms"], 40)
+
+    def test_distinct_beats_and_missing_recovery(self):
+        a, b = self.analyze(
+            [0, 10, 12, 20, 60, 70, 72, 83],
+            [-80, -80, 40, -80, -80, -80, 40, -10],
+            count=2,
+        )
+        self.assertTrue(a["complete"])
+        self.assertTrue(b["clipped"])
+        self.assertTrue(b["captured"])
+        self.assertFalse(b["complete"])
+        self.assertEqual(b["onset_ms"], 1)
+        self.assertIsNone(b["apd90_ms"])
+
+    def test_uncaptured_and_no_baseline(self):
+        row = self.analyze([0, 10, 20, 60], [-80, -80, -15, -80])[0]
+        self.assertFalse(row["captured"])
+        self.assertIsNone(row["onset_ms"])
+        self.assertIsNone(row["apd80_ms"])
+        missing = self.analyze([0, 10, 20], [-80, 40, -80], start=0)[0]
+        self.assertIsNone(missing["captured"])
+        self.assertEqual(missing["reason"], "missing_baseline")

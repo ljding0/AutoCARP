@@ -188,6 +188,7 @@ def main(argv: list[str] | None = None) -> int:
     commands = parser.add_subparsers(dest="command", required=True)
 
     pacing = commands.add_parser("pace", help="Run explicit single-cell bench pacing")
+    pacing.add_argument("--paced-analysis", action="store_true", help="Include per-beat Vm analysis")
     pacing.add_argument("--options", type=_measurement_options, required=True, help="JSON pacing arguments")
 
     recording = commands.add_parser("measure", help="Measure scalar IGB fields or grouped CSV beats")
@@ -267,7 +268,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "pace":
         from autocarp.pacing import pace
-        result = pace(Path.cwd(), args.options)
+        result = pace(Path.cwd(), args.options, analyze=args.paced_analysis)
         print(json.dumps(result, allow_nan=False))
         return 0 if result["ok"] else 1
 
