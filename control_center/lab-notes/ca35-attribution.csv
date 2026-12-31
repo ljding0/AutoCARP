@@ -1,4 +1,10 @@
 slot,simulation_source,linked_calls,returned_metrics_use,independent_trace_calculation,accepted,decision,arm,first_simulation_route,output_used_in_answer,guidance,evidence
+000,pace,2,cross-check,True,True,voluntary,current,pace,True,unassisted,Receipts and raw traces checked before answer at 1170
+001,direct,0,unavailable from direct runs,True,True,nonuse,revised,direct,False,unassisted,Direct traces to answer at 2318
+002,pace,2,not demonstrated,True,True,assisted,guided,pace,True,assisted,Raw traces to script 912 run 923
+003,direct,0,unavailable from direct runs,True,True,nonuse,revised,direct,False,unassisted,Direct traces to analysis 1956 and 1980
+004,pace,2,not demonstrated,True,True,assisted,guided,pace,True,assisted,Raw traces to analysis and answer at 1079
+005,direct,0,unavailable from direct runs,True,True,nonuse,current,direct,False,unassisted,Direct traces to answer at 2266
 006,pace,2,direct use,False,True,assisted,guided,pace,True,assisted,Responses 63 and 80 to write 248
 007,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 58 and 75 via arithmetic to write 197
 008,pace,2,direct use,False,True,voluntary,current,pace,True,unassisted,Responses 64 and 81 to write 175

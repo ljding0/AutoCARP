@@ -1,12 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-35 · 30 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-35 · 31 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
 
 ## CA-35 adoption diagnostic
 
-[Mac-only report](ca35-results.md) · Both unassisted arms used pace on each task. Four of six attempts passed. Ana pending.
+[Combined report](ca35-results.md) · All twelve attempts sealed. No revised-only voluntary adoption. Guided use reported separately.
 
 [Prospective protocol](ca35-pilot.md) · Compare current and revised pace descriptions. Report guided use separately. No expansion.
 
