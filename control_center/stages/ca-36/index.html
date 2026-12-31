@@ -9,21 +9,25 @@
 <body><main class="frame">
 <section class="architecture studyplan">
 <!-- ca36 results -->
-<p class="eyebrow">CA-36 · Mac only · 4 of 8 attempts · Development pilot</p>
+<p class="eyebrow">CA-36 · Both hosts · 8 of 8 attempts · Development pilot</p>
 <h2>Does a short startup hint help?</h2>
 <p>Both modes offer the same pace tool and direct bench access. Guided adds a short startup hint about reusing beat measurements.</p>
 <div style="overflow:auto"><table style="min-width:540px;table-layout:auto"><thead><tr><th>Mode</th><th>Passed</th><th>Used in answer file</th><th>Passed using pace</th><th>Matched tokens</th></tr></thead><tbody>
-<tr><th>Revised</th><td>2/2</td><td>2/2</td><td>2/2</td><td>22,612</td></tr>
-<tr><th>Guided</th><td>1/2</td><td>1/2</td><td>1/2</td><td>44,105</td></tr>
+<tr><th>Revised</th><td>4/4</td><td>3/4</td><td>3/4</td><td>193,820</td></tr>
+<tr><th>Guided</th><td>3/4</td><td>3/4</td><td>3/4</td><td>173,963</td></tr>
 </tbody></table></div>
-<p>Pass and use counts include every attempt. Matched tokens sum the 1 of 2 model–task combinations where both modes passed with complete usage. Guided use includes explicit advice.</p>
+<p>Pass and use counts include every attempt. Matched tokens sum the 3 of 4 model–task combinations where both modes passed with complete usage. Guided use includes explicit advice.</p>
 <h3 id="ca36-tier2">Tier 2 · Pacing</h3>
 <div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">Glimmer 1.5</th><td>Revised</td><td>bench</td><td>0</td><td>No</td><td>Pass</td><td>228.78</td><td>100,905</td></tr>
+<tr><th scope="row">Glimmer 1.5</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>161.68</td><td>73,382</td></tr>
 <tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>62.50</td><td>22,711</td></tr>
 <tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>No</td><td>Mismatch</td><td>50.58</td><td>16,345</td></tr>
 </tbody></table></div>
 <h3 id="ca36-tier3">Tier 3 · Conductance</h3>
 <div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">Glimmer 1.5</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>170.06</td><td>70,303</td></tr>
+<tr><th scope="row">Glimmer 1.5</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>121.01</td><td>56,476</td></tr>
 <tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>62.89</td><td>22,612</td></tr>
 <tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>126.55</td><td>44,105</td></tr>
 </tbody></table></div>
