@@ -903,9 +903,9 @@
     {
       "id": "CA-35",
       "title": "Clarify pacing tool discovery",
-      "status": "blocked",
+      "status": "verified",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Mac complete. GPT-OSS used pace in all six attempts. Revised passed both tasks. Ana requires interactive SSH authentication for the six Glimmer attempts. CA-33 remains blocked.",
+      "summary": "All twelve attempts audited. Revised passed 4/4 with two direct bench answers. Current used pace in 3/4 and guided in 4/4. CA-33 remains blocked.",
       "depends_on": [
         "CA-32"
       ],
@@ -916,7 +916,7 @@
       ],
       "evidence": [
         "See stages/ca-35/index.html. Pi 1.9.0 exposed 4,520 compact bytes. All 12 reference files and 16 independently reconstructed beats matched.",
-        "See lab-notes/ca35-results.md and lab-notes/ca35-attempts.csv for Mac results. All 12 required simulations verified. Five of six attempts had complete token counts."
+        "See lab-notes/ca35-results.md and lab-notes/ca35-attempts.csv for both hosts. All 24 simulations verified. Eleven of twelve attempts had complete token counts. The guided Mac Tier 3 timeout remains a failure."
       ]
     }
   ]

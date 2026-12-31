@@ -80,11 +80,27 @@ def table(rows):
         "<h2>Does clearer wording change tool use?</h2>",
         "<p>All modes offer pace and direct bench access. The revised description names the raw files and shows how to specify conductances. Guided adds a startup hint. Each reported model tried each mode once per task.</p>",
     ]
-    totals = []
+    matched = {(r["host"], r["task"]) for r in rows}
+    for r in rows:
+        if r["accepted"] != "True" or r["usage_complete"] != "True":
+            matched.discard((r["host"], r["task"]))
+    lines.append(
+        '<div style="overflow:auto"><table style="min-width:540px;table-layout:auto"><thead><tr><th>Mode</th><th>Passed</th><th>Used pace</th><th>Passed using pace</th><th>Matched tokens</th></tr></thead><tbody>'
+    )
     for mode in ARMS.values():
         group = [r for r in rows if r["arm"] == mode.lower()]
-        totals.append(f"{mode} passed {score(group, 'accepted')}")
-    lines.append("<p><strong>" + " · ".join(totals) + "</strong></p>")
+        both = sum(r["accepted"] == r["substantive_use"] == "True" for r in group)
+        tokens = sum(
+            int(r["total_tokens"]) for r in group if (r["host"], r["task"]) in matched
+        )
+        total = f"{tokens:,}" if matched else "—"
+        lines.append(
+            f"""<tr><th>{mode}</th><td>{score(group, "accepted")}</td><td>{score(group, "substantive_use")}</td><td>{both}/{len(group)}</td><td>{total}</td></tr>"""
+        )
+    lines.append("</tbody></table></div>")
+    lines.append(
+        f"<p>Pass and use counts include every attempt. Matched tokens sum the {len(matched)} of {len(rows) // 3} model–task combinations where all three modes passed with complete usage. Guided use includes explicit advice.</p>"
+    )
     for tier, task in (("2", "Pacing"), ("3", "Conductance")):
         lines.extend(
             [
