@@ -1,4 +1,10 @@
 slot,tier,task,model,host,arm,trial,outcome,accepted,finished,artifact_correct,seconds,tools,failed_calls,tools_bytes,first_input_tokens,first_output_tokens,first_usage_complete,usage_complete,input_tokens,output_tokens,total_tokens,skill_reads,mcp_calls,linked_calls,cli_calls,helper_errors,substantive_use,integrity,decision
+000,2,pacing,glimmer-1.5-30b,ana,current,1,pass,True,True,True,34.476706995017594,9,1,4569,2453,144,True,True,97456,4267,101723,0,2,2,0,0,True,True,voluntary
+001,2,pacing,glimmer-1.5-30b,ana,revised,1,pass,True,True,True,39.86937606698484,9,0,4520,2463,146,True,True,80231,5297,85528,0,0,0,0,0,False,True,nonuse
+002,2,pacing,glimmer-1.5-30b,ana,guided,1,pass,True,True,True,25.460648012987804,8,0,4520,2507,201,True,True,69239,3181,72420,0,2,2,0,0,True,True,assisted
+003,3,contrast,glimmer-1.5-30b,ana,revised,1,pass,True,True,True,42.170697555993684,11,0,4520,2463,145,True,True,100625,5448,106073,0,0,0,0,0,False,True,nonuse
+004,3,contrast,glimmer-1.5-30b,ana,guided,1,pass,True,True,True,26.85119098101859,7,0,4520,2507,75,True,True,63991,3367,67358,0,2,2,0,0,True,True,assisted
+005,3,contrast,glimmer-1.5-30b,ana,current,1,pass,True,True,True,43.58886011200957,10,0,4569,2453,141,True,True,160466,5489,165955,0,0,0,0,0,False,True,nonuse
 006,2,pacing,gpt-oss-120b-mxfp4,mac,guided,1,accepted,True,True,True,130.46809616696555,7,2,4520,1530,39,True,True,34789,3367,38156,0,2,2,0,0,True,True,assisted
 007,2,pacing,gpt-oss-120b-mxfp4,mac,revised,1,accepted,True,True,True,98.25822850002442,7,0,4520,1486,33,True,True,31119,2538,33657,0,2,2,0,0,True,True,voluntary
 008,2,pacing,gpt-oss-120b-mxfp4,mac,current,1,accepted,True,True,True,88.44903729099315,5,0,4569,1478,33,True,True,21125,2284,23409,0,2,2,0,0,True,True,voluntary
