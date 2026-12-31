@@ -1,4 +1,8 @@
 slot,simulation_source,linked_calls,returned_metrics_use,independent_trace_calculation,accepted,decision,arm,first_simulation_route,output_used_in_answer,guidance,evidence
+000,direct,0,unavailable from direct runs,True,True,nonuse,revised,direct,False,unassisted,Direct traces to answer at 2077.
+001,pace,2,cross-check,True,True,assisted,guided,pace,True,assisted,Both raw traces and receipt cross-check to answer at 1328.
+002,pace,2,not demonstrated,True,True,assisted,guided,pace,True,assisted,Both raw traces to answer at 952. Receipt APD90 printed.
+003,pace,2,not demonstrated,True,True,voluntary,revised,pace,True,unassisted,Both raw traces to answer at 1429. General agreement reported at 1428.
 004,pace,2,chat only,False,False,nonuse,guided,pace,False,assisted,Responses 62 and 79 to correct chat JSON at 144. Required file absent.
 005,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 64 and 81 to answer write at 156.
 006,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 56 and 75 to answer write at 157.

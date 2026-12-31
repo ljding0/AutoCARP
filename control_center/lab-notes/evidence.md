@@ -6,7 +6,7 @@
 
 ## CA-36 pacing guidance pilot
 
-[Mac-only report](ca36-results.md) · Three of four attempts passed. Guided pacing returned correct JSON in chat without saving the required file. Ana pending.
+[Combined report](ca36-results.md) · Seven of eight attempts passed. Both arms had three saved answers that used verified pace outputs.
 
 [Prospective protocol](ca36-pilot.md) · Four matched pairs compare guided and revised conditions on the pinned CA-32 tasks.
 
