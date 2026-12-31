@@ -33,7 +33,34 @@
         </div>
       </section>
 
-      <section class="architecture studyplan" id="latest-results" aria-label="CA-35 pacing adoption">
+      <section class="architecture studyplan" id="latest-results" aria-label="CA-36 startup guidance">
+        <!-- ca36 results -->
+<p class="eyebrow">CA-36 · Mac only · 4 of 8 attempts · Development pilot</p>
+<h2>Does a short startup hint help?</h2>
+<p>Both modes offer the same pace tool and direct bench access. Guided adds a short startup hint about reusing beat measurements.</p>
+<div style="overflow:auto"><table style="min-width:540px;table-layout:auto"><thead><tr><th>Mode</th><th>Passed</th><th>Used in answer file</th><th>Passed using pace</th><th>Matched tokens</th></tr></thead><tbody>
+<tr><th>Revised</th><td>2/2</td><td>2/2</td><td>2/2</td><td>22,612</td></tr>
+<tr><th>Guided</th><td>1/2</td><td>1/2</td><td>1/2</td><td>44,105</td></tr>
+</tbody></table></div>
+<p>Pass and use counts include every attempt. Matched tokens sum the 1 of 2 model–task combinations where both modes passed with complete usage. Guided use includes explicit advice.</p>
+<h3 id="ca36-tier2">Tier 2 · Pacing</h3>
+<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>62.50</td><td>22,711</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>No</td><td>Mismatch</td><td>50.58</td><td>16,345</td></tr>
+</tbody></table></div>
+<h3 id="ca36-tier3">Tier 3 · Conductance</h3>
+<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>
+<tr><th scope="row">GPT-OSS 120B</th><td>Revised</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>62.89</td><td>22,612</td></tr>
+<tr><th scope="row">GPT-OSS 120B</th><td>Guided</td><td>pace</td><td>2</td><td>Yes</td><td>Pass</td><td>126.55</td><td>44,105</td></tr>
+</tbody></table></div>
+<p>First route includes failed simulation requests. Calls count all pace attempts. Use requires evidence that an output contributed to the submitted answer. Tokens cover the whole attempt when available.</p>
+<!-- /ca36 results -->
+        <p>GPT-OSS chose pace first in all four Mac attempts. Both Tier 3 answers passed. The guided Tier 3 attempt took 63.66 seconds longer and used 21,493 more tokens. The guided Tier 2 attempt returned correct JSON in chat. The required answer.json file was absent, so the attempt failed.</p>
+        <p>Ana’s four Glimmer attempts are pending SSH authentication.</p>
+        <p><a href="stages/ca-36/index.html">Pilot details</a> · <a href="lab-notes/ca36-results.md">Audit report</a> · <a href="lab-notes/ca36-attempts.csv">Attempts CSV</a> · <a href="#ca35-results">CA-35 results</a></p>
+      </section>
+
+      <section class="architecture studyplan" id="ca35-results" aria-label="CA-35 pacing adoption">
         <!-- ca35 results -->
 <p class="eyebrow">CA-35 · Both hosts · 12 of 12 attempts · Development pilot</p>
 <h2>Does clearer wording change tool use?</h2>

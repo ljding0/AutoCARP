@@ -919,6 +919,23 @@ globalThis.autocarpRoadmap = {
         "See stages/ca-35/index.html. Pi 1.9.0 exposed 4,520 compact bytes. All 12 reference files and 16 independently reconstructed beats matched.",
         "See lab-notes/ca35-results.md and lab-notes/ca35-attempts.csv for both hosts. All 24 simulations verified. Eleven of twelve attempts had complete token counts. The guided Mac Tier 3 timeout remains a failure."
       ]
+    },
+    {
+      "id": "CA-36",
+      "title": "Test a short startup hint for pace",
+      "status": "blocked",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Mac complete. GPT-OSS chose pace first in all four attempts. Revised passed 2/2 and guided passed 1/2. Ana\u2019s four Glimmer attempts await interactive SSH authentication.",
+      "depends_on": [
+        "CA-35"
+      ],
+      "acceptance": [
+        "Verify identical tools and scientific task inputs on both conditions and record the exact startup hint.",
+        "Audit pass rates, use of simulation outputs and returned measurements, elapsed time and complete paired token usage."
+      ],
+      "evidence": [
+        "See stages/ca-36/index.html and lab-notes/ca36-results.md. All eight Mac simulations verified and all four token totals were complete."
+      ]
     }
   ]
 };

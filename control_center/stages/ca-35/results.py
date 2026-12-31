@@ -8,25 +8,25 @@ CENTER = STAGE.parents[1]
 SOURCE = CENTER / "lab-notes/ca35-attempts.csv"
 ARMS = {"c": "Current", "r": "Revised", "g": "Guided"}
 HOSTS = {"ana": ("Glimmer 1.5", 0, "crgrgc"), "mac": ("GPT-OSS 120B", 6, "grccgr")}
-START = "<!-- ca35 results -->"
-END = "<!-- /ca35 results -->"
 
 
-def load(path):
+def load(
+    path, *, hosts_by_slot=HOSTS, arms=ARMS, attribution_name="ca35-attribution.csv"
+):
     with path.open(newline="") as f:
         rows = list(csv.DictReader(f))
     hosts = {r["host"] for r in rows}
-    if not hosts or not hosts <= HOSTS.keys():
+    if not hosts or not hosts <= hosts_by_slot.keys():
         raise ValueError("Unknown host")
     expected = {}
     for host in hosts:
-        _, start, order = HOSTS[host]
+        _, start, order = hosts_by_slot[host]
         for i, key in enumerate(order):
             expected[f"{i + start:03}"] = (
                 host,
-                ARMS[key].lower(),
-                "pacing" if i < 3 else "contrast",
-                "2" if i < 3 else "3",
+                arms[key].lower(),
+                "pacing" if i < len(arms) else "contrast",
+                "2" if i < len(arms) else "3",
             )
     if len(rows) != len(expected) or {r["slot"] for r in rows} != set(expected):
         raise ValueError("Incomplete or duplicate slots")
@@ -46,7 +46,7 @@ def load(path):
                 raise ValueError("Token mismatch")
         elif r["total_tokens"]:
             raise ValueError("Incomplete total")
-    with path.with_name("ca35-attribution.csv").open(newline="") as f:
+    with path.with_name(attribution_name).open(newline="") as f:
         attribution = list(csv.DictReader(f))
     if len(attribution) != len(rows):
         raise ValueError("Missing attribution")
@@ -69,25 +69,39 @@ def score(rows, key):
     return f"{sum(r[key] == 'True' for r in rows)}/{len(rows)}"
 
 
-def table(rows):
+def table(rows, *, hosts=HOSTS, arms=ARMS, campaign=35):
+    total_slots = sum(len(order) for _, _, order in hosts.values())
+    guided_only = campaign == 36
+    heading = (
+        "Does a short startup hint help?"
+        if guided_only
+        else "Does clearer wording change tool use?"
+    )
+    intro = (
+        "Both modes offer the same pace tool and direct bench access. Guided adds a short startup hint about reusing beat measurements."
+        if guided_only
+        else "All modes offer pace and direct bench access. The revised description names the raw files and shows how to specify conductances. Guided adds a startup hint. Each reported model tried each mode once per task."
+    )
+    comparison = "both modes" if guided_only else "all three modes"
+    use_heading = "Used in answer file" if guided_only else "Used pace"
     coverage = (
         {"mac": "Mac only", "ana": "Ana only"}.get(rows[0]["host"], "")
-        if len(rows) == 6
+        if len(rows) != total_slots
         else "Both hosts"
     )
     lines = [
-        f'<p class="eyebrow">CA-35 · {coverage} · {len(rows)} of 12 attempts · Development pilot</p>',
-        "<h2>Does clearer wording change tool use?</h2>",
-        "<p>All modes offer pace and direct bench access. The revised description names the raw files and shows how to specify conductances. Guided adds a startup hint. Each reported model tried each mode once per task.</p>",
+        f'<p class="eyebrow">CA-{campaign} · {coverage} · {len(rows)} of {total_slots} attempts · Development pilot</p>',
+        f"<h2>{heading}</h2>",
+        f"<p>{intro}</p>",
     ]
     matched = {(r["host"], r["task"]) for r in rows}
     for r in rows:
         if r["accepted"] != "True" or r["usage_complete"] != "True":
             matched.discard((r["host"], r["task"]))
     lines.append(
-        '<div style="overflow:auto"><table style="min-width:540px;table-layout:auto"><thead><tr><th>Mode</th><th>Passed</th><th>Used pace</th><th>Passed using pace</th><th>Matched tokens</th></tr></thead><tbody>'
+        f'<div style="overflow:auto"><table style="min-width:540px;table-layout:auto"><thead><tr><th>Mode</th><th>Passed</th><th>{use_heading}</th><th>Passed using pace</th><th>Matched tokens</th></tr></thead><tbody>'
     )
-    for mode in ARMS.values():
+    for mode in arms.values():
         group = [r for r in rows if r["arm"] == mode.lower()]
         both = sum(r["accepted"] == r["substantive_use"] == "True" for r in group)
         tokens = sum(
@@ -99,17 +113,17 @@ def table(rows):
         )
     lines.append("</tbody></table></div>")
     lines.append(
-        f"<p>Pass and use counts include every attempt. Matched tokens sum the {len(matched)} of {len(rows) // 3} model–task combinations where all three modes passed with complete usage. Guided use includes explicit advice.</p>"
+        f"<p>Pass and use counts include every attempt. Matched tokens sum the {len(matched)} of {len(rows) // len(arms)} model–task combinations where {comparison} passed with complete usage. Guided use includes explicit advice.</p>"
     )
     for tier, task in (("2", "Pacing"), ("3", "Conductance")):
         lines.extend(
             [
-                f'<h3 id="ca35-tier{tier}">Tier {tier} · {task}</h3>',
+                f'<h3 id="ca{campaign}-tier{tier}">Tier {tier} · {task}</h3>',
                 '<div style="overflow:auto"><table style="min-width:640px;table-layout:auto"><thead><tr><th>Model</th><th>Mode</th><th>First route</th><th>Calls</th><th>Used in answer</th><th>Outcome</th><th>Seconds</th><th>Tokens</th></tr></thead><tbody>',
             ]
         )
-        for host, (model, _, _) in HOSTS.items():
-            for arm in ARMS.values():
+        for host, (model, _, _) in hosts.items():
+            for arm in arms.values():
                 for r in rows:
                     if (r["tier"], r["host"], r["arm"]) != (tier, host, arm.lower()):
                         continue
@@ -140,17 +154,19 @@ def table(rows):
     return "\n".join(lines)
 
 
-def render(raw, rows):
-    if raw.count(START) != 1 or raw.count(END) != 1:
+def render(raw, rows, *, hosts=HOSTS, arms=ARMS, campaign=35):
+    start = f"<!-- ca{campaign} results -->"
+    end = f"<!-- /ca{campaign} results -->"
+    if raw.count(start) != 1 or raw.count(end) != 1:
         raise ValueError("Missing results section")
     return (
-        raw.split(START)[0]
-        + START
+        raw.split(start)[0]
+        + start
         + "\n"
-        + table(rows)
+        + table(rows, hosts=hosts, arms=arms, campaign=campaign)
         + "\n"
-        + END
-        + raw.split(END)[1]
+        + end
+        + raw.split(end)[1]
     )
 
 
