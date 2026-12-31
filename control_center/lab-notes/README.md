@@ -10,6 +10,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 | [CA-34 guardrails](ca34-guardrails.md) | Fresh example selection and independent review |
 | [Manuscript outline](manuscript-outline.md) | Historical evidence and prospective questions |
 | [Methods and limitations](methods-limitations.md) | Initial manuscript draft with historical and prospective stages separated |
+| [CA-36 pacing guidance pilot](ca36-pilot.md) | Four matched pairs with verified simulation route, contribution and measurement reuse |
 | [CA-35 combined report](ca35-results.md) | [Attempts](ca35-attempts.csv) · [Execution](ca35-execution.csv) · [Attribution](ca35-attribution.csv) |
 | [CA-35 adoption diagnostic](ca35-pilot.md) | Twelve planned attempts with separate voluntary and assisted use |
 | [CA-32 combined results](ca32-results.md) | [Attempts](ca32-attempts.csv) · [Execution](ca32-execution.csv) · [Attribution](ca32-attribution.csv) |

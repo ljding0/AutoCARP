@@ -1,8 +1,12 @@
 # Paper evidence index
 
-**CA-20 through CA-35 · 31 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
+**CA-20 through CA-36 · 31 December 2026** · [Notebook](index.html) · [Source digests](sources.json) · [Recording procedure](README.md)
 
 > **CA-20 grading erratum** — The grader could not inspect any of the 20 workflow reports. Eight outcomes were unresolved in the original evaluation. See the [separate diagnostic replay](#diagnostic-replay). [Read the affected slots and Tier 3 caveats](#grading-erratum) before interpreting acceptance.
+
+## CA-36 pacing guidance pilot
+
+[Prospective protocol](ca36-pilot.md) · Four matched pairs compare guided and revised conditions on the pinned CA-32 tasks.
 
 ## CA-35 adoption diagnostic
 
