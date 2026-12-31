@@ -1,0 +1,5 @@
+slot,simulation_source,linked_calls,returned_metrics_use,independent_trace_calculation,accepted,decision,arm,first_simulation_route,output_used_in_answer,guidance,evidence
+004,pace,2,chat only,False,False,nonuse,guided,pace,False,assisted,Responses 62 and 79 to correct chat JSON at 144. Required file absent.
+005,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 64 and 81 to answer write at 156.
+006,pace,2,direct use,False,True,voluntary,revised,pace,True,unassisted,Responses 56 and 75 to answer write at 157.
+007,pace,2,direct use,False,True,assisted,guided,pace,True,assisted,Responses 91 and 110 through arithmetic at 249 to answer write at 292.
