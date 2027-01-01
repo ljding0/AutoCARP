@@ -129,4 +129,18 @@ The original supervisor stopped during slot 004 when it tried to enumerate a dir
 
 The provenance bundle retains the exact runtime inventories, admissions and release digests for both segments and the original incident receipt digest. [Ana runtime segments](ca38-combined/runtime-segments.json) · [Ana public audit](ca38-combined/ana-public-audit.json) · [Mac public audit](ca38-combined/mac-public-audit.json)
 
+### Verified Ana failure breakdown
+
+| Evidence | Native Pi | AutoCARP |
+|---|---:|---:|
+| Audited grades | 11 | 12 |
+| Time limits | 11 | 11 |
+| Answer absent at closure | 11 | 10 |
+| Timely complete seals | 0 | 2 |
+| Complete seals that passed provenance and failed scientific grading | 0 | 2 |
+| Attempts with a zero-exit simulator invocation | 5 | 6 |
+| Complete usage records | 4 | 7 |
+
+One of the two installed attempts with a timely seal reached the time limit. The other ended with an answer mismatch. Eleven installed attempts started MCP calls, and nine recorded a successful MCP response. The available lineage leaves contribution to the submitted answer unresolved.
+
 The Mac-only report and its independently reviewed failure breakdown are separate evidence. [Mac-only evidence](ca38-mac-results.md)
