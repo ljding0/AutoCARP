@@ -6,6 +6,8 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-39 Mistral development protocol](ca39-protocol.md) | Four exposed workflows, three arms and two gated blocks |
+| [CA-38 interpretation](ca38-interpretation.md) | Independent aggregates on contract disclosure, simulator access and public controls |
 | [CA-38 combined results](ca38-results.md) | [Dashboard](../stages/ca-38/combined-terminal-dashboard.html) · [Attempts](ca38-combined/attempts.csv) · 71 audited grades across 72 assignments |
 | [CA-38 Mac-only checkpoint](ca38-mac-results.md) | [Dashboard](../stages/ca-38/mac-partial-dashboard.html) · [Attempts](ca38-mac/attempts.csv) · 48 audited Mac grades |
 | [CA-38 prospective reporting](ca38-reporting.md) | Public schema, assigned-pair outcome bounds and synthetic validator |
