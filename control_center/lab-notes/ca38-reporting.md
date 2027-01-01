@@ -119,6 +119,12 @@ Keep the original design bytes and assigned denominator when a host stops. Prese
 
 Use an independently bound partial Ana bundle with the published Mac bundle if the continuation ends before all slots close. In the publication note, identify the last sealed slot, the admitted incomplete slot and the untouched or separately released range. Record the reviewed runner or release change and its cutover slot, if a continuation occurs. Keep the incident basis and any later reconciliation alongside the export provenance. After a continuation, the reviewer can bind a single Ana bundle covering the original and continued scopes. Preserve the earlier Ana rows by slot and use the same Mac audit for either view.
 
+### Report terminal coverage with one unresolved grade
+
+After the continuation and independent audit close, retain the reviewed Ana `runtime-segments.json` next to the reconciled export. It binds the original and continuation inventories, admissions, and releases, the graded slots in each segment, and the independently reviewed incident digest to the audited Ana attempt bytes. Report the correction boundary as part of provenance.
+
+Pass `--ana-runtime-segments reconciled/runtime-segments.json` to either renderer format. The renderer checks both audit statements, the Ana export digest, the original and continuation slot coverage, and that the admitted incident is the only unresolved grade. The report then labels the run terminal with one unresolved grade and includes task, family and workload results and the prospective threshold intervals. The 36 assigned pairs and 72 slots remain the reporting denominators.
+
 The next reporting milestone is a schema-compatible public export tied to the frozen release and independent audit. Terminal publication follows the receipt reconciliation and renderer checks.
 
 [Validator](ca38_reporting.py) · [Host reconciliation](ca38_reconcile.py) · [Dashboard renderer](ca38_render.py) · [Synthetic tests](test_ca38_reporting.py)

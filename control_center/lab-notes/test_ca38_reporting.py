@@ -383,6 +383,47 @@ class ReconciliationTests(unittest.TestCase):
         self.assertIn("ana 4/24, mac 48/48", markdown)
         self.assertNotIn("Prospective release evidence targets", markdown)
 
+    def test_terminal_audits_with_one_unknown_render_targets_and_both_runtime_segments(self):
+        self.set_fixture(profile_major=True)
+        mac, _, _ = self.export("mac")
+        ana, _, manifest = self.export("ana", unknown={4})
+        output = self.directory/"terminal"
+        segments = self.directory/"runtime-segments.json"
+        first, second = list(range(5)), list(range(5, 24))
+        provenance = {
+            "host": "ana", "plan": "1" * 64, "incident": "2" * 64,
+            "interrupted_slot": 4, "interrupted_state": "no_frozen_verdict",
+            "attempts_sha256": manifest["attempts_sha256"],
+            "source_segments": [
+                dict(slots=first, observed=first[:-1], inventory="3"*64, admission="4"*64, release="5"*64),
+                dict(slots=second, observed=second, inventory="6"*64, admission="7"*64, release="8"*64),
+            ],
+        }
+        segments.write_bytes(reconciliation.canonical_json(provenance))
+        manifest.update(plan=provenance["plan"], incident_sha256=provenance["incident"],
+                        runtime_segments_sha256=reconciliation.hash_bytes(segments.read_bytes()))
+        (ana/reconciliation.AUDIT_NAME).write_bytes(reconciliation.canonical_json(manifest))
+        reconciliation.write_bundle(output, *reconciliation.reconcile([mac, ana]))
+        args = ("--ana-runtime-segments", str(segments))
+        page = self.render_bundle(output, *args)
+        self.assertIn("CA-38 terminal paired benchmark · One unresolved grade", page)
+        self.assertIn("Reviewed slot scope 71/72", page)
+        self.assertIn("Prospective release evidence targets", page)
+        markdown = self.render_bundle(output, *args, "--format", "markdown")
+        self.assertTrue(markdown.startswith("# CA-38 terminal results · One unresolved grade\n"))
+        self.assertIn("ana 23/24, mac 48/48", markdown)
+        self.assertIn("| T12 | 3 | 3/3 | 3/3 | 3 |", markdown)
+        self.assertIn("| Overall | 36 | 35/35 | 36/36 | 35 | 0 | 0 | 0 | 1 | 0 to 1 | +0.00 to +2.78 |", markdown)
+        self.assertIn("| Net wins across all pairs | At least 4 | 0 to 1 | Below target |", markdown)
+        provenance["attempts_sha256"] = "0" * 64
+        segments.write_bytes(reconciliation.canonical_json(provenance))
+        with self.assertRaises(ValueError):
+            dashboard.audit_status(output/reconciliation.AUDIT_NAME, (output/"design.csv").read_bytes(),
+                                   (output/"attempts.csv").read_bytes(), self.assignments,
+                                   reporting.validate_attempts(
+                                       reporting.read_csv(output/"attempts.csv", reporting.ATTEMPTS),
+                                       self.assignments), segments)
+
     def test_conflicting_host_exports_and_design_are_rejected(self):
         mac, _, _ = self.export("mac")
         conflicting, _, _ = self.export(

@@ -6,9 +6,10 @@ from html import escape
 import json
 from pathlib import Path
 
-from ca38_reconcile import hash_bytes, validate_export_audit
+from ca38_reconcile import hash_bytes, valid_digest, validate_export_audit
 from ca38_reporting import (
-    ARMS, ATTEMPTS, DESIGN, INSTALLED, NATIVE, parse_csv, report, validate_attempts, validate_design,
+    ARMS, ATTEMPTS, DESIGN, INSTALLED, NATIVE, parse_csv, report, require, validate_attempts,
+    validate_design,
 )
 
 GROUPS = (
@@ -36,15 +37,67 @@ code{overflow-wrap:anywhere}a{color:inherit}small{font-size:.85rem}
 """
 
 
-def audit_status(path, design_bytes, attempt_bytes, assignments, rows):
+def terminal_incident(raw, audits, assignments, rows):
+    provenance = json.loads(raw)
+    require(isinstance(provenance, dict) and provenance.get("host") == "ana",
+            "expected Ana terminal runtime provenance")
+    require(len(audits) == 2, "terminal incident requires both host audit statements")
+    ana = next(audit for audit in audits if audit["host"] == "ana")
+    require(hash_bytes(raw) == ana.get("runtime_segments_sha256"),
+            "Ana runtime provenance digest does not match the independent audit")
+    require(provenance.get("attempts_sha256") == ana["attempts_sha256"],
+            "runtime provenance does not bind the audited Ana attempt bytes")
+    require(all(valid_digest(provenance.get(key)) for key in ("plan", "incident")),
+            "runtime provenance needs plan and incident digests")
+    require(provenance["plan"] == ana.get("plan") and provenance["incident"] == ana.get("incident_sha256"),
+            "Ana plan or incident does not match the independent audit")
+    slot = provenance.get("interrupted_slot")
+    require(type(slot) is int and slot in assignments and assignments[slot][0]["host"] == "ana",
+            "runtime provenance has an invalid interrupted slot")
+    require(provenance.get("interrupted_state") == "no_frozen_verdict",
+            "runtime provenance needs an unresolved incident disposition")
+    require({number for number, row in rows.items() if not row["grade"]} == {slot},
+            "the interrupted slot must be the sole unresolved grade")
+    segments = provenance.get("source_segments")
+    require(isinstance(segments, list) and len(segments) == 2, "expected two Ana runtime segments")
+    covered = set()
+    for segment in segments:
+        require(isinstance(segment, dict) and all(valid_digest(segment.get(key)) for key in
+                                                 ("inventory", "admission", "release")),
+                "invalid Ana runtime segment pins")
+        slots, observed = segment.get("slots"), segment.get("observed")
+        require(isinstance(slots, list) and isinstance(observed, list)
+                and all(type(number) is int and number in assignments for number in slots + observed),
+                "invalid Ana runtime segment slots")
+        require(len(slots) == len(set(slots)) and not covered.intersection(slots),
+                "overlapping Ana runtime segments")
+        require(observed == [number for number in slots if number != slot],
+                "runtime segment grade scope differs from the incident disposition")
+        covered.update(slots)
+    require(covered == {number for number, (pair, _) in assignments.items() if pair["host"] == "ana"},
+            "runtime segments do not cover the assigned Ana slots")
+    require(segments[0]["slots"] == sorted(number for number in covered if number <= slot)
+            and segments[1]["slots"] == sorted(number for number in covered if number > slot),
+            "runtime segment cutover differs from the incident boundary")
+    return slot
+
+
+def audit_status(path, design_bytes, attempt_bytes, assignments, rows, runtime_path=None):
     value = json.loads(path.read_text(encoding="utf-8"))
     scope = validate_export_audit(value, hash_bytes(design_bytes), hash_bytes(attempt_bytes), assignments, rows)
     coverage = f"Reviewed slot scope {len(scope)}/{len(rows)}."
     if "source_audits" not in value:
-        return f"Independent audit {value['audit_sha256']}. {coverage}", False
+        require(runtime_path is None, "terminal runtime provenance requires a reconciled export")
+        return f"Independent audit {value['audit_sha256']}. {coverage}", False, None
     hosts = ", ".join(source["host"] for source in value["source_audits"])
     status = f"Reconciled host audits ({hosts}). {coverage} Reconciliation SHA-256 {value['reconciliation_sha256']}."
-    return status, len(scope) == len(rows) and len(value["source_audits"]) == 2
+    if runtime_path is None:
+        return status, len(scope) == len(rows) and len(value["source_audits"]) == 2, None
+    raw = runtime_path.read_bytes()
+    unknown = terminal_incident(raw, value["source_audits"], assignments, rows)
+    status += (f" Terminal coverage includes unresolved slot {unknown:03}. "
+               f"Ana runtime provenance SHA-256 {hash_bytes(raw)}.")
+    return status, True, unknown
 
 
 def cell(value):
@@ -171,12 +224,15 @@ def family_review(summary):
     return " ".join(parts)
 
 
-def render(design, attempts, data, status, *, complete_audit=False):
+def render(design, attempts, data, status, *, complete_audit=False, terminal_unresolved=None):
     summary = data["summary"]
     suite = summary["suite"]
     grades = grade_coverage(suite)
     coverage = f"{grades} of {suite['assigned_attempts']} assigned attempts have observed grades."
-    title = "CA-38 partial paired benchmark" if grades < suite["assigned_attempts"] else "CA-38 paired benchmark"
+    if terminal_unresolved is not None:
+        title = "CA-38 terminal paired benchmark · One unresolved grade"
+    else:
+        title = "CA-38 partial paired benchmark" if grades < suite["assigned_attempts"] else "CA-38 paired benchmark"
     parts = [
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
@@ -243,12 +299,16 @@ def markdown_table(headers, rows):
     return lines
 
 
-def render_markdown(design, attempts, data, status, *, synthetic=False, complete_audit=False):
+def render_markdown(design, attempts, data, status, *, synthetic=False, complete_audit=False,
+                    terminal_unresolved=None):
     summary = data["summary"]
     suite = summary["suite"]
     grades = grade_coverage(suite)
     assigned = suite["assigned_attempts"]
-    title = "CA-38 partial results" if grades < assigned else "CA-38 results"
+    if terminal_unresolved is not None:
+        title = "CA-38 terminal results · One unresolved grade"
+    else:
+        title = "CA-38 partial results" if grades < assigned else "CA-38 results"
     if synthetic:
         title += " · Synthetic preview"
     host_slots = {}
@@ -323,6 +383,8 @@ def main():
     source.add_argument("--synthetic", action="store_true", help="label the page as a synthetic fixture")
     source.add_argument("--audit-manifest", type=Path, help="manifest identifying the independently audited export")
     parser.add_argument("--format", choices=("html", "markdown"), default="html")
+    parser.add_argument("--ana-runtime-segments", type=Path,
+                        help="reviewed terminal Ana provenance for an unresolved incident")
     args = parser.parse_args()
     try:
         design_bytes = args.design_csv.read_bytes()
@@ -331,18 +393,21 @@ def main():
         assignments = validate_design(design)
         attempts = validate_attempts(parse_csv(attempt_bytes, ATTEMPTS, args.attempts_csv.name), assignments)
         complete_audit = False
+        terminal_unresolved = None
         if args.synthetic:
+            require(args.ana_runtime_segments is None, "terminal runtime provenance requires an audit manifest")
             status = "Synthetic preview. Values are fixture data."
         else:
-            status, complete_audit = audit_status(
-                args.audit_manifest, design_bytes, attempt_bytes, assignments, attempts
+            status, complete_audit, terminal_unresolved = audit_status(
+                args.audit_manifest, design_bytes, attempt_bytes, assignments, attempts, args.ana_runtime_segments
             )
         data = report(design, attempts)
         if args.format == "markdown":
             print(render_markdown(design, attempts, data, status, synthetic=args.synthetic,
-                                  complete_audit=complete_audit), end="")
+                                  complete_audit=complete_audit, terminal_unresolved=terminal_unresolved), end="")
         else:
-            print(render(design, attempts, data, status, complete_audit=complete_audit), end="")
+            print(render(design, attempts, data, status, complete_audit=complete_audit,
+                         terminal_unresolved=terminal_unresolved), end="")
     except (OSError, ValueError, InvalidOperation) as exc:
         parser.exit(1, f"CA-38 dashboard validation failed: {exc}\n")
 

@@ -1,0 +1,3 @@
+# Preserve the independently audited bytes and the reconciled manifest.
+*.csv -text whitespace=cr-at-eol
+*.json -text

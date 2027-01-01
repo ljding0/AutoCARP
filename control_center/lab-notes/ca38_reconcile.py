@@ -16,6 +16,7 @@ from ca38_reporting import (
 
 HOST_COUNTS = {"ana": 24, "mac": 48}
 AUDIT_NAME = "public-audit.json"
+RUNTIME_PINS = ("plan", "incident_sha256", "runtime_segments_sha256")
 
 
 def hash_bytes(raw):
@@ -119,6 +120,10 @@ def reconcile(folders):
             "audit_sha256": audit["audit_sha256"], "audited_slots": sorted(scope),
             "manifest_sha256": hash_bytes(raw_manifest),
         }
+        for key in RUNTIME_PINS:
+            if key in audit:
+                require(valid_digest(audit[key]), f"{host}: invalid {key}")
+                sources[host][key] = audit[key]
 
     require(bool(sources), "expected at least one audited export")
     for slot, (pair, arm) in assignments.items():
