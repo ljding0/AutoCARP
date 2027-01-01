@@ -6,6 +6,7 @@ Open [the notebook](index.html) locally or from the [control center](http://127.
 
 | File | Unit of observation |
 |---|---|
+| [CA-38 prospective reporting](ca38-reporting.md) | Public schema, assigned-pair outcome bounds and synthetic validator |
 | [CA-33 reporting plan](ca33-reporting.md) | Conditional matched replication |
 | [CA-34 guardrails](ca34-guardrails.md) | Fresh example selection and independent review |
 | [Manuscript outline](manuscript-outline.md) | Historical evidence and prospective questions |
