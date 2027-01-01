@@ -959,7 +959,7 @@ globalThis.autocarpRoadmap = {
       "title": "Prepare a fresh release benchmark across openCARP workflows",
       "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "All ten execution references regenerated. The Mac broker passed six independent science checks, and the frozen 72-slot plan is in bound offline preflight. Gemma 4 31B IT NVFP4 is confirmed as the third profile on Mac.",
+      "summary": "The Mac lane passed 48 bound offline checks. Its first startup stopped before actor spawn. A corrected runner and Ana target preflight are pending. Gemma 4 31B IT NVFP4 is confirmed as the third profile on Mac.",
       "depends_on": [
         "CA-36"
       ],
@@ -969,7 +969,7 @@ globalThis.autocarpRoadmap = {
         "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
       ],
       "evidence": [
-        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. Public broker rehearsals passed on both hosts. Public subprocess controls verified timely capture, preservation of a valid file before timeout and rejection of late, replaced and wrong-slot files. Mac and Ana require verified host evidence before their scored attempts. The Mac lane is in offline preflight and Ana is awaiting SSH authentication."
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. Public broker rehearsals passed on both hosts. Public subprocess controls verified timely capture, preservation of a valid file before timeout and rejection of late, replaced and wrong-slot files. Mac and Ana require verified host evidence before their scored attempts. The reviewer confirmed the Mac startup incident occurred before model contact. Ana is awaiting SSH authentication."
       ]
     }
   ]
