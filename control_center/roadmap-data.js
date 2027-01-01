@@ -951,7 +951,7 @@ globalThis.autocarpRoadmap = {
         "Audit eight handoff and fallback attempts before twelve pacing and helper-applicable attempts. Report both matched comparisons and their shared slots."
       ],
       "evidence": [
-        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. The builder completed installed-wheel convention, fallback, delivery and handoff replay checks. Explicit Pi skill loading verified offline. Independent review pending."
+        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. Independent installed-wheel review passed focused convention, exact fallback, file structure and handoff replay checks. Managed cell-metrics must explicitly handle incompatible requests. Builder correction pending."
       ]
     },
     {
