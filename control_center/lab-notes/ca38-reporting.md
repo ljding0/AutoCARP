@@ -113,6 +113,12 @@ The reconciler verifies both CSV digests, exact design equality, the host assign
 
 The reconciled manifest records the union of audited slots, each source audit and manifest digest, the digests of the new CSVs and a `reconciliation_sha256` over the canonical manifest before that field was added. The renderer verifies the combined statement and labels the page with its reconciliation digest. The combination records the independently reviewed scopes. Publication follows receipt of the applicable independent audits.
 
+### Report an interrupted host
+
+Keep the original design bytes and assigned denominator when a host stops. Preserve each sealed grade and include the admitted incomplete slot on its original row. An admitted slot with independently verified incident evidence can carry an audit-covered public reason code or verified timing while its grade and outcome remain blank. Untouched rows have blank evidence fields and usage coverage `none`. A blank grade within the reviewed slot scope still contributes the full feasible pair bounds.
+
+Use an independently bound partial Ana bundle with the published Mac bundle if the continuation ends before all slots close. In the publication note, identify the last sealed slot, the admitted incomplete slot and the untouched or separately released range. Record the reviewed runner or release change and its cutover slot, if a continuation occurs. Keep the incident basis and any later reconciliation alongside the export provenance. After a continuation, the reviewer can bind a single Ana bundle covering the original and continued scopes. Preserve the earlier Ana rows by slot and use the same Mac audit for either view.
+
 The next reporting milestone is a schema-compatible public export tied to the frozen release and independent audit. Terminal publication follows the receipt reconciliation and renderer checks.
 
 [Validator](ca38_reporting.py) · [Host reconciliation](ca38_reconcile.py) · [Dashboard renderer](ca38_render.py) · [Synthetic tests](test_ca38_reporting.py)

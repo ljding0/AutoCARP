@@ -14,11 +14,13 @@ import ca38_render as dashboard
 import ca38_reconcile as reconciliation
 
 
-def fixture():
+def fixture(*, profile_major=False):
     design, attempts = [], []
-    for task in range(12):
-        for profile in range(3):
-            index = task * 3 + profile
+    minor_count = 12 if profile_major else 3
+    for major in range(36 // minor_count):
+        for minor in range(minor_count):
+            profile, task = (major, minor) if profile_major else (minor, major)
+            index = major * minor_count + minor
             pair = dict(
                 pair_id=f"P{index:02}", tier=str(2 + task % 2),
                 family=f"F{1 + task // 2}_fixture", task_id=f"T{task + 1:02}",
@@ -241,7 +243,10 @@ class ReconciliationTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name)
-        self.design, self.observed = fixture()
+        self.set_fixture()
+
+    def set_fixture(self, *, profile_major=False):
+        self.design, self.observed = fixture(profile_major=profile_major)
         self.assignments = reporting.validate_design(self.design)
         self.host_slots = {
             host: {slot for slot, (pair, _) in self.assignments.items() if pair["host"] == host}
@@ -340,6 +345,43 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(len(rows), 72)
         self.assertEqual({int(row["slot"]) for row in rows if row["evidence_state"] == "unobserved"}, unknown)
         self.assertEqual(len(audit["audited_slots"]), 50)
+
+    def test_admitted_unscored_slot_stays_distinct_from_untouched_slots(self):
+        self.set_fixture(profile_major=True)
+        self.assertEqual(self.host_slots["ana"], set(range(24)))
+        mac, _, _ = self.export("mac")
+
+        def admitted_incomplete(rows):
+            rows[4].update(failure_reason="supervisor_infrastructure", normal_exit="false")
+
+        ana, _, _ = self.export(
+            "ana", unknown=range(4, 24), scope=range(5), change=admitted_incomplete,
+        )
+        bundle = reconciliation.reconcile([mac, ana])
+        data = reporting.parse_csv(bundle[1], reporting.ATTEMPTS, "combined")
+        self.assertEqual(len(data), 72)
+        self.assertEqual(data[4]["evidence_state"], "unobserved")
+        self.assertEqual(data[4]["grade"], "")
+        self.assertEqual(data[4]["outcome"], "")
+        self.assertEqual(data[4]["failure_reason"], "supervisor_infrastructure")
+        self.assertEqual(data[4]["normal_exit"], "false")
+        for slot in range(5, 24):
+            self.assertEqual(data[slot]["evidence_state"], "unobserved")
+            self.assertEqual(data[slot]["failure_reason"], "")
+            self.assertEqual(data[slot]["grade"], "")
+        attempts = reporting.validate_attempts(data, self.assignments)
+        self.assertEqual(reconciliation.observed_slots(attempts), set(range(5)) | set(range(24, 72)))
+        suite = reporting.report(self.design, attempts)["summary"]["suite"]
+        self.assertEqual(suite["assigned_pairs"], 36)
+        self.assertEqual(suite["pair_counts"]["unresolved"], 10)
+        self.assertEqual(suite["net_win_bounds"], [-10, 10])
+        output = self.directory/"partial-ana"
+        reconciliation.write_bundle(output, *bundle)
+        markdown = self.render_bundle(output, "--format", "markdown")
+        self.assertIn("Reviewed slot scope 53/72", markdown)
+        self.assertIn("52/72 assigned attempts have observed grades", markdown)
+        self.assertIn("ana 4/24, mac 48/48", markdown)
+        self.assertNotIn("Prospective release evidence targets", markdown)
 
     def test_conflicting_host_exports_and_design_are_rejected(self):
         mac, _, _ = self.export("mac")
