@@ -30,3 +30,9 @@ Report paired wins and losses, both-pass and neither-pass, plus missing outcomes
 The practical evidence targets proposed before scoring are at least four net wins across all 36 pairs with positive differences in at least three workflow families and two profiles, and at least a 10 percentage point gain on the actual execution pairs with positive differences in at least two execution families. With ten execution tasks that is three net wins across 30 pairs. Review any family with two net losses. Wrong-protocol certification, invalid provenance or false delivery on a supported workflow blocks the affected shipping claim. The owner decides the release scope after the audit. Show sensitivity to omitting a task or family.
 
 The final freeze records the candidate, exact plan, private audit digest and admission conditions. The benchmarker and reviewer hold the exact fresh tasks and graders during product development. Historical studies remain available through the Control Center.
+
+## Mac admission
+
+The first startup stopped before the scored actor spawned. The independent reviewer verified the preserved incident and the corrected production startup. The corrected runner was the sole plan change. All 48 Mac assignments passed a fresh bound offline preflight before the benchmarker recorded the first scored request.
+
+The repinned plan SHA-256 is `f71ab6e346da5a736445287be57887da184664be18500ad2c1330abf678255cc`. The Mac preflight SHA-256 is `81122a7da2c286b25c9016238942dd54438f14a5400d140cb4288e5328fcebe8`. Ana retains its 24 original assignments and requires a separate target preflight and admission.
