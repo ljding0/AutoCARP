@@ -6,11 +6,24 @@ import subprocess
 from autocarp._worker import worker_command
 
 from autocarp import science
+from autocarp.apd_conventions import MANAGED_APD
 from autocarp.studies import run_study,replay_study,catalog,CATALOG
 
 
 def analyze_output(operation,path,options=None):
     opts=options or {}
+    if operation in ('cell-metrics', 'cell-summary') and 'required_measurement_convention' in opts:
+        required = opts['required_measurement_convention']
+        if not isinstance(required, str) or not required or len(required) > 128:
+            raise science.ScienceError('required_measurement_convention must be a nonempty convention ID of at most 128 characters')
+        if operation == 'cell-metrics' and opts.get('quantity', 'Vm') != 'Vm':
+            raise science.ScienceError('Managed APD convention selection requires quantity Vm')
+        if required != MANAGED_APD:
+            raise science.ScienceError(
+                f'Measurement convention {required!r} is unavailable for {operation}. '
+                f'This route supports {MANAGED_APD!r}. Keep the recorded files and '
+                'reanalyze them using the requested convention.'
+            )
     from autocarp.study_contract import ensure_writable
     for key in ('output','output_prefix'):
         if key in opts:ensure_writable(opts[key])

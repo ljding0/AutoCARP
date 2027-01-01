@@ -9,6 +9,8 @@ import struct
 import sys
 from pathlib import Path
 
+from autocarp.apd_conventions import managed_definition
+
 
 class ScienceError(ValueError):
     """An output cannot support the requested scientific measurement."""
@@ -153,6 +155,7 @@ def cell_metrics(header_path, bcl_ms, quantity='Vm'):
         beats.append(result)
     return {'source': trace['source'], 'field_sources': trace['field_sources'],
             'bcl_ms': bcl_ms, 'quantity': quantity, 'quantity_unit': trace['quantity_unit'],
+            **({'measurement_convention': managed_definition()} if quantity == 'Vm' else {}),
             'beats': beats, 'last_beat': beats[-1] if beats else None,
             'last_two_peak_difference': abs(beats[-1]['peak']-beats[-2]['peak']) if len(beats)>1 else None,
             'apd90_definition': 'Max dV/dt midpoint to first post-peak 90% repolarization crossing, linear interpolation, beat-start baseline',
@@ -301,9 +304,22 @@ def field_summary(path,threshold_mv=0.0):
 
 def cell_summary(header_path,bcl_ms):
     """Compact actual cell measurements, with explicit availability and units."""
-    vm=cell_metrics(header_path,bcl_ms,'Vm');fields=[line.split()[0].removesuffix('.bin').split('.')[-1] for line in Path(header_path).read_text().splitlines()[1:] if len(line.split())>=4];cai=cell_metrics(header_path,bcl_ms,'Cai') if 'Cai' in fields else None
-    sources={f['path']:f for f in vm['field_sources']+(cai['field_sources'] if cai else [])}
-    values={'complete_beats':len(vm['beats'])};units={'complete_beats':'1'};warnings=[]
+    vm = cell_metrics(header_path, bcl_ms, 'Vm')
+    fields = {
+        row[0].removesuffix('.bin').split('.')[-1]
+        for line in Path(header_path).read_text().splitlines()[1:]
+        if len(row := line.split()) >= 4
+    }
+    cai = None
+    warnings = []
+    if 'Cai' in fields:
+        try:
+            cai = cell_metrics(header_path, bcl_ms, 'Cai')
+        except (ScienceError, OSError) as exc:
+            warnings.append(f'Optional calcium measurement unavailable: {exc}')
+    sources = {f['path']: f for f in vm['field_sources'] + (cai['field_sources'] if cai else [])}
+    values = {'complete_beats': len(vm['beats'])}
+    units = {'complete_beats': '1'}
     if vm.get('last_beat'):
         last=vm['last_beat'];values.update(last_apd90_ms=last['apd90_ms'],last_peak_vm_mv=last['peak'],last_two_peak_difference_mv=vm['last_two_peak_difference'])
         units.update(last_apd90_ms='ms',last_peak_vm_mv='mV',last_two_peak_difference_mv='mV')
@@ -313,4 +329,5 @@ def cell_summary(header_path,bcl_ms):
         values.update(last_peak_cai_um=cai['last_beat']['peak'],last_minimum_cai_um=cai['last_beat']['minimum'],last_two_peak_difference_cai_um=cai['last_two_peak_difference'])
         units.update(last_peak_cai_um='uM',last_minimum_cai_um='uM',last_two_peak_difference_cai_um='uM')
     return {**values,'units':units,'bcl_ms':bcl_ms,'source':fingerprint(header_path),'field_sources':list(sources.values()),'calcium_available':cai is not None,'warnings':warnings,
+            'measurement_convention':vm['measurement_convention'],
             'apd90_definition':vm['apd90_definition'],'scientific_verification':'not_performed'}

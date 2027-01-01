@@ -742,11 +742,12 @@ def route_study(study_id: str | None = None, parameters: dict[str, Any] | None =
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def check_artifacts(workspace: str, answer: str | None = None, fields: list[str] | None = None,
-                    figures: list[str] | None = None, report: str | None = None, no_execution: bool = False) -> dict[str, Any]:
-    """Before submitting, check requested relative paths under an absolute workspace. Supply answer JSON and required top-level fields, figures (PNG and headered numeric plot CSV together) or PDF report. Set no_execution=true when claiming nothing ran. Check execution records and fix issues when ok=false."""
+                    figures: list[str] | None = None, report: str | None = None, no_execution: bool = False,
+                    answer_schema: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Before submitting, check requested relative paths under an absolute workspace. Supply answer JSON and required top-level fields or a self-contained answer_schema, figures (PNG and headered numeric plot CSV together) or PDF report. Set no_execution=true when claiming nothing ran. Check execution records and fix issues when ok=false."""
     from autocarp.submission import check_artifacts as check
     try:
-        return check(workspace, answer, fields, figures, report, no_execution)
+        return check(workspace, answer, fields, figures, report, no_execution, answer_schema=answer_schema)
     except ScienceError as error:
         return _error("check_artifacts", error)
 
@@ -803,7 +804,13 @@ def complete_study(workspace: Annotated[str, Field(description="Absolute root fo
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False,destructiveHint=False,idempotentHint=False,openWorldHint=False))
 def analyze_output(params: AnalyzeOutputInput) -> dict[str, Any]:
-    """Measure or plot actual cell/tissue/organ outputs using shared parsers. IGB clocks come from inc_t, never timedt. Plot writes PNG/PDF/CSV and a source-bound sidecar. No scientific convergence claim follows from execution alone."""
+    """Measure or plot actual cell/tissue/organ outputs using shared parsers.
+
+    For cell-metrics (Vm) or cell-summary, options.required_measurement_convention
+    can require bench-vm-max-dvdt-first-recovery-v1. Other explicit conventions
+    fail without changing the trace. IGB clocks come from inc_t, never timedt.
+    Plot writes PNG/PDF/CSV and a source-bound sidecar.
+    """
     from autocarp.science_api import analyze_output as analyze
     try:
         return {"ok":True,**analyze(params.operation,params.path,params.options)}

@@ -1,123 +1,90 @@
 ---
 name: autocarp-science
-description: Run, replay, analyze or report openCARP cell pacing, APD restitution, conduction velocity, Niederer tissue/slab and prepared organ studies. Use for single studies, multiple components, saved-state preparation/handoff, exact measured answers and plots, scientific PDF reports, and analysis of supplied Vm/IGB or CSV recordings. Check exact support, use native openCARP examples outside the catalog, and check requested files before delivery.
+description: Run, replay, analyze, or report openCARP studies and supplied recordings. Match the requested protocol and measurement convention, verify state handoff, and check required files before submission.
 ---
 
 # AutoCARP scientific workflow
 
-Read the request's models, protocols, component names and requested files before
-executing anything.
-
-For numeric CSVs call `analyze_output` once with `operation: trace-batch`, a
-directory path and options such as
-`{"files":["a.csv","b.csv"],"time":"t","time_unit":"ms","signals":{"V":"mV"},"thresholds":{"V":-30}}`.
-For a single CSV pass its path and omit files. Optional output writes fresh
-JSON with source hashes and returns a compact receipt. For long tables set
-`group_by` to label column names. Each group needs its own increasing clock. Use exact headers and declared units. Each whole
-trace uses the first sampled extrema, signed trapezoidal integral (signal ×
-time), time-weighted mean and optional linear crossings (strict before,
-inclusive after, empty if absent). No conversion or cycle inference.
-
-For multiple Vm fields use `activation-batch` with directory, files,
-threshold_mv and fresh output JSON. Read records[i].activation_ms by zero-based
-node (first interpolated upward crossing, null if absent). Each field keeps
-its own clock. Verify mesh correspondence separately.
-
-- Inspect a supplied state first with `inspect_state(state_path, target_model)`
-  using an absolute path. Stop the handoff on mismatch or uncertainty. Do not
-  generate a replacement or start an uninitialized run without authorization.
-- Preserve every explicit parameter and unit, including stimulus and time steps.
-  Pass the original settings as `required_parameters` alongside `parameters`
-  in `route_study`, `complete_study` or each workflow component. Never drop an
-  unsupported setting. For a specified native command use that exact protocol.
-- Before claiming nothing ran, pass `no_execution=true` to `check_artifacts`.
-  Reconcile managed records with direct commands and failed attempts. A blocked
-  later step does not erase earlier execution.
-
-## Outside the managed catalog
-
-For explicit native commands, custom protocols or unsupported models, skip
-catalog calls and managed workflow setup even for multiple runs. Managed
-pacing, restitution and cable studies accept tenTusscherPanfilov or
-DrouhardRoberge. Organ pacing accepts DrouhardRoberge. The Niederer slab
-uses its pinned model. For native work inspect the matching
-supplied tutorial first. Otherwise look under `$AUTOCARP_OPENCARP_ROOT/share/examples`.
-Copy the example and its auxiliary files into a fresh working directory. Inspect
-`"$AUTOCARP_CARPUTILS_PYTHON" run.py --help` there, or inspect
-`"$AUTOCARP_OPENCARP_ROOT/bin/bench" --help` for direct cell protocols.
-Run only an authorized exact match with the configured environment and requested
-settings. Record command, versions, input hashes and raw outputs. Check actual
-arrays and clocks even after a zero exit. If no exact match exists, stop and
-explain the gap. Never change the model or substitute a similar simulation.
-Supplied recordings require no simulation. Preserve managed seals and originals.
-
-## Managed work
-
-For exact schemas, resumable jobs, named outputs and reports see
-[managed examples](references/managed.md). Include requested paths in
-`delivery_options` up front. Preserve component IDs, indexes and sealed originals.
-Choose one route for the whole request:
+Read the requested models, settings, measurement definitions and deliverable paths first.
+Keep every explicit setting and unit. In managed calls pass the original settings as
+`required_parameters` alongside `parameters` for each component.
 
 | Request | Start here |
 | --- | --- |
-| Selected Vm traces, activation or probe speed | `probe_recording` (CSV, PNG, JSON) |
-| Whole-field Vm/IGB recording only | `analyze_recording(workspace, recording_path)`; no simulation |
-| One new cell, restitution, CV, slab or organ study | `complete_study` with explicit scientific parameters |
-| Multiple components, a paced-state handoff, or a requested report document | `complete_workflow` with **all** components before execution |
+| Supported explicit bench protocol | Focused `pace` if exposed by `autocarp-mcp --paced-analysis`, or `autocarp pace --paced-analysis --options '<JSON>'` |
+| One managed cell, restitution, CV, slab, or organ study | `complete_study` |
+| Multiple managed components, paced-state handoff, or report | `complete_workflow` with all components and requested paths |
+| Supplied recording | `analyze_output`, `analyze_recording`, or `probe_recording` according to the requested measurement |
 
-If support is uncertain, call `route_study` once with the exact study ID and
-parameters. Skip discovery for a known route. Use `list_studies` only for full
-schemas. A successful tool transport can still return `ok=false`. Inspect the
-reason and preserved outputs before continuing. Do not repeat failed requests.
+Focused pace supports DrouhardRoberge, tenTusscherPanfilov, Courtemanche
+and OHara with the documented conductance scales. Check all settings before
+running. The full MCP server exposes managed tools including `check_artifacts`.
+The focused server exposes only `pace`. Use the installed CLI for other
+operations if only the focused server is configured.
 
-## Before submitting
+For a supplied state, call `inspect_state` with its absolute path and target model.
+Stop the handoff if compatibility is uncertain or fails. Use a fresh destination
+for each run or replay. Preserve seals, original artifacts, and component IDs.
+Verify actual state loading and a source-bound measurement before claiming
+handoff success. See [managed examples](references/managed.md) for exact schemas.
 
-Check files together once they exist. Pass PNG and numeric plot CSV paths
-together in `figures`. After a successful check, finish without repeating it.
-Call `check_artifacts` with the absolute workspace and only the requested relative
-paths. Example arguments for an answer, a required field, a plot and a PDF:
+## Match the measurement before using it
 
-```json
-{"workspace":"/absolute/project","answer":"measurements.json","fields":["duration_ms"],"figures":["trace.png","trace.csv"],"report":"report/report.pdf"}
-```
+Verify the model, stimulus, time steps and other protocol settings separately
+from the measurement definition. Check the returned `measurement_convention`,
+units, time origin, window, capture, and available measurements. Two built-in
+Vm conventions are:
 
-CLI equivalents are `autocarp route cell-pacing` and
-`autocarp check-artifacts . --answer measurements.json --field duration_ms --figure trace.png --figure trace.csv --report report/report.pdf`.
-Repeat `--field` or `--figure` as needed. Correct missing or invalid files from
-existing evidence. This checks structure only. Verify units, numbers, requested
-nodes, time axes, report claims and source links separately. Finish with a
-normal reply linking the requested files.
+- `bench-vm-stimulus-threshold-sustained-v1` from focused pace. Stimulus-relative
+  −20 mV onset, baseline from [−10, 0) ms, peak in [0, 30] ms,
+  amplitude ≥70 mV, sustained recovery through the observed beat window.
+  Check `clipped`, capture, and null durations.
+- `bench-vm-max-dvdt-first-recovery-v1` from managed cell metrics. Complete
+  BCL windows, first-sample baseline, maximum dV/dt segment midpoint,
+  amplitude >40 mV, first interpolated APD90 recovery.
 
-## Scientific rules
+Pass `required_measurement_convention` to focused pace when the request specifies
+an exact convention. Reuse returned values when they match the requested
+definition. If only the simulation matches, keep the raw trace and analyze it
+using the requested convention. Use `analyze_output` with `cell-metrics` and
+the exact BCL. Set `options.required_measurement_convention` to
+`bench-vm-max-dvdt-first-recovery-v1` when the task calls for that definition.
+Managed cell metrics and summaries reject any other explicit ID. Calculate
+from saved time and Vm samples for other definitions. Report unresolved measurements.
 
-- `conduction-velocity` measures without tuning by default. For calibration set
-  `converge=1`; set explicit `acceptance.speed_abs_tolerance_m_per_s` when
-  requested. Keep target and achieved speed separate; formatted `results.dat`
-  alone can hide precision needed for a tolerance decision.
-- Cable calibration does not set conductivities in a separate Niederer slab.
-- A .pts file has no unit metadata: use the input's stated coordinate unit.
-  IGB times come from org_t/inc_t, not dim_t, timedt or a requested endpoint.
-- APD90 uses complete pacing windows and starts at the midpoint of adjacent
-  **sample times** where ΔVm/Δt is maximal: `(t[i-1] + t[i]) / 2`. This is not
-  a 50%-voltage crossing. Prefer the core's measured APD result and complete-
-  window count. Do not discard an initial complete recorded window as
-  equilibration unless the requested protocol specifies that exclusion. It requires a
-  >40 mV Vm excursion and an interpolated 90% repolarization crossing. Subthreshold or
-  incomplete responses yield null, never zero. Peak similarity does not prove
-  full-state convergence. Supported bench model calcium units are uM.
-- Activation is the first interpolated upward threshold crossing over the whole
-  field. Unactivated nodes stay unactivated. A partial window or sampled image
-  does not establish full-heart activation.
-- Restitution pairs APD(n) with preceding DI(n-1), pinned column 6. No captured
-  S2 response means no measured DI/APD curve; do not invent points.
-- Movies show actual saved frames and sampled volume nodes, not an anatomical
-  surface. Disclose playback speed, isotropic conductivities, placeholder fibers
-  and other simplifications. Exact replay establishes repeatability only.
-- Originals are sealed and snapshotted automatically. Put derived outputs
-  outside them. Seals detect accidental edits; they are not an OS sandbox.
-- Never publish raw simulator logs/buildinfo. Keep private logs and publish
-  source hashes plus minimal extracted evidence.
+## Exact native fallback
 
-For individual operations, custom trace nodes, maps, animations, manual report
-schemas or low-level execution, read [the scientific reference](references/science-reference.md).
-Use those operations when the managed path does not cover the requested work.
+Use the exact supplied native command or inspect the matching upstream example
+under `$AUTOCARP_OPENCARP_ROOT/share/examples`. For cell protocols inspect the
+configured bench with `--help`. For tutorials copy the full example to a fresh
+directory and invoke its `run.py` using `$AUTOCARP_CARPUTILS_PYTHON` and the
+configured settings. Preserve every requested parameter, input and dependency.
+If support is uncertain, ask `route_study` once with exact inputs. A native
+route ends catalog discovery. If no exact native route is available, report the
+gap. Record the actual command and check the raw arrays and clocks after execution.
+
+For numeric CSV batches use `analyze_output` with `trace-batch`, the real column
+names and explicit units. For grouped CSV use `group_by` with an increasing clock
+in each group. For multiple Vm fields use `activation-batch` with explicit
+`threshold_mv` and matching mesh correspondence. Read measured times from the
+saved clock. See the [scientific reference](references/science-reference.md).
+
+## Finish
+
+Save the requested deliverables at their exact relative paths. Then call
+`check_artifacts` once with the absolute workspace and the requested files.
+For example, the CLI equivalent for an answer with a required field is
+`autocarp check-artifacts . --answer answer.json --field duration_ms`.
+Pass `answer_schema` (CLI `--answer-schema`) when the request supplies a JSON
+Schema. Include all requested PNG and numeric plot CSV files and any PDF.
+Fix any missing or invalid file using the recorded evidence and check again.
+A structural pass checks delivery. Verify numeric values and units separately.
+After the check passes, finish with a normal reply linking the delivered files.
+Use `no_execution=true` when verifying a claim that nothing ran. Reconcile
+managed records with any direct simulator attempts before making that claim.
+
+For CV, enable calibration only when requested. Keep target and achieved speed
+separate. Restitution pairs APD(n) with preceding DI(n−1) on captured beats.
+For IGB timings use the saved origin and interval. For mesh coordinates use the
+declared unit. Check full recordings before claiming whole-tissue activation.
+Report modeling simplifications and keep raw logs private.

@@ -218,6 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     check.add_argument("workspace", type=Path)
     check.add_argument("--answer")
     check.add_argument("--field", action="append")
+    check.add_argument("--answer-schema", type=json.loads, help="Self-contained JSON Schema for the answer object")
     check.add_argument("--figure", action="append", help="Repeat for each PNG and numeric plot CSV")
     check.add_argument("--report")
     check.add_argument("--no-execution",action="store_true")
@@ -294,7 +295,7 @@ def main(argv: list[str] | None = None) -> int:
                 from autocarp.protocol_guard import inspect_state
                 result = inspect_state(args.state_path.absolute(), args.target_model)
             else:
-                result = check_artifacts(args.workspace.absolute(), args.answer, args.field, args.figure, args.report, args.no_execution)
+                result = check_artifacts(args.workspace.absolute(), args.answer, args.field, args.figure, args.report, args.no_execution, answer_schema=args.answer_schema)
         except Exception as error:
             return _error(args, error)
         print(json.dumps(result))

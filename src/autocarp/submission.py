@@ -1,13 +1,14 @@
 """Read-only routing and structural checks for requested research deliverables."""
 
 import csv
+import hashlib
 import math
 
 from autocarp.science import ScienceError
 from autocarp.protocol_guard import require_explicit, inspect_state, execution_evidence
 from autocarp.studies import CATALOG
 from autocarp.study_contract import UnsupportedModel, parameter_schema, resolve_parameters
-from autocarp.workflow_export import inside, load_json, workspace_path
+from autocarp.workflow_export import inside, json_bytes, parse_json, relative, workspace_path
 
 NATIVE = (
     "Skip further catalog calls. Check any supplied state against the requested model first. "
@@ -71,8 +72,9 @@ def route_study(
     )
 
 
-def _answer(path, keys):
-    obj = load_json(path)
+def _answer(path, keys, schema):
+    data = json_bytes(path)
+    obj = parse_json(data)
     if not isinstance(obj, dict) or not obj:
         raise ScienceError(
             "Write a nonempty JSON object with the requested measurements"
@@ -82,7 +84,23 @@ def _answer(path, keys):
         raise ScienceError(
             "Add missing answer fields from source measurements: " + ", ".join(missing)
         )
-    return dict(fields=len(obj))
+    if schema is not None:
+        from jsonschema import Draft202012Validator
+        from jsonschema.exceptions import SchemaError, ValidationError
+        from referencing import Registry
+        from referencing.exceptions import Unresolvable
+
+        try:
+            Draft202012Validator.check_schema(schema)
+            Draft202012Validator(schema, registry=Registry()).validate(obj)
+        except SchemaError as exc:
+            raise ScienceError("Correct the supplied answer schema") from exc
+        except Unresolvable as exc:
+            raise ScienceError("Use self-contained answer schemas with local references") from exc
+        except ValidationError as exc:
+            where = ".".join(map(str, exc.absolute_path)) or "answer"
+            raise ScienceError(f"Answer schema failed at {where}: {exc.validator}") from exc
+    return dict(fields=len(obj), bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
 
 
 def _series(path):
@@ -138,11 +156,13 @@ def _report(path):
 
 
 def check_artifacts(
-    workspace, answer=None, fields=None, figures=None, report=None, no_execution=False
+    workspace, answer=None, fields=None, figures=None, report=None, no_execution=False, *, answer_schema=None
 ):
     root = workspace_path(workspace)
-    if fields and not answer:
+    if (fields or answer_schema is not None) and not answer:
         raise ScienceError("Specify the answer JSON path for required fields")
+    if answer_schema is not None and not isinstance(answer_schema, dict):
+        raise ScienceError("Answer schema must be a JSON object")
     if not (answer or figures or report):
         raise ScienceError(
             "Specify at least one requested answer, figure or report path"
@@ -153,6 +173,9 @@ def check_artifacts(
         item = dict(kind=kind, path=name)
         items.append(item)
         try:
+            requested = root / relative(name)
+            if not requested.exists() and not requested.is_symlink():
+                raise ScienceError(f"Missing required {kind} file: {name}")
             path = inside(root, name)
             if path != root / name:
                 raise ScienceError("Use an unaliased workspace path")
@@ -170,8 +193,8 @@ def check_artifacts(
         check(
             "answer",
             answer,
-            lambda p: _answer(p, fields or []),
-            "Write finite JSON at this relative path and check field names.",
+            lambda p: _answer(p, fields or [], answer_schema),
+            "Save the requested JSON object at this path with the required fields and types. Check it against the raw measurements.",
         )
     for name in figures or []:
         if str(name).lower().endswith(".csv"):

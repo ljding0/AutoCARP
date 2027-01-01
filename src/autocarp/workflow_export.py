@@ -50,7 +50,7 @@ def output_path(root,value=None,prefix='evidence-index'):
     return path
 
 
-def load_json(path):
+def parse_json(data):
     def unique(pairs):
         value={}
         for k,v in pairs:
@@ -59,11 +59,24 @@ def load_json(path):
         return value
     def bad(_):raise ScienceError('Evidence JSON must be finite')
     try:
-        if path.stat().st_size>20*1024*1024:raise ScienceError('Evidence JSON exceeds 20 MiB')
-        value=json.loads(path.read_text(encoding='utf-8'),object_pairs_hook=unique,parse_constant=bad)
+        if len(data)>20*1024*1024:raise ScienceError('Evidence JSON exceeds 20 MiB')
+        value=json.loads(data.decode('utf-8'),object_pairs_hook=unique,parse_constant=bad)
         json.dumps(value,allow_nan=False)
         return value
     except (OSError,UnicodeError,ValueError,RecursionError) as error:
+        raise ScienceError('Evidence source is not bounded finite UTF-8 JSON') from error
+
+
+
+def json_bytes(path):
+    with path.open("rb") as stream:
+        return stream.read(20 * 1024 * 1024 + 1)
+
+
+def load_json(path):
+    try:
+        return parse_json(json_bytes(path))
+    except OSError as error:
         raise ScienceError('Evidence source is not bounded finite UTF-8 JSON') from error
 
 
