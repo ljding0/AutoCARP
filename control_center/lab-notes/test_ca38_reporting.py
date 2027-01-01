@@ -254,9 +254,9 @@ class ReconciliationTests(unittest.TestCase):
         (folder / reconciliation.AUDIT_NAME).write_bytes(reconciliation.canonical_json(manifest))
         return folder, rows, manifest
 
-    def render_bundle(self, paths):
+    def render_bundle(self, paths, *options):
         command = [sys.executable, "-B", dashboard.__file__, str(paths/"design.csv"),
-                   str(paths/"attempts.csv"), "--audit-manifest", str(paths/reconciliation.AUDIT_NAME)]
+                   str(paths/"attempts.csv"), "--audit-manifest", str(paths/reconciliation.AUDIT_NAME), *options]
         return subprocess.check_output(command, text=True)
 
     def test_both_host_exports_reconcile_in_either_order_and_render(self):
@@ -275,9 +275,15 @@ class ReconciliationTests(unittest.TestCase):
         self.assertIn("Reviewed slot scope 72/72", page)
         self.assertIn("72 of 72 assigned attempts", page)
         self.assertIn("P35", page)
+        markdown = self.render_bundle(output, "--format", "markdown")
+        self.assertTrue(markdown.startswith("# CA-38 results\n"))
+        self.assertIn("| Overall | All pairs | 36/36 | -3.25 | -3.25 | 36/36 | -20.00 | -20.00 |", markdown)
 
     def test_mac_only_preserves_denominator_and_unknown_slots(self):
-        mac, placeholders, _ = self.export("mac")
+        def incomplete_usage(rows):
+            rows[2].update(usage_coverage="partial")
+            rows[2].update(dict.fromkeys(reporting.USAGE_FIELDS, ""))
+        mac, placeholders, _ = self.export("mac", change=incomplete_usage)
         bundle = reconciliation.reconcile([mac])
         rows = reporting.parse_csv(bundle[1], reporting.ATTEMPTS, "Mac only")
         self.assertEqual(rows, placeholders)
@@ -295,6 +301,16 @@ class ReconciliationTests(unittest.TestCase):
         self.assertIn("Reconciled host audits (mac)", page)
         self.assertIn("Reviewed slot scope 48/72", page)
         self.assertIn("48 of 72 assigned attempts", page)
+        self.assertIn("CA-38 partial paired benchmark", page)
+        markdown = self.render_bundle(output, "--format", "markdown")
+        self.assertTrue(markdown.startswith("# CA-38 partial results\n"))
+        self.assertIn("ana 0/24, mac 48/48", markdown)
+        self.assertIn("| Overall | 36 | 24/24 | 24/24 | 24 | 0 | 0 | 0 | 12 | -12 to 12 | -33.33 to +33.33 |", markdown)
+        self.assertIn("| Overall | All pairs | 24/36 | -3.25 | -3.25 | 23/36 | -20.00 | -20.00 |", markdown)
+        self.assertIn("| Overall | Joint passes | 24/24 | -3.25 | -3.25 | 23/24 | -20.00 | -20.00 |", markdown)
+        self.assertIn("| fixture-model-0 | All pairs | 0/12 | — | — | 0/12 | — | — |", markdown)
+        self.assertIn("| Tier 2 | All pairs |", markdown)
+        self.assertIn("| Tier 3 | All pairs |", markdown)
 
     def test_unfinished_host_rows_are_preserved(self):
         mac, _, _ = self.export("mac")

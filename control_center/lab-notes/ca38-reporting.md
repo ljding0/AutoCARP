@@ -99,9 +99,13 @@ Each host bundle has `design.csv`, `attempts.csv` and `public-audit.json`. The i
 python3 -B ca38_reconcile.py --export mac-public --export ana-public --output-dir reconciled
 python3 -B ca38_render.py reconciled/design.csv reconciled/attempts.csv \
   --audit-manifest reconciled/public-audit.json > ca38-dashboard.html
+python3 -B ca38_render.py reconciled/design.csv reconciled/attempts.csv \
+  --audit-manifest reconciled/public-audit.json --format markdown > ca38-results.md
 ```
 
 For a reviewed Mac-only export, pass only `--export mac-public`. The output still contains 36 pairs and 72 slots, with Ana's 24 slots unobserved. The same rule applies to an Ana-only export. If either audited export has unfinished slots, preserve their unobserved grade and any covered evidence.
+
+Both views label incomplete grade coverage as partial. The short Markdown view reports observed passes and feasible outcome bounds overall, by tier and by profile. It shows means, medians and the eligible denominator for signed time and complete-token contrasts across all pairs and joint passes.
 
 The reconciler verifies both CSV digests, exact design equality, the host assignments and reviewed slot scopes. It rejects duplicate host exports, differing designs and grade, timing, usage or other evidence outside the declared host and audit scopes. It preserves the original design bytes and the owned attempt fields, writing the rows in slot order. Reversing the input order produces identical output. Use a new output directory for each reviewed snapshot.
 

@@ -113,16 +113,21 @@ def display(value):
     return f"{value:,.2f}" if value is not None else None
 
 
+def grade_coverage(suite):
+    return sum(arm["grades_observed"] for arm in suite["arms"].values())
+
+
 def render(design, attempts, data, status):
     summary = data["summary"]
     suite = summary["suite"]
-    grades = sum(a["grades_observed"] for a in suite["arms"].values())
+    grades = grade_coverage(suite)
     coverage = f"{grades} of {suite['assigned_attempts']} assigned attempts have observed grades."
+    title = "CA-38 partial paired benchmark" if grades < suite["assigned_attempts"] else "CA-38 paired benchmark"
     parts = [
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        '<title>CA-38 paired benchmark</title><style>', STYLE, '</style></head><body><main>',
-        '<h1>CA-38 paired benchmark</h1><p class="status">', cell(status), ' ', cell(coverage), '</p>',
+        '<title>', cell(title), '</title><style>', STYLE, '</style></head><body><main>',
+        '<h1>', cell(title), '</h1><p class="status">', cell(status), ' ', cell(coverage), '</p>',
         '<p>Differences are AutoCARP minus native Pi. Intervals cover feasible outcomes for missing grades. '
         'Each resource comparison uses pairs with both measurements. All-pair and joint-pass denominators appear below.</p>',
         '<h2>Paired outcomes</h2>', outcomes("All assigned pairs", {"Suite": suite}),
@@ -170,6 +175,81 @@ def render(design, attempts, data, status):
     return ''.join(parts)
 
 
+def markdown_table(headers, rows):
+    lines = [
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join("---" for _ in headers) + " |",
+    ]
+    for row in rows:
+        lines.append("| " + " | ".join(str(value).replace("|", r"\|") for value in row) + " |")
+    return lines
+
+
+def render_markdown(design, attempts, data, status, *, synthetic=False):
+    summary = data["summary"]
+    suite = summary["suite"]
+    grades = grade_coverage(suite)
+    assigned = suite["assigned_attempts"]
+    title = "CA-38 partial results" if grades < assigned else "CA-38 results"
+    if synthetic:
+        title += " · Synthetic preview"
+    host_slots = {}
+    for pair in design:
+        host_slots.setdefault(pair["host"], []).extend((int(pair["slot_native"]), int(pair["slot_installed"])))
+    host_coverage = []
+    for host, slots in sorted(host_slots.items()):
+        observed = sum(bool(attempts[slot]["grade"]) for slot in slots)
+        host_coverage.append(f"{host} {observed}/{len(slots)}")
+    lines = [
+        f"# {title}", "", status, "",
+        f"{grades}/{assigned} assigned attempts have observed grades across {suite['assigned_pairs']} assigned pairs.",
+        f"Observed grades by host ({', '.join(host_coverage)}).", "",
+        "## Paired outcomes", "",
+        "Arm cells give observed passes / observed grades. Bounds keep every assigned pair in the denominator.",
+        "",
+    ]
+    groups = [
+        ("Overall", suite),
+        *((f"Tier {label}", group) for label, group in summary["tier"].items()),
+        *((label, group) for label, group in summary["profile"].items()),
+    ]
+    outcomes = []
+    contrasts = []
+    for label, group in groups:
+        native, installed = (group["arms"][arm] for arm in ARMS)
+        outcomes.append((
+            label, group["assigned_pairs"], f"{native['passes']}/{native['grades_observed']}",
+            f"{installed['passes']}/{installed['grades_observed']}",
+            *(group["pair_counts"][key] for key in PAIR_COUNTS),
+            interval(group["net_win_bounds"]), interval(group["delta_pp_bounds"], True),
+        ))
+        for name, key in (("All pairs", "paired_resources"), ("Joint passes", "joint_pass_resources")):
+            metrics = []
+            for metric in ("elapsed_s", "total_tokens"):
+                stats = group[key][metric]
+                metrics.extend((
+                    f"{stats['eligible']}/{stats['pairs']}", display(stats["mean"]) or MISSING,
+                    display(stats["median"]) or MISSING,
+                ))
+            contrasts.append((label, name, *metrics))
+    lines.extend(markdown_table(
+        ("Group", "Assigned pairs", "Native pass / grade", "AutoCARP pass / grade",
+         "Both pass", "AutoCARP only", "Native only", "Neither", "Unresolved",
+         "Net wins", "Δ percentage points"), outcomes,
+    ))
+    lines.extend((
+        "", "## Paired resource contrasts", "",
+        "Differences are AutoCARP minus native Pi. Eligibility requires both measurements. "
+        "Token totals use complete input plus output records. A dash denotes an unavailable estimate.",
+        "",
+    ))
+    lines.extend(markdown_table(
+        ("Group", "Pairs", "Seconds eligible", "Mean Δ s", "Median Δ s",
+         "Tokens eligible", "Mean Δ tokens", "Median Δ tokens"), contrasts,
+    ))
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("design_csv", type=Path)
@@ -177,6 +257,7 @@ def main():
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--synthetic", action="store_true", help="label the page as a synthetic fixture")
     source.add_argument("--audit-manifest", type=Path, help="manifest identifying the independently audited export")
+    parser.add_argument("--format", choices=("html", "markdown"), default="html")
     args = parser.parse_args()
     try:
         design_bytes = args.design_csv.read_bytes()
@@ -188,7 +269,11 @@ def main():
             status = "Synthetic preview. Values are fixture data."
         else:
             status = audit_status(args.audit_manifest, design_bytes, attempt_bytes, assignments, attempts)
-        print(render(design, attempts, report(design, attempts), status), end="")
+        data = report(design, attempts)
+        if args.format == "markdown":
+            print(render_markdown(design, attempts, data, status, synthetic=args.synthetic), end="")
+        else:
+            print(render(design, attempts, data, status), end="")
     except (OSError, ValueError, InvalidOperation) as exc:
         parser.exit(1, f"CA-38 dashboard validation failed: {exc}\n")
 
