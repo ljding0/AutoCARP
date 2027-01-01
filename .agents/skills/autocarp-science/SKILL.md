@@ -11,7 +11,7 @@ Keep every explicit setting and unit. In managed calls pass the original setting
 
 | Request | Start here |
 | --- | --- |
-| Supported explicit bench protocol | Focused `pace` if exposed by `autocarp-mcp --paced-analysis`, or `autocarp pace --paced-analysis --options '<JSON>'` |
+| Explicit single-cell bench protocol | `bench_route` under `autocarp-mcp --bench-workflow`, or `autocarp bench-route --options '<JSON>'`. Then use focused `pace` for supported pacing or the exact native command for clamp. |
 | One managed cell, restitution, CV, slab, or organ study | `complete_study` |
 | Multiple managed components, paced-state handoff, or report | `complete_workflow` with all components and requested paths |
 | Supplied recording | `analyze_output`, `analyze_recording`, or `probe_recording` according to the requested measurement |
@@ -19,8 +19,11 @@ Keep every explicit setting and unit. In managed calls pass the original setting
 Focused pace supports DrouhardRoberge, tenTusscherPanfilov, Courtemanche
 and OHara with the documented conductance scales. Check all settings before
 running. The full MCP server exposes managed tools including `check_artifacts`.
-The focused server exposes only `pace`. Use the installed CLI for other
-operations if only the focused server is configured.
+The `--bench-workflow` profile exposes only `bench_route`, `pace`, and
+`deliver_measurements`. The older `--paced-analysis` profile exposes only
+`pace`. With a focused profile, use the CLI for other operations.
+Use `autocarp doctor --bench --json` or `bench_route` with no arguments to
+probe `AUTOCARP_BENCH` separately from managed tutorial readiness.
 
 For a supplied state, call `inspect_state` with its absolute path and target model.
 Stop the handoff if compatibility is uncertain or fails. Use a fresh destination
@@ -70,6 +73,14 @@ in each group. For multiple Vm fields use `activation-batch` with explicit
 saved clock. See the [scientific reference](references/science-reference.md).
 
 ## Finish
+
+For focused pacing, use `deliver_measurements` to write a fresh answer from
+the returned receipt paths and SHA-256 hashes. Supply the exact parameters,
+measurement convention, and answer schema when available. Use ordered
+`minus: [left, right]` for signed differences. See the
+[delivery example](references/science-reference.md#deliver-verified-paced-measurements).
+For exact native clamp, measure the saved absolute clock and current under the
+requested window and validate the final answer against its supplied schema.
 
 Save the requested deliverables at their exact relative paths. Then call
 `check_artifacts` once with the absolute workspace and the requested files.

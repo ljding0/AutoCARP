@@ -964,12 +964,19 @@ def cli(argv: list[str] | None = None) -> None:
     modes.add_argument("--recording-only", action="store_true",
                         help="Expose only CSV and Vm IGB batch measurements under the current directory")
     modes.add_argument("--curve-analysis", action="store_true", help="Expose restitution and clamp I-V analysis only")
+    modes.add_argument("--bench-workflow", action="store_true",
+                       help="Expose bench readiness, focused pace and verified measurement delivery")
     modes.add_argument("--paced-analysis", action="store_true", help="Expose pace with per-beat Vm analysis")
     modes.add_argument("--pacing-only", action="store_true", help="Expose only single-cell bench pacing")
     modes.add_argument("--measurements", action="store_true",
                        help="Expose scalar field crossings and grouped beat measurements only")
     args = parser.parse_args(argv)
-    if args.curve_analysis:
+    if args.bench_workflow:
+        import asyncio
+        from autocarp.bench_workflow import REQUESTS, execute
+        from autocarp.measurement_mcp import run
+        asyncio.run(run(REQUESTS, execute))
+    elif args.curve_analysis:
         import asyncio
         from autocarp.curves import REQUESTS, analyze
         from autocarp.measurement_mcp import run

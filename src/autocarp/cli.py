@@ -191,6 +191,11 @@ def main(argv: list[str] | None = None) -> int:
     pacing.add_argument("--paced-analysis", action="store_true", help="Include per-beat Vm analysis")
     pacing.add_argument("--options", type=_measurement_options, required=True, help="JSON pacing arguments")
 
+    bench_route = commands.add_parser("bench-route", help="Probe bench or route an explicit single-cell protocol")
+    bench_route.add_argument("--options", type=_measurement_options, default={})
+    delivery = commands.add_parser("deliver-measurements", help="Write fresh JSON from hash-verified pacing receipts")
+    delivery.add_argument("--options", type=_measurement_options, required=True)
+
     recording = commands.add_parser("measure", help="Measure fields, beats, restitution or clamp I-V curves")
     recording.add_argument("operation", choices=["field-crossings", "beat-measurements", "restitution-slope", "clamp-iv"])
     recording.add_argument("--options", type=_measurement_options, required=True,
@@ -226,6 +231,7 @@ def main(argv: list[str] | None = None) -> int:
         sub.add_argument("--json", action="store_true", default=True)
 
     doctor_parser = commands.add_parser("doctor", help="Detect local simulator dependencies")
+    doctor_parser.add_argument("--bench", action="store_true", help="Probe the configured bench only")
     doctor_parser.add_argument("--json", action="store_true", help="Print machine-readable results")
 
     dashboard = commands.add_parser("dashboard", help="Serve the local project control center")
@@ -266,6 +272,13 @@ def main(argv: list[str] | None = None) -> int:
     add_parsers(commands)
     add_analyze_parser(commands)
     args = parser.parse_args(argv)
+
+    if args.command in {"bench-route", "deliver-measurements"} or (args.command == "doctor" and args.bench):
+        from autocarp.bench_workflow import execute
+        name = "bench_route" if args.command == "doctor" else args.command.replace("-", "_")
+        result = execute(Path.cwd(), name, getattr(args, "options", {}))
+        print(json.dumps(result, allow_nan=False))
+        return 0 if result["ok"] else 1
 
     if args.command == "pace":
         from autocarp.pacing import pace

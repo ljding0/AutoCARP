@@ -13,6 +13,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
+from autocarp.bench_device import bench_executable
+
 
 class Pacing(BaseModel):
     """Run openCARP bench in a new workspace child directory. Times in ms, stim_curr in
@@ -142,11 +144,7 @@ def pace(root: Path, arguments, *, analyze=False):
         else:
             params = Pacing.model_validate(arguments)
         flags = params.flags()
-        exe = Path(os.environ.get("AUTOCARP_BENCH", ""))
-        if not exe.is_absolute() or not exe.is_file() or not os.access(exe, os.X_OK):
-            raise ValueError(
-                "Set AUTOCARP_BENCH to a trusted absolute bench executable"
-            )
+        exe = bench_executable()
         executable_hash = digest(read_file(exe.resolve(strict=True), 128 << 20))
         folder = root.resolve(strict=True) / params.output_dir
         folder.mkdir(mode=0o700)

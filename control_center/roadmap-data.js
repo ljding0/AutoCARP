@@ -990,7 +990,8 @@ globalThis.autocarpRoadmap = {
       "evidence": [
         "The CA-38 follow-up found at least one undisclosed answer label in each of 12 task contracts. All 139 isolated label changes failed independent grading with provenance intact.",
         "On Mac, 20 installed execution attempts produced no simulator receipt. A separate focused offline control reproduced 12 raw file hashes from four real bench runs and passed both exposed CA-32 oracles.",
-        "Frozen CA-38 grades remain in lab-notes/ca38-results.md."
+        "Frozen CA-38 grades remain in lab-notes/ca38-results.md.",
+        "The CA-39 product offline demonstration at stages/ca-39/product-offline.html uses the installed wheel and pinned Mac bench broker. CLI and MCP produced identical source-verified pacing deliveries accepted by the public CA-32 oracle. Four exact native voltage-clamp steps matched all 16 broker-bound raw file hashes and passed the public delivery validator. Independent production-profile review is pending."
       ]
     }
   ]

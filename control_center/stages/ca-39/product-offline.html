@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CA-39 · Offline single-cell execution</title>
+<link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+<main class="frame">
+<section class="architecture">
+<p class="eyebrow">CA-39 · Public offline demonstration</p>
+<h1>From bench output to a verified answer</h1>
+<p>AutoCARP ran the public single-cell pacing and voltage-clamp protocols through the pinned macOS openCARP v20 broker. The installed CLI and stdio MCP shared the same bench shim. Scripted calls exercised the tools without a model.</p>
+<h2>Fixed-cycle pacing</h2>
+<table>
+<thead><tr><th scope="col">Protocol</th><th scope="col">Cycle length</th><th scope="col">Beat 4 APD90</th></tr></thead>
+<tbody>
+<tr><th scope="row">Slow</th><td>1000 ms</td><td>305.223 ms</td></tr>
+<tr><th scope="row">Fast</th><td>400 ms</td><td>252.484 ms</td></tr>
+<tr><th scope="row">Fast minus slow</th><td></td><td>−52.739 ms</td></tr>
+</tbody>
+</table>
+<p>The installed CLI and MCP wrote byte-identical answers from the saved Vm traces. The answer passed the exposed CA-32 pacing oracle. A reversed signed difference was rejected before publication. These are four-beat runs using stimulus-relative onset and sustained recovery.</p>
+<h2>Exact native voltage-clamp fallback</h2>
+<p>The route returned an explicit native bench command for each voltage. Four broker receipts bound the command potential and 16 raw output hashes. A standalone calculation checked the saved clock and measured current over the inclusive 10–110 ms window.</p>
+<table>
+<thead><tr><th scope="col">Command potential</th><th scope="col">Window samples</th><th scope="col">End Vm</th><th scope="col">End Iion</th></tr></thead>
+<tbody>
+<tr><th scope="row">-40 mV</th><td>1001</td><td>-40.000 mV</td><td>-0.100 µA/cm²</td></tr>
+<tr><th scope="row">-20 mV</th><td>1001</td><td>-20.000 mV</td><td>-3.293 µA/cm²</td></tr>
+<tr><th scope="row">+0 mV</th><td>1001</td><td>0.000 mV</td><td>-1.577 µA/cm²</td></tr>
+<tr><th scope="row">+20 mV</th><td>1001</td><td>20.000 mV</td><td>-0.468 µA/cm²</td></tr>
+</tbody>
+</table>
+<p>The clamp answer passed the actor-visible file and schema checks. The focused delivery helper handles paced Vm measurements. Clamp analysis here uses the explicit native trace and independent script.</p>
+<p><a href="index.html">CA-39 work item</a> · <a href="../../lab-notes/ca39-protocol.md">Development protocol</a></p>
+</section>
+</main>
+</body>
+</html>

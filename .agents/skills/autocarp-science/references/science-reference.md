@@ -42,6 +42,47 @@ Use these operations to obtain measurements and source hashes. `plot` writes
 a PNG, vector PDF, plotted CSV, and JSON sidecar binding the plot to its source.
 Use the configured simulator Python when additional analysis is necessary.
 
+## Deliver verified paced measurements
+
+Set `AUTOCARP_BENCH` to the same trusted executable or broker shim for the CLI
+and MCP. `autocarp doctor --bench --json` and `bench_route` with its default
+request probe the same bench. A positive probe confirms version/help only.
+Managed tutorials require their own verified runtime and settings.
+
+`bench_route` takes `protocol: "pacing"` and the exact `pace` options, or
+`protocol: "voltage-clamp"` with `model`, `voltage_mv`, `clamp_start_ms`,
+`clamp_duration_ms`, `duration_ms`, `dt_ms`, `dt_out_ms`, `output_dir`, and
+`output_stem`. A clamp route gives the native argv without running it. Verify
+the host permits those flags and run in the named fresh directory. For
+explicit schedules or other unsupported settings, keep the supplied native
+protocol. Report a blocker if the host denies a required option.
+
+Run `pace` once per condition with per-beat analysis. From the same workspace,
+call `deliver_measurements` or `autocarp deliver-measurements --options JSON`
+with these fields:
+
+- `output` is the fresh answer filename. Nested paths use existing directories.
+- `convention` is `bench-vm-stimulus-threshold-sustained-v1`.
+- `sources` maps names to `{receipt, sha256, parameters}` using each returned
+  receipt path, receipt SHA-256 and the exact options used for that run.
+- `answer` is the requested nested object. Leaves can select
+  `{"source":"fast","beat":4,"metric":"apd90_ms","unit":"ms"}`. Arrays may
+  contain references. For derived values use `{"minus":[left,right]}` and
+  keep the operand order explicit. A supplied `expected` value on a
+  difference is checked against the calculation. For Boolean results use
+  `{"less_than":[measurement,{"threshold":-10,"unit":"ms"}]}`,
+  `{"opposite_sign":[left,right]}` or `{"all":[comparison,...]}`. Operands
+  may themselves be differences. Give threshold values only when specified.
+- `answer_schema` is the supplied self-contained JSON Schema, when available.
+
+AutoCARP verifies the receipt and raw file hashes, recomputes the measurements,
+and rejects mismatched settings, definitions, units and unresolved values. It
+validates the assembled object before publishing it without replacing a file.
+Keep the returned answer and source hash manifest as evidence. These are
+local provenance checks. A trusted host simulator receipt is the independent
+record of what executable and settings ran. The helper accepts focused paced
+Vm receipts. Use exact native execution and source-specific analysis for clamp.
+
 ## Scientific interpretation
 
 - IGB frame times are org_t + frame * inc_t, with unites_t checked. `dim_t`
