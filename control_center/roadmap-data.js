@@ -959,7 +959,7 @@ globalThis.autocarpRoadmap = {
       "title": "Prepare a fresh release benchmark across openCARP workflows",
       "status": "in_progress",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Independently select twelve fresh tasks across six workflow families and reproduce their reference results while the installed plugin is being improved.",
+      "summary": "Drafted twelve fresh tasks across six families. The benchmarker ran all references and checked the graders. Independent review is underway.",
       "depends_on": [
         "CA-36"
       ],
@@ -969,7 +969,7 @@ globalThis.autocarpRoadmap = {
         "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
       ],
       "evidence": [
-        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. Independent selection and reference verification have been assigned."
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The private snapshot is sealed. It covers ten execution tasks, two supplied-data tasks and two reserves. The reviewer will verify source overlap, references and graders."
       ]
     }
   ]
