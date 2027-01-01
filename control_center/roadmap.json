@@ -958,7 +958,7 @@
       "title": "Prepare a fresh release benchmark across openCARP workflows",
       "status": "in_progress",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "The 48-attempt Mac lane has started under the independently reviewed startup fix. Ana still needs a restored SSH connection and its target preflight for the remaining 24 attempts.",
+      "summary": "The Mac lane has sealed all 24 GPT-OSS attempts and started its 24 Gemma attempts. Ana still needs a restored SSH connection and its target preflight for the remaining 24 attempts.",
       "depends_on": [
         "CA-36"
       ],
