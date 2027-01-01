@@ -950,7 +950,7 @@
         "Audit eight handoff and fallback attempts before twelve pacing and helper-applicable attempts. Report both matched comparisons and their shared slots."
       ],
       "evidence": [
-        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. The pacing skill prototype has an offline Pi request check only."
+        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. The builder completed installed-wheel convention, fallback, delivery and handoff replay checks. Explicit Pi skill loading verified offline. Independent review pending."
       ]
     },
     {
@@ -968,7 +968,7 @@
         "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
       ],
       "evidence": [
-        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The first private snapshot is sealed and preserved. The benchmarker is correcting grading, provenance and coverage issues in a separately sealed revision. Ana preflight and shipping-wheel freeze are pending."
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The first private snapshot is sealed and preserved. The benchmarker reports 96 task fixtures and seven timing controls passed for a separately sealed revision. Independent review is pending. Ana preflight and shipping-wheel freeze are pending."
       ]
     }
   ]
