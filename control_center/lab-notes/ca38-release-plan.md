@@ -42,3 +42,11 @@ The repinned plan SHA-256 is `f71ab6e346da5a736445287be57887da184664be18500ad2c1
 The reviewer verified all 24 target rehearsals on Ana, with exact startup exposure, the frozen budget, and independently checked capture and execution receipts. The public rehearsals used Bash simulation in both arms and exercised installed MCP artifact checking. Separate Linux controls ran six simulator invocations and checked rejection of wrong settings and a missing restart companion. The task and grader hashes and all 24 original assignments matched the frozen plan.
 
 The bound Ana preflight SHA-256 is `b24a9cae585b30602597af64b4a5ebb75f37fb9da935cc45a3740c064a589529`. The released inventory SHA-256 is `2447c047967e5276ce383bd4839cfd9773b688d943096a5fd642db86836a522d`. Slot 000 recorded the first scored Glimmer request under the exact release.
+
+## Ana interruption and continuation
+
+Slots 000–003 sealed. Slot 004 started but produced no terminal grade after the supervisor tried to enumerate a directory the actor had removed. The independent reviewer verified the preserved incident, no remaining actor processes, and the absence of later starts. Slot 004 keeps an unknown grade and remains in the denominator. The team did not repeat any started slot.
+
+The corrected progress scan tolerates disappearing paths and propagates other I/O faults. The reviewer verified stable-workspace parity and the error controls, then cleared all 19 target rehearsals for slots 005–023. The continuation uses the original plan, host, wheel, model, startup exposure, budget and grading inputs. Its separate release binds the corrected inventory, the original incident and the last sealed receipt. Slot 005 recorded its first scored request under this release.
+
+The continuation preflight SHA-256 is `89aa7a0cea5c314f901d183304929054c6ba0948ca51e9c2297930d4587b8fec`. The corrected source manifest SHA-256 is `ea2477e70229b19cd0df2c79f5ea5d1231a9d76b38435eed208d56d3100c145e`.
