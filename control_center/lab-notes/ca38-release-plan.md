@@ -36,3 +36,9 @@ The final freeze records the candidate, exact plan, private audit digest and adm
 The first startup stopped before the scored actor spawned. The independent reviewer verified the preserved incident and the corrected production startup. The corrected runner was the sole plan change. All 48 Mac assignments passed a fresh bound offline preflight before the benchmarker recorded the first scored request.
 
 The repinned plan SHA-256 is `f71ab6e346da5a736445287be57887da184664be18500ad2c1330abf678255cc`. The Mac preflight SHA-256 is `81122a7da2c286b25c9016238942dd54438f14a5400d140cb4288e5328fcebe8`. Ana retains its 24 original assignments and requires a separate target preflight and admission.
+
+## Ana admission
+
+The reviewer verified all 24 target rehearsals on Ana, with exact startup exposure, the frozen budget, and independently checked capture and execution receipts. The public rehearsals used Bash simulation in both arms and exercised installed MCP artifact checking. Separate Linux controls ran six simulator invocations and checked rejection of wrong settings and a missing restart companion. The task and grader hashes and all 24 original assignments matched the frozen plan.
+
+The bound Ana preflight SHA-256 is `b24a9cae585b30602597af64b4a5ebb75f37fb9da935cc45a3740c064a589529`. The released inventory SHA-256 is `2447c047967e5276ce383bd4839cfd9773b688d943096a5fd642db86836a522d`. Slot 000 recorded the first scored Glimmer request under the exact release.

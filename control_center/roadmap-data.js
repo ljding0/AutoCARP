@@ -957,9 +957,9 @@ globalThis.autocarpRoadmap = {
     {
       "id": "CA-38",
       "title": "Prepare a fresh release benchmark across openCARP workflows",
-      "status": "blocked",
+      "status": "in_progress",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "All 48 Mac attempts are independently audited. Both arms passed 0 of 24. Ana is blocked on SSH reconnection and target preflight for the remaining 24 attempts.",
+      "summary": "All 48 Mac attempts are independently audited. Both arms passed 0 of 24. Ana passed its independent target audit and started the remaining 24 Glimmer attempts.",
       "depends_on": [
         "CA-36"
       ],
@@ -969,7 +969,7 @@ globalThis.autocarpRoadmap = {
         "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
       ],
       "evidence": [
-        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. Public broker rehearsals passed on both hosts. Public subprocess controls verified timely capture, preservation of a valid file before timeout and rejection of late, replaced and wrong-slot files. Mac and Ana require verified host evidence before their scored attempts. The reviewer confirmed the archived startup incident occurred before model contact, verified the corrected production startup and rechecked all 48 repinned Mac offline slots. The Mac terminal audit verified all 48 receipts and bound the sanitized CSVs. See stages/ca-38/mac-partial-dashboard.html and lab-notes/ca38-mac-results.md for outcome and resource coverage. Ana is awaiting SSH authentication."
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. Public broker rehearsals passed on both hosts. Public subprocess controls verified timely capture, preservation of a valid file before timeout and rejection of late, replaced and wrong-slot files. Mac and Ana require verified host evidence before their scored attempts. The reviewer confirmed the archived startup incident occurred before model contact, verified the corrected production startup and rechecked all 48 repinned Mac offline slots. The Mac terminal audit verified all 48 receipts and bound the sanitized CSVs. See stages/ca-38/mac-partial-dashboard.html and lab-notes/ca38-mac-results.md for outcome and resource coverage. On Ana, independent review verified 24 bound offline cases, the sealed grading bindings, and six real Linux simulator checks. The pinned release recorded the first scored Glimmer request."
       ]
     }
   ]
