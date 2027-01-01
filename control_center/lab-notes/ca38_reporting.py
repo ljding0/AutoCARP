@@ -55,6 +55,10 @@ def digest(value):
     return re.fullmatch(r"[a-f0-9]{64}", value)
 
 
+def simulator_route(value):
+    return value in {"", "none"} or re.fullmatch(r"(mcp|bash)_[a-z][a-z0-9_]{0,63}", value)
+
+
 def natural(value):
     require(re.fullmatch(r"[0-9]+", value), f"expected a nonnegative integer: {value!r}")
     return int(value)
@@ -140,7 +144,7 @@ def validate_attempts(rows, assignments):
             require(row[key] in {"", "true", "false"}, f"slot {slot}: invalid {key}")
         require(not row["failure_reason"] or re.fullmatch(r"[a-z][a-z0-9_]{0,63}", row["failure_reason"]),
                 f"slot {slot}: failure reason must be a public code")
-        require(row["first_sim_route"] in {"", "mcp_pace", "bash_bench", "bash_opencarp", "none"},
+        require(simulator_route(row["first_sim_route"]),
                 f"slot {slot}: invalid first simulation route")
         require(row["helper_attribution"] in {"", "sole_source", "mixed", "native_only", "none"},
                 f"slot {slot}: invalid helper attribution")

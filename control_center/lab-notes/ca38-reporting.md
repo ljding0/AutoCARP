@@ -48,7 +48,8 @@ slot,pair_id,task_id,arm,order_position,evidence_state,grade,outcome,normal_exit
 - `evidence_state` is `sealed`, `reconciled` or `unobserved`. Sealed and reconciled rows carry `pass` or `fail` and the receipt digest. Sealed rows carry the event digest too. A reconciled grade links to an independently audited disposition from pinned evidence. An unobserved row has a blank grade and outcome. Retain observed timeouts, refusals, scientific mismatches, delivery failures, budget stops and infrastructure failures under their sealed grades. Use a short public code in `failure_reason`. The outcome vocabulary is `accepted`, `answer_mismatch`, `time_limit`, `tool_limit`, `agent_incomplete` and `infrastructure`.
 - `elapsed_s` is actor time. `sealed_observed_s` is the observed seal time since attempt start. `normal_exit` and `sealed_before_deadline` accept `true`, `false` or blank. A pass requires independent scientific acceptance and a complete artifact sealed within the assigned deadline. The validator checks the reported deadline fields. Scientific and evidence validity come from the independent audit. A correct exact fallback is eligible in either arm.
 - `usage_coverage` is `complete`, `partial` or `none`. Complete usage supplies all four token fields, including literal zeros. Partial and absent usage leave whole-attempt totals blank. Keep timing and tool counts independently available where verified.
-- `first_sim_route` records `mcp_pace`, `bash_bench`, `bash_opencarp` or `none`. `helper_attribution` records `sole_source`, `mixed`, `native_only` or `none`. Blank denotes unresolved attribution, while `none` denotes verified absence. Tabulate starts, bound calls, broker invocations and downstream attribution separately. Public identifiers, outcomes and evidence digests suffice for the reporting join. The benchmarker retains the restricted task and audit material.
+- `first_sim_route` records the first evidenced simulator invocation. Use `mcp_pace`, `bash_bench`, `bash_opencarp` or a controlled `mcp_<registered_tool>` or `bash_<simulator_shim>` label such as `bash_mesher`. A managed workflow can invoke a simulator through either interface. Use the invocation and its event lineage to identify the route. Discovery, tool exposure and unexecuted proposals alone supply no route evidence. Use `none` for verified absence and blank when execution or order is unresolved.
+- `helper_attribution` records `sole_source`, `mixed`, `native_only` or `none`. Base the classification on evidence linking executed work and outputs to the attempted deliverable. Tool availability, a call start and an unexecuted proposal do not establish downstream contribution. Use blank for unresolved attribution. Tabulate starts, bound calls, broker invocations and attribution separately. Public identifiers, outcomes and evidence digests suffice for the reporting join. The benchmarker retains the restricted task and audit material.
 
 ## Paired outcomes and uncertainty
 
@@ -66,9 +67,9 @@ Report arm-level timing, tool and token coverage separately. Actor time per acce
 
 ## Renderer and verification plan
 
-1. Receive the reviewed public CSVs and a release receipt with their SHA-256 digests. Match task, candidate, grader and runner pins to the released snapshot from the public provenance. For partial coverage, include every frozen assigned slot and its current evidence state. Version a subsequent reconciliation so changes remain auditable.
+1. The benchmarker's `public38.py` exports and validates both CSVs. It joins the sealed verdict and deadline record with the authoritative exit, broker invocation order, MCP and proposal evidence, receipt and event digests, and usage coverage. Receive the reviewed public CSVs and a release receipt with their SHA-256 digests. Match task, candidate, grader and runner pins to the released snapshot from public provenance. For partial coverage, include every frozen assigned slot and its current evidence state. Version a subsequent reconciliation so changes remain auditable.
 2. Use the standard-library validator to check the exact headers, full task/profile grid, slot uniqueness, arm order, outcome and usage coherence, and deadline fields. It emits pair records, grouped summaries and leave-one-out results as deterministic JSON. Decimal statistics are serialized as decimal strings. The renderer reads this JSON as the single aggregation source and joins stable public IDs back to the CSVs.
-3. Render a Markdown report and the worksheet views above from the same summary. Lead with outcome coverage, bounds and audit status. Include per-family, per-tier, per-task and per-model tables, resource eligibility and the joint-pass view. Escape data labels in markup and write IDs and digests as text in worksheet cells. Keep the manager's stage and tracker as separate integration outputs.
+3. Render the local HTML dashboard, then use the same summary for the terminal Markdown report and worksheet views. Lead with outcome coverage, bounds and audit status. Include per-family, per-tier, per-task and per-model tables, resource eligibility and the joint-pass view. Escape data labels in markup and write IDs and digests as text in worksheet cells. Keep the manager's stage and tracker as separate integration outputs.
 4. Test with synthetic data for a full 36-pair grid, known discordances, a timed-out row with missing tokens, one-sided and two-sided missing outcomes, impossible grade/deadline combinations, schema changes, swapped assignments and invalid usage. Check JSON/Markdown/workbook agreement against independently calculated synthetic examples. Reconcile a terminal export against the independent receipt index and check sampled public rows before publication.
 
 Run the synthetic validator tests from this directory.
@@ -83,6 +84,15 @@ After the public export handoff, generate the renderer's source data with the va
 python3 -B ca38_reporting.py design.csv attempts.csv > ca38-summary.json
 ```
 
+Preview a synthetic export or render a reviewed export locally.
+
+```sh
+python3 -B ca38_render.py design.csv attempts.csv --synthetic > ca38-preview.html
+python3 -B ca38_render.py design.csv attempts.csv --audit-manifest public-audit.json > ca38-dashboard.html
+```
+
+The review manifest carries `design_sha256`, `attempts_sha256`, `audit_sha256` and `audited_slots` (a list of assigned slot integers). It binds the displayed bytes and slot scope to the independent audit. Every row carrying grade, timing or other attempt evidence must be covered. An unfinished lane contributes its full set of assigned slots with unknown outcomes. The benchmarker's review establishes evidence validity.
+
 The next reporting milestone is a schema-compatible public export tied to the frozen release and independent audit. Terminal publication follows the receipt reconciliation and renderer checks.
 
-[Validator](ca38_reporting.py) · [Synthetic tests](test_ca38_reporting.py)
+[Validator](ca38_reporting.py) · [Dashboard renderer](ca38_render.py) · [Synthetic tests](test_ca38_reporting.py)

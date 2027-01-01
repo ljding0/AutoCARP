@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 import ca38_reporting as reporting
+import ca38_render as dashboard
 
 
 def fixture():
@@ -52,6 +53,21 @@ def unobserve(row):
     for field in reporting.ATTEMPTS[5:]:
         row[field] = ""
     row.update(evidence_state="unobserved", usage_coverage="none")
+
+
+def write_fixture(directory, design, attempts):
+    paths = []
+    for name, header, rows in (
+        ("design", reporting.DESIGN, design),
+        ("attempts", reporting.ATTEMPTS, attempts),
+    ):
+        path = directory / f"{name}.csv"
+        with path.open("w", encoding="utf-8", newline="") as handle:
+            writer = csv.DictWriter(handle, header)
+            writer.writeheader()
+            writer.writerows(rows)
+        paths.append(path)
+    return paths
 
 
 class ReportingTests(unittest.TestCase):
@@ -136,6 +152,7 @@ class ReportingTests(unittest.TestCase):
             ("unknown grade promoted", lambda d, a: a[0].update(evidence_state="unobserved")),
             ("partial usage given totals", lambda d, a: a[0].update(usage_coverage="partial")),
             ("unsafe label", lambda d, a: a[0].update(failure_reason="=8+2")),
+            ("invalid route", lambda d, a: a[0].update(first_sim_route="bash_/private/shim")),
         )
         for label, mutate in cases:
             with self.subTest(label=label):
@@ -144,19 +161,17 @@ class ReportingTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     reporting.validate_attempts(attempts, reporting.validate_design(design))
 
+    def test_route_does_not_impute_helper_attribution(self):
+        self.attempts[0].update(first_sim_route="bash_mesher", helper_attribution="")
+        self.attempts[1].update(first_sim_route="mcp_workflow_run", helper_attribution="", mcp_calls_started="1")
+        suite = self.analyze()["summary"]["suite"]
+        self.assertEqual(suite["arms"][reporting.NATIVE]["first_routes"]["bash_mesher"], 1)
+        self.assertEqual(suite["arms"][reporting.INSTALLED]["first_routes"]["mcp_workflow_run"], 1)
+        self.assertEqual(suite["arms"][reporting.INSTALLED]["helper_attributions"]["unknown"], 1)
+
     def test_command_line_round_trip_and_incorrect_header(self):
         with tempfile.TemporaryDirectory() as directory:
-            paths = []
-            for name, header, rows in (
-                ("design", reporting.DESIGN, self.design),
-                ("attempts", reporting.ATTEMPTS, self.attempts),
-            ):
-                path = Path(directory) / f"{name}.csv"
-                with path.open("w", encoding="utf-8", newline="") as handle:
-                    writer = csv.DictWriter(handle, header)
-                    writer.writeheader()
-                    writer.writerows(rows)
-                paths.append(path)
+            paths = write_fixture(Path(directory), self.design, self.attempts)
             cmd = [sys.executable, "-B", reporting.__file__, *map(str, paths)]
             result = subprocess.run(cmd, check=True, capture_output=True, text=True)
             payload = json.loads(result.stdout)
@@ -166,6 +181,44 @@ class ReportingTests(unittest.TestCase):
             result = subprocess.run(cmd, capture_output=True, text=True)
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("unexpected header", result.stderr)
+            self.assertEqual(result.stdout, "")
+
+    def test_dashboard_requires_audit_scope_or_explicit_fixture_mode(self):
+        for row in self.attempts[1:]:
+            unobserve(row)
+        self.attempts[1]["elapsed_s"] = "300"
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            paths = write_fixture(folder, self.design, self.attempts)
+            command = [sys.executable, "-B", dashboard.__file__, *map(str, paths)]
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            preview = subprocess.check_output([*command, "--synthetic"], text=True)
+            self.assertIn("Synthetic preview.", preview)
+            self.assertIn("1 of 72 assigned attempts", preview)
+            self.assertIn("P35", preview)
+            self.assertIn("Unresolved", preview)
+            self.assertIn("Joint passes", preview)
+
+            audit = folder / "audit.json"
+            manifest = dict(audit_sha256="c" * 64, design_sha256=dashboard.file_digest(paths[0]),
+                            attempts_sha256=dashboard.file_digest(paths[1]), audited_slots=[0])
+            command += ["--audit-manifest", str(audit)]
+            audit.write_text(json.dumps(manifest), encoding="utf-8")
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("outside the audited slot scope", result.stderr)
+            self.assertEqual(result.stdout, "")
+            manifest["audited_slots"].append(1)
+            audit.write_text(json.dumps(manifest), encoding="utf-8")
+            reviewed = subprocess.check_output(command, text=True)
+            self.assertIn("Reviewed slot scope 2/72", reviewed)
+            self.assertNotIn("Synthetic preview", reviewed)
+            with paths[1].open("a", encoding="utf-8") as handle:
+                handle.write("\n")
+            result = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("digest does not match", result.stderr)
             self.assertEqual(result.stdout, "")
 
 
