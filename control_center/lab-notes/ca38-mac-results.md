@@ -42,3 +42,18 @@ Differences are AutoCARP minus native Pi. Eligibility requires both measurements
 | glimmer-local/glimmer-1.5-30b | Joint passes | 0/0 | — | — | 0/0 | — | — |
 | gptoss-local/gpt-oss-120b-mxfp4 | All pairs | 12/12 | 3.10 | 6.31 | 12/12 | 46,510.25 | 36,552.50 |
 | gptoss-local/gpt-oss-120b-mxfp4 | Joint passes | 0/0 | — | — | 0/0 | — | — |
+
+## Verified failure breakdown
+
+The independent reviewer classified the receipt evidence after confirming all 48 frozen grades.
+
+| GPT-OSS 120B outcome at closure | Native Pi | AutoCARP |
+| --- | ---: | ---: |
+| No answer file | 3 | 4 |
+| Answer present, required artifacts incomplete | 2 | 2 |
+| Timely complete seal, required simulator receipts absent | 6 | 4 |
+| Harness and raw artifacts passed, scientific answer failed | 1 | 2 |
+
+All 24 Gemma attempts timed out without an answer or a complete seal. Every attempt had a matched first request, assistant messages and completed tool calls. Native Pi recorded 13 unsuccessful simulator invocations across five attempts. The installed arm made MCP calls in all 12 attempts and recorded zero simulator invocations. The shared timeout cause remains unresolved.
+
+[Dashboard](../stages/ca-38/mac-partial-dashboard.html) · [Reconciled public audit](ca38-mac/public-audit.json)
