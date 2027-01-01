@@ -950,7 +950,7 @@
         "Audit eight handoff and fallback attempts before twelve pacing and helper-applicable attempts. Report both matched comparisons and their shared slots."
       ],
       "evidence": [
-        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. Independent installed-wheel review passed focused convention, exact fallback, file structure and handoff replay checks. Managed cell-metrics must explicitly handle incompatible requests. Builder correction pending."
+        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. Independent installed-wheel review passed focused convention, exact fallback, file structure and handoff replay checks. Candidate ca239ee handles explicit managed convention requests. Installed CLI and MCP checks passed with the raw hashes preserved. Independent recheck pending."
       ]
     },
     {
