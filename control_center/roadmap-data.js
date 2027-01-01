@@ -959,7 +959,7 @@ globalThis.autocarpRoadmap = {
       "title": "Prepare a fresh release benchmark across openCARP workflows",
       "status": "blocked",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "The first independent audit found that graders accept copied correct answers with invalid raw artifacts. Scoring is blocked pending raw validation, trusted execution and deadline evidence. Confirmed Gemma 4 31B IT NVFP4 as the third profile on Mac.",
+      "summary": "The second independent audit found incomplete receipt binding, deadline proof and raw measurement checks. Scoring remains blocked. Gemma 4 31B IT NVFP4 is confirmed as the third profile on Mac.",
       "depends_on": [
         "CA-36"
       ],
@@ -969,7 +969,7 @@ globalThis.autocarpRoadmap = {
         "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
       ],
       "evidence": [
-        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The first private snapshot is sealed and preserved. The benchmarker reports 96 task fixtures and seven timing controls passed for a separately sealed revision. Independent review is pending. Ana preflight and shipping-wheel freeze are pending."
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. A corrected snapshot and exact reference regeneration are pending."
       ]
     }
   ]
