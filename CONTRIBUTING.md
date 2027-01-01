@@ -13,6 +13,23 @@ The tracker follows the branch you are viewing. Contributors record evidence for
 
 Once the reference is verified, the runner (CA-03) and analysis (CA-04) can move in parallel. Agree on the manifest and artifact paths first. The runner can use a subprocess fixture while analysis uses the pinned reference outputs.
 
+## Run the full test suite
+
+Use a complete checkout so the notebook and roadmap tests can read the stage
+assets. The locked package environment covers the plugin. The evaluation
+fixtures also need NumPy and psutil. For the CA-37 verification environment
+with Python 3.12, run:
+
+```sh
+uv sync --locked --python 3.12 --extra reports
+uv pip install --python .venv/bin/python numpy==2.6.0 psutil==7.2.2
+PYTHONDONTWRITEBYTECODE=1 uv run --locked --no-sync python -m unittest discover -s tests -v
+```
+
+`--no-sync` retains the fixture dependencies in the test environment. With the
+dependencies cached, use `UV_OFFLINE=1` for the same setup. The bench, carputils
+and host integration checks have their own opt-in settings in the tests.
+
 ## Update the control center
 
 Record each new benchmark, interruption and scientific comparison in the [lab notebook](control_center/lab-notes/README.md) alongside the tracker update. Keep separate cohorts and their source links intact.

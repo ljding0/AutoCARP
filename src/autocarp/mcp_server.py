@@ -804,7 +804,13 @@ def complete_study(workspace: Annotated[str, Field(description="Absolute root fo
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False,destructiveHint=False,idempotentHint=False,openWorldHint=False))
 def analyze_output(params: AnalyzeOutputInput) -> dict[str, Any]:
-    """Measure or plot actual cell/tissue/organ outputs using shared parsers. IGB clocks come from inc_t, never timedt. Plot writes PNG/PDF/CSV and a source-bound sidecar. No scientific convergence claim follows from execution alone."""
+    """Measure or plot actual cell/tissue/organ outputs using shared parsers.
+
+    For cell-metrics (Vm) or cell-summary, options.required_measurement_convention
+    can require bench-vm-max-dvdt-first-recovery-v1. Other explicit conventions
+    fail without changing the trace. IGB clocks come from inc_t, never timedt.
+    Plot writes PNG/PDF/CSV and a source-bound sidecar.
+    """
     from autocarp.science_api import analyze_output as analyze
     try:
         return {"ok":True,**analyze(params.operation,params.path,params.options)}

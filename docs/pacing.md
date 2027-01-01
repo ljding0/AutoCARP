@@ -36,3 +36,14 @@ BCL window as baseline, the midpoint of the steepest saved upstroke for onset,
 and the first interpolated post-peak 90% recovery. It requires amplitude >40 mV.
 Use it on a suitable trace when that convention is requested. Match the exact
 protocol and measurement definition before interpreting any APD.
+
+To require that definition in managed analysis, use
+
+```sh
+autocarp science cell-metrics wave/cell_header.txt --options '{"bcl_ms":350,"required_measurement_convention":"bench-vm-max-dvdt-first-recovery-v1"}' --json
+```
+
+Use the same `options` object in MCP `analyze_output`. With
+`cell-metrics`, convention selection applies to `quantity="Vm"`.
+An incompatible or unknown ID fails before reading the input or exporting a
+summary. Omit the option to use the existing defaults.

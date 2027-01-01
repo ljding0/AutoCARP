@@ -47,8 +47,10 @@ Pass `required_measurement_convention` to focused pace when the request specifie
 an exact convention. Reuse returned values when they match the requested
 definition. If only the simulation matches, keep the raw trace and analyze it
 using the requested convention. Use `analyze_output` with `cell-metrics` and
-the exact BCL for the managed definition, or calculate from saved time and Vm
-samples for another definition. Report any unresolved measurements.
+the exact BCL. Set `options.required_measurement_convention` to
+`bench-vm-max-dvdt-first-recovery-v1` when the task calls for that definition.
+Managed cell metrics and summaries reject any other explicit ID. Calculate
+from saved time and Vm samples for other definitions. Report unresolved measurements.
 
 ## Exact native fallback
 
