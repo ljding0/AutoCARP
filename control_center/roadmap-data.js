@@ -951,7 +951,7 @@ globalThis.autocarpRoadmap = {
         "Audit eight handoff and fallback attempts before twelve pacing and helper-applicable attempts. Report both matched comparisons and their shared slots."
       ],
       "evidence": [
-        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. Independent installed-wheel review passed focused convention, exact fallback, file structure and handoff replay checks. Candidate ca239ee handles explicit managed convention requests. Installed CLI and MCP checks passed with the raw hashes preserved. Independent recheck pending."
+        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. Independent installed-wheel review passed focused convention, exact fallback, file structure and handoff replay checks. Candidate ca239ee handles explicit managed convention requests. An independent recheck verified 17 paired CLI and MCP outcomes, with raw hashes preserved."
       ]
     },
     {
@@ -969,7 +969,7 @@ globalThis.autocarpRoadmap = {
         "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
       ],
       "evidence": [
-        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. A corrected snapshot and exact reference regeneration are pending."
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. The reviewer verified snapshot v2, all 96 task fixtures and the 36 matched pairs. Added checks exposed incorrect receipt acceptance, missing sealed files and IGB clock errors. The third snapshot is sealed. Independent verification and offline host preparation are underway."
       ]
     }
   ]
