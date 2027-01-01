@@ -91,8 +91,22 @@ python3 -B ca38_render.py design.csv attempts.csv --synthetic > ca38-preview.htm
 python3 -B ca38_render.py design.csv attempts.csv --audit-manifest public-audit.json > ca38-dashboard.html
 ```
 
-The review manifest carries `design_sha256`, `attempts_sha256`, `audit_sha256` and `audited_slots` (a list of assigned slot integers). It binds the displayed bytes and slot scope to the independent audit. Every row carrying grade, timing or other attempt evidence must be covered. An unfinished lane contributes its full set of assigned slots with unknown outcomes. The benchmarker's review establishes evidence validity.
+## Reconcile independently audited host exports
+
+Each host bundle has `design.csv`, `attempts.csv` and `public-audit.json`. The independent reviewer supplies `host` (`mac` or `ana`), `design_sha256`, `attempts_sha256`, `audit_sha256` and `audited_slots` in the manifest. The slot list uses integers from the frozen design. The CSVs use the existing headers. Send the same design bytes for both hosts and all 72 attempt rows in each export. Other-host rows have unobserved grades and blank evidence fields, with usage coverage `none`.
+
+```sh
+python3 -B ca38_reconcile.py --export mac-public --export ana-public --output-dir reconciled
+python3 -B ca38_render.py reconciled/design.csv reconciled/attempts.csv \
+  --audit-manifest reconciled/public-audit.json > ca38-dashboard.html
+```
+
+For a reviewed Mac-only export, pass only `--export mac-public`. The output still contains 36 pairs and 72 slots, with Ana's 24 slots unobserved. The same rule applies to an Ana-only export. If either audited export has unfinished slots, preserve their unobserved grade and any covered evidence.
+
+The reconciler verifies both CSV digests, exact design equality, the host assignments and reviewed slot scopes. It rejects duplicate host exports, differing designs and grade, timing, usage or other evidence outside the declared host and audit scopes. It preserves the original design bytes and the owned attempt fields, writing the rows in slot order. Reversing the input order produces identical output. Use a new output directory for each reviewed snapshot.
+
+The reconciled manifest records the union of audited slots, each source audit and manifest digest, the digests of the new CSVs and a `reconciliation_sha256` over the canonical manifest before that field was added. The renderer verifies the combined statement and labels the page with its reconciliation digest. The combination records the independently reviewed scopes. Publication follows receipt of the applicable independent audits.
 
 The next reporting milestone is a schema-compatible public export tied to the frozen release and independent audit. Terminal publication follows the receipt reconciliation and renderer checks.
 
-[Validator](ca38_reporting.py) · [Dashboard renderer](ca38_render.py) · [Synthetic tests](test_ca38_reporting.py)
+[Validator](ca38_reporting.py) · [Host reconciliation](ca38_reconcile.py) · [Dashboard renderer](ca38_render.py) · [Synthetic tests](test_ca38_reporting.py)

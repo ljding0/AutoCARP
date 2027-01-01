@@ -11,6 +11,7 @@ import unittest
 
 import ca38_reporting as reporting
 import ca38_render as dashboard
+import ca38_reconcile as reconciliation
 
 
 def fixture():
@@ -201,8 +202,8 @@ class ReportingTests(unittest.TestCase):
             self.assertIn("Joint passes", preview)
 
             audit = folder / "audit.json"
-            manifest = dict(audit_sha256="c" * 64, design_sha256=dashboard.file_digest(paths[0]),
-                            attempts_sha256=dashboard.file_digest(paths[1]), audited_slots=[0])
+            manifest = dict(audit_sha256="c" * 64, design_sha256=reconciliation.hash_bytes(paths[0].read_bytes()),
+                            attempts_sha256=reconciliation.hash_bytes(paths[1].read_bytes()), audited_slots=[0])
             command += ["--audit-manifest", str(audit)]
             audit.write_text(json.dumps(manifest), encoding="utf-8")
             result = subprocess.run(command, capture_output=True, text=True)
@@ -220,6 +221,130 @@ class ReportingTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertIn("digest does not match", result.stderr)
             self.assertEqual(result.stdout, "")
+
+
+class ReconciliationTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.directory = Path(temporary.name)
+        self.design, self.observed = fixture()
+        self.assignments = reporting.validate_design(self.design)
+        self.host_slots = {
+            host: {slot for slot, (pair, _) in self.assignments.items() if pair["host"] == host}
+            for host in ("ana", "mac")
+        }
+
+    def export(self, host, name=None, *, unknown=(), scope=None, change=None):
+        folder = self.directory / (name or host)
+        folder.mkdir()
+        rows = [row.copy() for row in self.observed]
+        for slot, row in enumerate(rows):
+            if slot not in self.host_slots[host] or slot in unknown:
+                unobserve(row)
+        if change:
+            change(rows)
+        paths = write_fixture(folder, self.design, rows)
+        manifest = {
+            "host": host, "audit_sha256": ("a" if host == "ana" else "b") * 64,
+            "design_sha256": reconciliation.hash_bytes(paths[0].read_bytes()),
+            "attempts_sha256": reconciliation.hash_bytes(paths[1].read_bytes()),
+            "audited_slots": sorted(self.host_slots[host] - set(unknown) if scope is None else scope),
+        }
+        (folder / reconciliation.AUDIT_NAME).write_bytes(reconciliation.canonical_json(manifest))
+        return folder, rows, manifest
+
+    def render_bundle(self, paths):
+        command = [sys.executable, "-B", dashboard.__file__, str(paths/"design.csv"),
+                   str(paths/"attempts.csv"), "--audit-manifest", str(paths/reconciliation.AUDIT_NAME)]
+        return subprocess.check_output(command, text=True)
+
+    def test_both_host_exports_reconcile_in_either_order_and_render(self):
+        mac, _, _ = self.export("mac")
+        ana, _, _ = self.export("ana")
+        self.assertEqual([len(self.host_slots[h]) for h in ("mac", "ana")], [48, 24])
+        bundle = reconciliation.reconcile([mac, ana])
+        self.assertEqual(bundle, reconciliation.reconcile([ana, mac]))
+        self.assertEqual(bundle[0], (mac/"design.csv").read_bytes())
+        rows = reporting.parse_csv(bundle[1], reporting.ATTEMPTS, "combined")
+        self.assertEqual(rows, self.observed)
+        self.assertEqual(bundle[2]["audited_slots"], list(range(72)))
+        output = self.directory/"combined"
+        reconciliation.write_bundle(output, *bundle)
+        page = self.render_bundle(output)
+        self.assertIn("Reviewed slot scope 72/72", page)
+        self.assertIn("72 of 72 assigned attempts", page)
+        self.assertIn("P35", page)
+
+    def test_mac_only_preserves_denominator_and_unknown_slots(self):
+        mac, placeholders, _ = self.export("mac")
+        bundle = reconciliation.reconcile([mac])
+        rows = reporting.parse_csv(bundle[1], reporting.ATTEMPTS, "Mac only")
+        self.assertEqual(rows, placeholders)
+        attempts = reporting.validate_attempts(rows, self.assignments)
+        summary = reporting.report(self.design, attempts)["summary"]["suite"]
+        self.assertEqual(summary["assigned_attempts"], 72)
+        self.assertEqual(summary["assigned_pairs"], 36)
+        self.assertEqual(summary["pair_counts"]["unresolved"], 12)
+        self.assertEqual(summary["net_win_bounds"], [-12, 12])
+        output = self.directory/"mac-only"
+        command = [sys.executable, "-B", reconciliation.__file__, "--export", str(mac),
+                   "--output-dir", str(output)]
+        subprocess.run(command, check=True, capture_output=True, text=True)
+        page = self.render_bundle(output)
+        self.assertIn("Reconciled host audits (mac)", page)
+        self.assertIn("Reviewed slot scope 48/72", page)
+        self.assertIn("48 of 72 assigned attempts", page)
+
+    def test_unfinished_host_rows_are_preserved(self):
+        mac, _, _ = self.export("mac")
+        unknown = self.host_slots["ana"] - {0, 1}
+        ana, _, _ = self.export("ana", unknown=unknown)
+        _, raw, audit = reconciliation.reconcile([ana, mac])
+        rows = reporting.parse_csv(raw, reporting.ATTEMPTS, "combined")
+        self.assertEqual(len(rows), 72)
+        self.assertEqual({int(row["slot"]) for row in rows if row["evidence_state"] == "unobserved"}, unknown)
+        self.assertEqual(len(audit["audited_slots"]), 50)
+
+    def test_conflicting_host_exports_and_design_are_rejected(self):
+        mac, _, _ = self.export("mac")
+        conflicting, _, _ = self.export(
+            "mac", "conflicting", change=lambda rows: rows[2].update(elapsed_s="99"))
+        with self.assertRaisesRegex(ValueError, "one independent export per host"):
+            reconciliation.reconcile([mac, conflicting])
+        ana, _, manifest = self.export("ana")
+        path = ana/"design.csv"
+        changed = path.read_bytes().replace(b"fixture-model-0", b"fixture-model-x")
+        path.write_bytes(changed)
+        manifest["design_sha256"] = reconciliation.hash_bytes(changed)
+        (ana/reconciliation.AUDIT_NAME).write_bytes(reconciliation.canonical_json(manifest))
+        with self.assertRaisesRegex(ValueError, "different design CSV bytes"):
+            reconciliation.reconcile([mac, ana])
+
+    def test_evidence_outside_host_and_audit_scope_is_rejected(self):
+        mac, _, _ = self.export(
+            "mac", change=lambda rows: rows[0].update(elapsed_s="10"))
+        with self.assertRaisesRegex(ValueError, "evidence in another host"):
+            reconciliation.reconcile([mac])
+        ana, _, _ = self.export("ana", scope=self.host_slots["ana"] | {2})
+        with self.assertRaisesRegex(ValueError, "audit covers slots assigned to another host"):
+            reconciliation.reconcile([ana])
+        mac, _, _ = self.export("mac", "under_audited", scope=self.host_slots["mac"] - {2})
+        with self.assertRaisesRegex(ValueError, "outside the audited slot scope"):
+            reconciliation.reconcile([mac])
+
+    def test_digest_mismatch_writes_no_bundle(self):
+        mac, _, _ = self.export("mac")
+        with (mac/"attempts.csv").open("ab") as handle:
+            handle.write(b"\n")
+        target = self.directory/"invalid"
+        result = subprocess.run(
+            [sys.executable, "-B", reconciliation.__file__, "--export", str(mac), "--output-dir", str(target)],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("audit attempt digest does not match", result.stderr)
+        self.assertFalse(target.exists())
 
 
 if __name__ == "__main__":

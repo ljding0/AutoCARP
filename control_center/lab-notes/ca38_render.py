@@ -2,14 +2,13 @@
 
 import argparse
 from decimal import InvalidOperation
-from hashlib import sha256
 from html import escape
 import json
 from pathlib import Path
 
+from ca38_reconcile import hash_bytes, validate_export_audit
 from ca38_reporting import (
-    ARMS, ATTEMPTS, DESIGN, INSTALLED, NATIVE, digest, read_csv, report,
-    require, validate_attempts, validate_design,
+    ARMS, ATTEMPTS, DESIGN, INSTALLED, NATIVE, parse_csv, report, validate_attempts, validate_design,
 )
 
 GROUPS = (
@@ -37,30 +36,14 @@ code{overflow-wrap:anywhere}a{color:inherit}small{font-size:.85rem}
 """
 
 
-def file_digest(path):
-    return sha256(path.read_bytes()).hexdigest()
-
-
-def audited_export(path, design_path, attempts_path, rows):
-    """Bind the reviewed scope to exact public bytes. Sealed evidence is reviewed upstream."""
+def audit_status(path, design_bytes, attempt_bytes, assignments, rows):
     value = json.loads(path.read_text(encoding="utf-8"))
-    require(isinstance(value, dict), "expected an audit manifest object")
-    require(value.get("design_sha256") == file_digest(design_path), "audit design digest does not match")
-    require(value.get("attempts_sha256") == file_digest(attempts_path), "audit attempt digest does not match")
-    audit_hash = value.get("audit_sha256", "")
-    require(isinstance(audit_hash, str) and digest(audit_hash), "invalid independent audit digest")
-    audited = value.get("audited_slots")
-    require(isinstance(audited, list) and all(type(slot) is int and slot in rows for slot in audited),
-            "invalid audited slot list")
-    require(len(set(audited)) == len(audited), "duplicate audited slot")
-    evidence_keys = set(ATTEMPTS[6:]) - {"usage_coverage"}
-    observed = {
-        slot for slot, row in rows.items()
-        if row["evidence_state"] != "unobserved" or row["usage_coverage"] != "none"
-        or any(row[key] not in ("", None) for key in evidence_keys)
-    }
-    require(observed <= set(audited), "export contains evidence outside the audited slot scope")
-    return audit_hash, len(audited)
+    scope = validate_export_audit(value, hash_bytes(design_bytes), hash_bytes(attempt_bytes), assignments, rows)
+    coverage = f"Reviewed slot scope {len(scope)}/{len(rows)}."
+    if "source_audits" not in value:
+        return f"Independent audit {value['audit_sha256']}. {coverage}"
+    hosts = ", ".join(source["host"] for source in value["source_audits"])
+    return f"Reconciled host audits ({hosts}). {coverage} Reconciliation SHA-256 {value['reconciliation_sha256']}."
 
 
 def cell(value):
@@ -196,13 +179,15 @@ def main():
     source.add_argument("--audit-manifest", type=Path, help="manifest identifying the independently audited export")
     args = parser.parse_args()
     try:
-        design = read_csv(args.design_csv, DESIGN)
-        attempts = validate_attempts(read_csv(args.attempts_csv, ATTEMPTS), validate_design(design))
+        design_bytes = args.design_csv.read_bytes()
+        attempt_bytes = args.attempts_csv.read_bytes()
+        design = parse_csv(design_bytes, DESIGN, args.design_csv.name)
+        assignments = validate_design(design)
+        attempts = validate_attempts(parse_csv(attempt_bytes, ATTEMPTS, args.attempts_csv.name), assignments)
         if args.synthetic:
             status = "Synthetic preview. Values are fixture data."
         else:
-            audit_hash, covered = audited_export(args.audit_manifest, args.design_csv, args.attempts_csv, attempts)
-            status = f"Independent audit {audit_hash}. Reviewed slot scope {covered}/{len(attempts)}."
+            status = audit_status(args.audit_manifest, design_bytes, attempt_bytes, assignments, attempts)
         print(render(design, attempts, report(design, attempts), status), end="")
     except (OSError, ValueError, InvalidOperation) as exc:
         parser.exit(1, f"CA-38 dashboard validation failed: {exc}\n")

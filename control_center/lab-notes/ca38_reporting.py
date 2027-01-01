@@ -4,6 +4,7 @@ import argparse
 from collections import Counter, defaultdict
 import csv
 from decimal import Decimal, InvalidOperation
+import io
 from itertools import product
 import json
 from pathlib import Path
@@ -38,12 +39,15 @@ def require(condition, message):
 
 
 def read_csv(path, header):
-    with path.open(encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        require(reader.fieldnames == header, f"{path.name}: unexpected header")
-        rows = list(reader)
+    return parse_csv(path.read_bytes(), header, path.name)
+
+
+def parse_csv(raw, header, name):
+    reader = csv.DictReader(io.StringIO(raw.decode("utf-8"), newline=""))
+    require(reader.fieldnames == header, f"{name}: unexpected header")
+    rows = list(reader)
     require(all(None not in row and None not in row.values() for row in rows),
-            f"{path.name}: irregular row width")
+            f"{name}: irregular row width")
     return rows
 
 
