@@ -742,11 +742,12 @@ def route_study(study_id: str | None = None, parameters: dict[str, Any] | None =
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True,destructiveHint=False,idempotentHint=True,openWorldHint=False))
 def check_artifacts(workspace: str, answer: str | None = None, fields: list[str] | None = None,
-                    figures: list[str] | None = None, report: str | None = None, no_execution: bool = False) -> dict[str, Any]:
-    """Before submitting, check requested relative paths under an absolute workspace. Supply answer JSON and required top-level fields, figures (PNG and headered numeric plot CSV together) or PDF report. Set no_execution=true when claiming nothing ran. Check execution records and fix issues when ok=false."""
+                    figures: list[str] | None = None, report: str | None = None, no_execution: bool = False,
+                    answer_schema: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Before submitting, check requested relative paths under an absolute workspace. Supply answer JSON and required top-level fields or a self-contained answer_schema, figures (PNG and headered numeric plot CSV together) or PDF report. Set no_execution=true when claiming nothing ran. Check execution records and fix issues when ok=false."""
     from autocarp.submission import check_artifacts as check
     try:
-        return check(workspace, answer, fields, figures, report, no_execution)
+        return check(workspace, answer, fields, figures, report, no_execution, answer_schema=answer_schema)
     except ScienceError as error:
         return _error("check_artifacts", error)
 

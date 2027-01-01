@@ -94,3 +94,40 @@ class ScaleTests(unittest.TestCase):
         )
         flags = example.flags()
         self.assertEqual(flags[flags.index("--imp-par")+1], "GKr*0.8")
+
+
+class ConventionTests(unittest.TestCase):
+    def test_real_reference_retains_raw_on_incompatible_measurement(self):
+        from hashlib import sha256
+        from pathlib import Path
+        from autocarp.apd_conventions import MANAGED_APD, PACED_APD
+        from autocarp.paced_analysis import PacedAnalysis
+        from autocarp.pacing import traces
+        from autocarp.science import cell_metrics, cell_summary
+
+        raw = Path(__file__).resolve().parents[1] / "evaluation/ca32/references/fast"
+        before = {p.name: sha256(p.read_bytes()).hexdigest() for p in raw.iterdir()}
+        opts = dict(
+            output_dir="fast", model="tenTusscherPanfilov", bcl_ms=400, numstim=4,
+            duration_ms=1620, dt_ms=0.01, dt_out_ms=1, stim_start_ms=20,
+            stim_curr=52, stim_dur_ms=1,
+        )
+        old = PacedAnalysis(**opts)
+        same = PacedAnalysis(**opts, required_measurement_convention=PACED_APD)
+        other = PacedAnalysis(**opts, required_measurement_convention=MANAGED_APD)
+        self.assertEqual(old.flags(), same.flags())
+        self.assertEqual(old.flags(), other.flags())
+        a, b, c = [traces(raw, p, analyze=True) for p in (old, same, other)]
+        self.assertEqual(a["beats"], b["beats"])
+        self.assertEqual(b["measurement_compatibility"]["status"], "match")
+        self.assertEqual(c["measurement_compatibility"]["status"], "unresolved")
+        self.assertNotIn("beats", c)
+        for key in ("sha256", "time_ms", "vm_mV", "samples"):
+            self.assertEqual(c[key], b[key])
+        self.assertEqual(c["sha256"], before)
+        managed = cell_metrics(raw / "cell_header.txt", 400)
+        self.assertEqual(managed["measurement_convention"]["id"], MANAGED_APD)
+        self.assertEqual(cell_summary(raw / "cell_header.txt", 400)["measurement_convention"],
+                         managed["measurement_convention"])
+        self.assertAlmostEqual(managed["last_beat"]["apd90_ms"], 252.611, places=3)
+        self.assertAlmostEqual(b["beats"][-1]["apd90_ms"], 252.484, places=3)

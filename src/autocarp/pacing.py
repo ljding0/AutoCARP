@@ -128,9 +128,9 @@ def traces(folder, params, *, analyze=False):
     )
 
     if analyze:
-        from autocarp.paced_analysis import beats
+        from autocarp.paced_analysis import measure
 
-        result["beats"] = beats(t, vm, params)
+        result.update(measure(t, vm, params))
     return result
 
 

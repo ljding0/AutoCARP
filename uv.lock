@@ -45,9 +45,11 @@ name = "autocarp"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
+    { name = "jsonschema" },
     { name = "mcp" },
     { name = "pillow" },
     { name = "pypdf" },
+    { name = "referencing" },
 ]
 
 [package.optional-dependencies]
@@ -57,9 +59,11 @@ reports = [
 
 [package.metadata]
 requires-dist = [
+    { name = "jsonschema", specifier = ">=4.20,<5" },
     { name = "mcp", specifier = ">=1.0,<2" },
     { name = "pillow", specifier = ">=11,<14" },
     { name = "pypdf", specifier = ">=6.14.2,<7" },
+    { name = "referencing", specifier = ">=0.28,<1" },
     { name = "reportlab", marker = "extra == 'reports'", specifier = "==4.4.5" },
 ]
 provides-extras = ["reports"]

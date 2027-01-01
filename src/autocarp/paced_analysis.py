@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Annotated, Literal
 from pydantic import Field
 
+from autocarp.apd_conventions import PACED_APD, compatibility, paced_definition
 from autocarp.measurements import _beat
 from autocarp.pacing import Pacing
 
@@ -30,6 +31,13 @@ class PacedAnalysis(Pacing):
     model: Literal["DrouhardRoberge", "Courtemanche", "tenTusscherPanfilov", "OHara"]
     scales: dict[str, Annotated[float, Field(ge=0.01, le=10)]] = Field(
         default=None, min_length=1, max_length=5
+    )
+
+    required_measurement_convention: str | None = Field(
+        default=None,
+        min_length=1,
+        max_length=128,
+        description="Exact APD convention ID. An unsupported ID retains validated raw traces without beat metrics.",
     )
 
     def flags(self):
@@ -111,3 +119,20 @@ def beats(t, vm, params):
                 ",".join(m["capture_failures"]) or "missing_sustained_recovery"
             )
     return results
+
+
+def measure(t, vm, params):
+    match = compatibility(getattr(params, "required_measurement_convention", None), PACED_APD)
+    result = {
+        "trace_validation": "passed",
+        "measurement_convention": paced_definition(),
+        "measurement_compatibility": match,
+    }
+    if match["status"] == "unresolved":
+        result["measurement_action"] = (
+            "Keep the validated raw trace. Analyze it with the required convention or report "
+            "which measurements remain unresolved."
+        )
+    else:
+        result["beats"] = beats(t, vm, params)
+    return result

@@ -94,3 +94,33 @@ class SubmissionTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()) as out:
             self.assertEqual(cli.main(["route", "niederer"]), 0)
         self.assertEqual(json.loads(out.getvalue()), mcp_server.route_study("niederer"))
+
+    def test_exact_answer_bytes_and_optional_schema(self):
+        from hashlib import sha256
+
+        schema = {
+            "type": "object",
+            "required": ["apd_ms"],
+            "properties": {"apd_ms": {"$ref": "#/$defs/duration"}},
+            "$defs": {"duration": {"type": "number"}},
+            "additionalProperties": False,
+        }
+        p = self.root / "answer.json"
+        kwargs = dict(workspace=str(self.root), answer=p.name, answer_schema=schema)
+        self.assertIn("Missing required answer file: answer.json",
+                      check_artifacts(**kwargs)["artifacts"][0]["reason"])
+        for raw in (b'{"apd_ms":', b'{"apd_ms":"251"}'):
+            p.write_bytes(raw)
+            self.assertFalse(check_artifacts(**kwargs)["ok"])
+        raw = b'{"apd_ms": 251}\n'
+        p.write_bytes(raw)
+        result = check_artifacts(**kwargs)
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["artifacts"][0]["sha256"], sha256(raw).hexdigest())
+        self.assertEqual(result["artifacts"][0]["bytes"], len(raw))
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(cli.main(["check-artifacts", str(self.root), "--answer",
+                                       p.name, "--answer-schema", json.dumps(schema)]), 0)
+        self.assertEqual(json.loads(out.getvalue()), mcp_server.check_artifacts(**kwargs))
+        external = kwargs | {"answer_schema": {"$ref": "https://example.invalid/schema"}}
+        self.assertIn("self-contained", check_artifacts(**external)["artifacts"][0]["reason"])
