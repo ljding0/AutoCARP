@@ -250,3 +250,42 @@ Check `ok` and the returned receipt or error before using results.
 For scalar fields such as calcium, multiple crossing levels or grouped beat
 capture and recovery, see the [two-tool measurement profile](../measurements.md).
 Select `--measurements` in a separate session.
+
+## Pi installed workflow with skill discovery
+
+For an installed science workflow in Pi 1.9.0, use the default
+`autocarp-mcp` server from the same virtual environment as the `autocarp`
+CLI. In `mcp.json`, use the absolute path to that server, an empty
+`args` list and direct exposure. Keep the configured native simulator and
+Python accessible. For focused pacing and other opt-in operations, use
+the installed CLI commands documented for those operations.
+
+The wheel contains the researcher and science skills. Copy them into the
+`skills` directory of a fresh Pi agent configuration to enable automatic
+discovery. Install the wheel and create the case-local provider and MCP
+configuration before running these commands.
+
+```bash
+"$VENV/bin/python" - "$CASE/pi-config" <<'PY'
+from importlib.resources import files
+from pathlib import Path
+from shutil import copytree
+import sys
+
+destination = Path(sys.argv[1]) / "skills"
+destination.mkdir()
+shipped = files("autocarp").joinpath("skills")
+for name in ("autocarp-researcher", "autocarp-science"):
+    copytree(Path(str(shipped.joinpath(name))), destination / name)
+PY
+PI_CODING_AGENT_DIR="$CASE/pi-config" PI_OFFLINE=1 PATH="$VENV/bin:$PATH" \
+  pi --model "$MODEL" --no-session --mode json --print --no-context-files \
+  --no-extensions --extension builtin:mcp \
+  --tools 'read,write,edit,bash,mcp__autocarp__*' "$PROMPT"
+```
+
+Use a workspace without additional project-local skills when reproducing
+this configuration. Pi advertises the two installed skills at startup
+and can read the relevant instructions during the task. The earlier
+CA-06 example uses a restricted tool set and explicitly registers a skill
+for its historical comparison.
