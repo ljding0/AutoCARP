@@ -958,7 +958,7 @@
       "title": "Prepare a fresh release benchmark across openCARP workflows",
       "status": "in_progress",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "All 48 Mac attempts are independently audited. Both arms passed 0 of 24. Ana passed its independent target audit and started the remaining 24 Glimmer attempts.",
+      "summary": "All 48 Mac attempts are independently audited. Ana sealed four attempts before a supervisor directory scan error stopped slot 004. A recovery for the 19 unstarted assignments is in review.",
       "depends_on": [
         "CA-36"
       ],
