@@ -935,6 +935,41 @@
       "evidence": [
         "See stages/ca-36/index.html and lab-notes/ca36-results.md. All 16 simulations verified. All eight token totals were complete. Three pairs passed in both modes."
       ]
+    },
+    {
+      "id": "CA-37",
+      "title": "Verify installed AutoCARP routing, delivery and skill loading",
+      "status": "in_progress",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Verify installed workflows and run the twenty-attempt CA-37 diagnostic. Prepare a separate fresh release benchmark across openCARP workflow families in parallel.",
+      "depends_on": [
+        "CA-36"
+      ],
+      "acceptance": [
+        "Verify convention compatibility, exact native fallback and valid, missing and malformed delivery artifacts through the installed package.",
+        "Audit eight handoff and fallback attempts before twelve pacing and helper-applicable attempts. Report both matched comparisons and their shared slots."
+      ],
+      "evidence": [
+        "See stages/ca-37/index.html and lab-notes/ca37-pilot.md for the plan revised after independent review. The pacing skill prototype has an offline Pi request check only."
+      ]
+    },
+    {
+      "id": "CA-38",
+      "title": "Prepare a fresh release benchmark across openCARP workflows",
+      "status": "in_progress",
+      "area": "Scientific benchmark and plugin reliability",
+      "summary": "Independently select twelve fresh tasks across six workflow families and reproduce their reference results while the installed plugin is being improved.",
+      "depends_on": [
+        "CA-36"
+      ],
+      "acceptance": [
+        "Screen overlap and record pinned openCARP provenance for each independently reproduced reference.",
+        "Verify that the fresh task set covers actual execution, applicable measurements and exact native fallback.",
+        "Freeze the final candidate, startup exposure, task and grader pins, model profiles and release rules before the paired comparison."
+      ],
+      "evidence": [
+        "See stages/ca-38/index.html and the shipping evidence section of lab-notes/ca37-pilot.md. Independent selection and reference verification have been assigned."
+      ]
     }
   ]
 }
