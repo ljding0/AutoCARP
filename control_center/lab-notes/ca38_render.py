@@ -41,9 +41,10 @@ def audit_status(path, design_bytes, attempt_bytes, assignments, rows):
     scope = validate_export_audit(value, hash_bytes(design_bytes), hash_bytes(attempt_bytes), assignments, rows)
     coverage = f"Reviewed slot scope {len(scope)}/{len(rows)}."
     if "source_audits" not in value:
-        return f"Independent audit {value['audit_sha256']}. {coverage}"
+        return f"Independent audit {value['audit_sha256']}. {coverage}", False
     hosts = ", ".join(source["host"] for source in value["source_audits"])
-    return f"Reconciled host audits ({hosts}). {coverage} Reconciliation SHA-256 {value['reconciliation_sha256']}."
+    status = f"Reconciled host audits ({hosts}). {coverage} Reconciliation SHA-256 {value['reconciliation_sha256']}."
+    return status, len(scope) == len(rows) and len(value["source_audits"]) == 2
 
 
 def cell(value):
@@ -117,7 +118,60 @@ def grade_coverage(suite):
     return sum(arm["grades_observed"] for arm in suite["arms"].values())
 
 
-def render(design, attempts, data, status):
+TARGET_HEADERS = ("Criterion", "Target", "Observed or feasible range", "Status")
+TARGET_NOTE = (
+    "Targets are evaluated against the fixed assigned denominators. A positive difference "
+    "requires at least one net win. Scientific and provenance findings remain part of the independent audit."
+)
+
+
+def target_rows(summary):
+    def positive_bounds(groups):
+        lower, upper = zip(*(row["net_win_bounds"] for row in groups.values()), strict=True)
+        return sum(value > 0 for value in lower), sum(value > 0 for value in upper)
+
+    def evaluation(bounds, target):
+        lower, upper = bounds
+        if lower >= target:
+            return "Met"
+        if upper < target:
+            return "Below target"
+        return "Unresolved"
+
+    overall = summary["suite"]
+    execution = summary["stratum"]["execution"]
+    measures = (
+        ("Net wins across all pairs", 4, overall["net_win_bounds"], ""),
+        ("Families with a positive difference", 3, positive_bounds(summary["family"]), ""),
+        ("Profiles with a positive difference", 2, positive_bounds(summary["profile"]), ""),
+        ("Execution acceptance difference", 10, execution["delta_pp_bounds"], " pp"),
+        ("Execution families with a positive difference", 2,
+         positive_bounds(summary["strata"]["execution"]["family"]), ""),
+    )
+    return [
+        (label, f"At least {target}{unit}", interval(bounds, decimals=bool(unit)) + unit,
+         evaluation(bounds, target))
+        for label, target, bounds, unit in measures
+    ]
+
+
+def family_review(summary):
+    confirmed, possible = [], []
+    for family, group in summary["family"].items():
+        lower, upper = group["net_win_bounds"]
+        if upper <= -2:
+            confirmed.append(family)
+        elif lower <= -2:
+            possible.append(family)
+    parts = ["The family review threshold is two net losses or more."]
+    parts.append(f"Families at this threshold include {', '.join(confirmed)}." if confirmed
+                 else "No family is confirmed at this threshold.")
+    if possible:
+        parts.append(f"Missing grades leave {', '.join(possible)} able to reach this threshold.")
+    return " ".join(parts)
+
+
+def render(design, attempts, data, status, *, complete_audit=False):
     summary = data["summary"]
     suite = summary["suite"]
     grades = grade_coverage(suite)
@@ -139,6 +193,10 @@ def render(design, attempts, data, status):
         for key, title in GROUPS[:4]:
             parts.append(outcomes(title, dimensions[key]))
         parts.append('</details>')
+    if complete_audit:
+        parts.extend(('<h2>Prospective release evidence targets</h2><p>', cell(TARGET_NOTE), '</p>',
+                      table("Targets from the release plan", TARGET_HEADERS, target_rows(summary)),
+                      '<p>', cell(family_review(summary)), '</p>'))
     parts.extend(('<h2>Resources</h2>', resource_tables("Suite", suite)))
     groups = [(title, summary[key]) for key, title in GROUPS]
     for stratum, dimensions in summary["strata"].items():
@@ -185,7 +243,7 @@ def markdown_table(headers, rows):
     return lines
 
 
-def render_markdown(design, attempts, data, status, *, synthetic=False):
+def render_markdown(design, attempts, data, status, *, synthetic=False, complete_audit=False):
     summary = data["summary"]
     suite = summary["suite"]
     grades = grade_coverage(suite)
@@ -213,6 +271,9 @@ def render_markdown(design, attempts, data, status, *, synthetic=False):
         *((f"Tier {label}", group) for label, group in summary["tier"].items()),
         *((label, group) for label, group in summary["profile"].items()),
     ]
+    if complete_audit:
+        groups.extend((label, group) for key in ("task_id", "family", "stratum")
+                      for label, group in summary[key].items())
     outcomes = []
     contrasts = []
     for label, group in groups:
@@ -247,6 +308,10 @@ def render_markdown(design, attempts, data, status, *, synthetic=False):
         ("Group", "Pairs", "Seconds eligible", "Mean Δ s", "Median Δ s",
          "Tokens eligible", "Mean Δ tokens", "Median Δ tokens"), contrasts,
     ))
+    if complete_audit:
+        lines.extend(("", "## Prospective release evidence targets", "", TARGET_NOTE, ""))
+        lines.extend(markdown_table(TARGET_HEADERS, target_rows(summary)))
+        lines.extend(("", family_review(summary)))
     return "\n".join(lines) + "\n"
 
 
@@ -265,15 +330,19 @@ def main():
         design = parse_csv(design_bytes, DESIGN, args.design_csv.name)
         assignments = validate_design(design)
         attempts = validate_attempts(parse_csv(attempt_bytes, ATTEMPTS, args.attempts_csv.name), assignments)
+        complete_audit = False
         if args.synthetic:
             status = "Synthetic preview. Values are fixture data."
         else:
-            status = audit_status(args.audit_manifest, design_bytes, attempt_bytes, assignments, attempts)
+            status, complete_audit = audit_status(
+                args.audit_manifest, design_bytes, attempt_bytes, assignments, attempts
+            )
         data = report(design, attempts)
         if args.format == "markdown":
-            print(render_markdown(design, attempts, data, status, synthetic=args.synthetic), end="")
+            print(render_markdown(design, attempts, data, status, synthetic=args.synthetic,
+                                  complete_audit=complete_audit), end="")
         else:
-            print(render(design, attempts, data, status), end="")
+            print(render(design, attempts, data, status, complete_audit=complete_audit), end="")
     except (OSError, ValueError, InvalidOperation) as exc:
         parser.exit(1, f"CA-38 dashboard validation failed: {exc}\n")
 

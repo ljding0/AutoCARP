@@ -141,6 +141,19 @@ class ReportingTests(unittest.TestCase):
         self.assertIsNone(timing["mean"])
         self.assertIsNone(suite["arms"][reporting.INSTALLED]["actor_seconds_observed"])
 
+    def test_prospective_targets_use_fixed_denominators_and_bounds(self):
+        for slot in (0, 12, 24):
+            self.attempts[slot].update(grade="fail", outcome="answer_mismatch")
+        rows = dashboard.target_rows(self.analyze()["summary"])
+        self.assertEqual([row[3] for row in rows],
+                         ["Below target", "Met", "Below target", "Met", "Met"])
+        self.assertEqual(rows[3][2], "+10.00 pp")
+        unobserve(self.attempts[0])
+        rows = dashboard.target_rows(self.analyze()["summary"])
+        self.assertEqual([row[3] for row in rows],
+                         ["Below target", "Unresolved", "Below target", "Unresolved", "Met"])
+        self.assertEqual(rows[3][2], "+6.67 to +10.00 pp")
+
     def test_invalid_exports_fail_closed(self):
         cases = (
             ("missing attempt", lambda d, a: a.pop()),
@@ -275,9 +288,13 @@ class ReconciliationTests(unittest.TestCase):
         self.assertIn("Reviewed slot scope 72/72", page)
         self.assertIn("72 of 72 assigned attempts", page)
         self.assertIn("P35", page)
+        self.assertIn("Prospective release evidence targets", page)
         markdown = self.render_bundle(output, "--format", "markdown")
         self.assertTrue(markdown.startswith("# CA-38 results\n"))
         self.assertIn("| Overall | All pairs | 36/36 | -3.25 | -3.25 | 36/36 | -20.00 | -20.00 |", markdown)
+        self.assertIn("| T12 | 3 | 3/3 | 3/3 | 3 |", markdown)
+        self.assertIn("| T12 | All pairs | 3/3 | -3.25 |", markdown)
+        self.assertIn("| Net wins across all pairs | At least 4 | 0 | Below target |", markdown)
 
     def test_mac_only_preserves_denominator_and_unknown_slots(self):
         def incomplete_usage(rows):
@@ -302,6 +319,7 @@ class ReconciliationTests(unittest.TestCase):
         self.assertIn("Reviewed slot scope 48/72", page)
         self.assertIn("48 of 72 assigned attempts", page)
         self.assertIn("CA-38 partial paired benchmark", page)
+        self.assertNotIn("Prospective release evidence targets", page)
         markdown = self.render_bundle(output, "--format", "markdown")
         self.assertTrue(markdown.startswith("# CA-38 partial results\n"))
         self.assertIn("ana 0/24, mac 48/48", markdown)
@@ -311,6 +329,7 @@ class ReconciliationTests(unittest.TestCase):
         self.assertIn("| fixture-model-0 | All pairs | 0/12 | — | — | 0/12 | — | — |", markdown)
         self.assertIn("| Tier 2 | All pairs |", markdown)
         self.assertIn("| Tier 3 | All pairs |", markdown)
+        self.assertNotIn("Prospective release evidence targets", markdown)
 
     def test_unfinished_host_rows_are_preserved(self):
         mac, _, _ = self.export("mac")
