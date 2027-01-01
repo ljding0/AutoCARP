@@ -1,5 +1,7 @@
 # CA-38 terminal results · One unresolved grade
 
+The follow-up found undisclosed answer labels in all 12 tasks and missing execution receipts on all 20 installed Mac execution attempts. These findings qualify what the frozen scores establish. [Interpretation note](ca38-interpretation.md)
+
 Across all 72 assignments, 71 grades were independently verified. Native Pi passed 0 of 35 graded attempts and AutoCARP passed 0 of 36. The unresolved native grade leaves the suite-wide AutoCARP minus native acceptance difference between −2.78 and 0 percentage points. All five prospective numerical targets fall below their cutoffs even at the upper bounds.
 
 Timing comparisons used 35 of 36 assigned pairs. Complete paired token totals were available for 12 of 36 pairs, all on GPT-OSS. The observed set had zero joint passes.
