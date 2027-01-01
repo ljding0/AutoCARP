@@ -1,0 +1,32 @@
+# CA-38 · Fresh release comparison
+
+This prospective comparison asks whether the installed AutoCARP workflow helps agents complete real openCARP tasks. Independent authoring covers twelve tasks in six workflow families. Ten require actual simulator execution and two analyze supplied data. Two execution tasks expect exact native fallback. The private packet and grader revisions, reference evidence and reserves are available to the independent reviewer.
+
+## Matched design
+
+| Host | Profile | Pairs | Attempts |
+|---|---|---:|---:|
+| Mac | GPT-OSS 120B MXFP4 | 12 | 24 |
+| Mac | Gemma 4 31B IT NVFP4 | 12 | 24 |
+| Ana | Glimmer 1.5 30B | 12 | 24 |
+| Both hosts | Total | 36 | 72 |
+
+For each pair, hold task bytes, neutral user prompt, host, model profile, grader, workspace policy and budget constant. Use one serial execution lane per host. Assign six native-first and six installed-first pairs per profile. The draft budget is 300 seconds, 120 tool calls and the existing limit of eight repeated calls without progress. Seal the final values before admission. Keep every scored attempt, including timeouts and failed deliveries.
+
+Native Pi has the common base tools and exact openCARP and Python access. The installed arm retains that access and adds the documented shipping installation, tool configuration and discovery behavior. Capture the first request and check exact task prompt bytes, model and expected exposure. Record automatic skill availability and verified skill reads separately. CA-37 explicitly loads the skill for its focused development comparison.
+
+## Evidence required before scoring
+
+1. Reproduce the exact reference settings and verify raw outputs, simulation receipts, dependencies and source lineage. Approve the private grading and task revision after independent review.
+2. Verify installed science routes and native fallback. Run an offline rehearsal on both target hosts through the actual supervisor, sandbox, simulator broker and grader. Include malformed and wrong-setting results, missing or mismatched invocation receipts, changed supplied inputs and time axes, and an answer that is missing, late or changed after sealing.
+3. Pin the wheel, shipped skills, installation and startup behavior, host runtime, model profiles, simulator executables and exact counterbalanced assignments. Verify capacity and admission and report each host's release independently.
+
+## Scoring and reporting
+
+A pass requires timely, independently verified scientific deliverables. For execution cases bind exact settings, source inputs and raw outputs to a trusted invocation within the attempt window. Recompute the reported quantities from admissible raw data. The supervisor must observe and seal the completed answer by the deadline and preserve the artifact digest. Record actor exit separately. Verified exact native fallback can pass in either arm.
+
+Report paired wins and losses, both-pass and neither-pass, plus missing outcomes and coverage. Show results by family, task, model, execution and supplied-data workload. Record first tool choice, helper and fallback contribution, time, and complete paired tokens. Include all observed grades in acceptance counts even when resource records are incomplete. If grades are missing, retain the 36 assigned pairs and provide feasible worst- and best-case bounds.
+
+The practical evidence targets proposed before scoring are at least four net wins across all 36 pairs with positive differences in at least three workflow families and two profiles, and at least a 10 percentage point gain on the actual execution pairs with positive differences in at least two execution families. With ten execution tasks that is three net wins across 30 pairs. Review any family with two net losses. Wrong-protocol certification, invalid provenance or false delivery on a supported workflow blocks the affected shipping claim. The owner decides the release scope after the audit. Show sensitivity to omitting a task or family.
+
+The final freeze records the candidate, exact plan, private audit digest and admission conditions. The benchmarker and reviewer hold the exact fresh tasks and graders during product development. Historical studies remain available through the Control Center.
