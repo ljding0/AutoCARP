@@ -40,6 +40,35 @@ def artifact_version(workspace):
     return tuple(sorted(result))
 
 
+def _live_pgid(pgid):
+    output=subprocess.check_output(['ps','-axo','pid=,pgid=,state='],text=True)
+    live=set()
+    for line in output.splitlines():
+        parts=line.split()
+        if len(parts)<3:continue
+        pid,pgrp,state=int(parts[0]),int(parts[1]),parts[2]
+        if pgrp==pgid and not state.startswith('Z'):live.add(pid)
+    return live
+
+
+def _live_tree(root_pid,known):
+    table=processes()
+    live=set(descendants(root_pid,table))
+    live.update(p for p,birth in known.items() if p in table and table[p][1]==birth)
+    live.update(_live_pgid(root_pid))
+    return live
+
+
+def _signal_group(process,sig):
+    if process.poll() is not None:return
+    try:os.killpg(process.pid,sig)
+    except ProcessLookupError:pass
+    except PermissionError:
+        if process.poll() is None:
+            try:os.kill(process.pid,sig)
+            except ProcessLookupError:pass
+
+
 def run(command,workspace,env,stdout,stderr,limits=Limits(),ready=lambda:False,progress=lambda:None):
     if limits.seconds<=0 or limits.tools<1 or limits.repeated_calls<2:raise ValueError('Invalid runtime limits')
     start=time.monotonic();wall=time.time();offset=0;buffer='';calls=0;repeats=0;last_call=None;last_progress=None
@@ -77,13 +106,24 @@ def run(command,workspace,env,stdout,stderr,limits=Limits(),ready=lambda:False,p
             if now-last_probe>.5:known=descendants(process.pid,processes());last_probe=now
             time.sleep(.05)
         if process.poll() is None:
-            known.update(descendants(process.pid,processes()));terminate(known)
-            try:os.killpg(process.pid,signal.SIGTERM)
-            except ProcessLookupError:pass
-            try:process.wait(timeout=1)
-            except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
+            known.update(descendants(process.pid,processes()))
+            table=processes()
+            terminate({p for p,birth in known.items() if p in table and table[p][1]==birth})
+            if process.poll() is None:
+                _signal_group(process,signal.SIGTERM)
+                try:process.wait(timeout=1)
+                except subprocess.TimeoutExpired:
+                    _signal_group(process,signal.SIGKILL)
+                    process.wait(timeout=5)
         else:
-            table=processes();terminate({p for p,birth in known.items() if p in table and table[p][1]==birth})
+            table=processes()
+            terminate({p for p,birth in known.items() if p in table and table[p][1]==birth})
+        leftover=_live_tree(process.pid,known)
+        if leftover:
+            terminate(leftover)
+            leftover=_live_tree(process.pid,known)
+        if process.poll() is None or leftover:
+            raise RuntimeError(f'Process cleanup incomplete: root_rc={process.poll()}, live_pids={sorted(leftover)}')
     result={'exit_code':process.returncode,'stop_reason':reason,'duration_s':time.monotonic()-start,
         'tool_calls_observed':calls,'evidence_ready':bool(ready()),'limits':asdict(limits)}
     stderr.with_name('termination.json').write_text(json.dumps(result,indent=2)+'\n')
