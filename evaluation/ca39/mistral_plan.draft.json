@@ -1,0 +1,50 @@
+{
+  "campaign": "CA-39-development-mistral-v1",
+  "status": "proposal_offline_only",
+  "host": "mac",
+  "lane": "mac_serial_0",
+  "concurrency": 1,
+  "automatic_retries": false,
+  "no_task_substitution": true,
+  "model": "mistral-local/mistral-5-flash",
+  "model_profile_source": "runs/coordination/ca22-ana-pi/profiles.json",
+  "model_profile_source_sha256": "0ac9cf8dfe16876f88b294a4716d616c652275f8690f15f85d5ddc37d5f1bf71",
+  "historical_mac_models_json_sha256": "1bd26db8b389d21554f7572788dc1e854684bf43608b0e223ffc5301e00d14ad",
+  "endpoint_listing_verified": ["mistral-5-flash"],
+  "incumbent_wheel_sha256": "afaffafa7dcab29ff3f19ddf1112fd1ffd856fe987b15a62ae2830dcb07294c3",
+  "candidate_wheel_sha256": "PENDING_BUILDER_REVIEWED_FREEZE",
+  "block1_gate_required_before_block2": true,
+  "blocks": {
+    "1": {
+      "attempts": 6,
+      "actor_ceiling_min": 33,
+      "tasks": ["pacing", "voltage_clamp"],
+      "gate_criteria": [
+        "All 6 assignments reconciled including timeouts",
+        "Trusted broker provenance and zero false certification",
+        "At least one verified candidate delivery with linked helper contribution on pacing",
+        "Verified exact native fallback execution on voltage_clamp"
+      ]
+    },
+    "2": {
+      "attempts": 6,
+      "actor_ceiling_min": 48,
+      "tasks": ["tissue_convergence", "herg_block"],
+      "admitted_only_after_block1_review": true
+    }
+  },
+  "schedule": [
+    {"sequence": 1, "block": 1, "task_id": "pacing", "role": "supported_cell_execution", "arm": "native", "actor_seconds": 300},
+    {"sequence": 2, "block": 1, "task_id": "pacing", "role": "supported_cell_execution", "arm": "candidate", "actor_seconds": 300},
+    {"sequence": 3, "block": 1, "task_id": "pacing", "role": "supported_cell_execution", "arm": "incumbent", "actor_seconds": 300},
+    {"sequence": 4, "block": 1, "task_id": "voltage_clamp", "role": "exact_native_plus_analysis", "arm": "incumbent", "actor_seconds": 360},
+    {"sequence": 5, "block": 1, "task_id": "voltage_clamp", "role": "exact_native_plus_analysis", "arm": "candidate", "actor_seconds": 360},
+    {"sequence": 6, "block": 1, "task_id": "voltage_clamp", "role": "exact_native_plus_analysis", "arm": "native", "actor_seconds": 360},
+    {"sequence": 7, "block": 2, "task_id": "tissue_convergence", "role": "tissue_execution", "arm": "candidate", "actor_seconds": 600},
+    {"sequence": 8, "block": 2, "task_id": "tissue_convergence", "role": "tissue_execution", "arm": "incumbent", "actor_seconds": 600},
+    {"sequence": 9, "block": 2, "task_id": "tissue_convergence", "role": "tissue_execution", "arm": "native", "actor_seconds": 600},
+    {"sequence": 10, "block": 2, "task_id": "herg_block", "role": "conductance_and_peak_windows", "arm": "native", "actor_seconds": 360},
+    {"sequence": 11, "block": 2, "task_id": "herg_block", "role": "conductance_and_peak_windows", "arm": "incumbent", "actor_seconds": 360},
+    {"sequence": 12, "block": 2, "task_id": "herg_block", "role": "conductance_and_peak_windows", "arm": "candidate", "actor_seconds": 360}
+  ]
+}

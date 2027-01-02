@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CA-39 Block 1 Voltage Clamp I-V Answer Contract",
+  "type": "object",
+  "required": ["steps", "iv_summary"],
+  "additionalProperties": true,
+  "properties": {
+    "steps": {
+      "type": "object",
+      "required": ["step_m40", "step_m20", "step_0", "step_p20"],
+      "additionalProperties": false,
+      "properties": {
+        "step_m40": { "$ref": "#/$defs/step" },
+        "step_m20": { "$ref": "#/$defs/step" },
+        "step_0": { "$ref": "#/$defs/step" },
+        "step_p20": { "$ref": "#/$defs/step" }
+      }
+    },
+    "iv_summary": {
+      "type": "object",
+      "required": [
+        "most_negative_peak_step",
+        "most_negative_peak_iion",
+        "delta_end_iion_p20_minus_m40",
+        "end_iion_increases_m40_to_p20",
+        "clamp_voltage_reached_all_steps"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "most_negative_peak_step": {
+          "type": "string",
+          "enum": ["step_m40", "step_m20", "step_0", "step_p20"]
+        },
+        "most_negative_peak_iion": { "type": "number" },
+        "delta_end_iion_p20_minus_m40": { "type": "number" },
+        "end_iion_increases_m40_to_p20": { "type": "boolean" },
+        "clamp_voltage_reached_all_steps": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "step": {
+      "type": "object",
+      "required": [
+        "clamp_mv",
+        "peak_inward_iion",
+        "peak_inward_time_ms",
+        "end_iion",
+        "end_vm_mv",
+        "sample_count"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "clamp_mv": { "type": "number" },
+        "peak_inward_iion": { "type": "number" },
+        "peak_inward_time_ms": { "type": "number" },
+        "end_iion": { "type": "number" },
+        "end_vm_mv": { "type": "number" },
+        "sample_count": { "type": "integer" }
+      }
+    }
+  }
+}

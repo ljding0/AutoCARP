@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CA-39 Block 2 hERG Block Answer Contract",
+  "type": "object",
+  "required": ["conditions", "drug_effect"],
+  "additionalProperties": true,
+  "properties": {
+    "conditions": {
+      "type": "object",
+      "required": ["control", "block"],
+      "additionalProperties": false,
+      "properties": {
+        "control": { "$ref": "#/$defs/cond" },
+        "block": { "$ref": "#/$defs/cond" }
+      }
+    },
+    "drug_effect": {
+      "type": "object",
+      "required": [
+        "delta_apd90_block_minus_control_ms",
+        "delta_peak_vm_block_minus_control_mv",
+        "block_prolongs_apd90"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "delta_apd90_block_minus_control_ms": { "type": "number" },
+        "delta_peak_vm_block_minus_control_mv": { "type": "number" },
+        "block_prolongs_apd90": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "cond": {
+      "type": "object",
+      "required": [
+        "complete_beats",
+        "baseline_mv",
+        "peak_vm_mv",
+        "peak_time_ms",
+        "apd90_ms",
+        "last_two_beat_peak_drift_mv"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "complete_beats": { "type": "integer" },
+        "baseline_mv": { "type": "number" },
+        "peak_vm_mv": { "type": "number" },
+        "peak_time_ms": { "type": "number" },
+        "apd90_ms": { "type": "number" },
+        "last_two_beat_peak_drift_mv": { "type": "number" }
+      }
+    }
+  }
+}

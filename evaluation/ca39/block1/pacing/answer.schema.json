@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CA-39 Block 1 Pacing Answer Contract",
+  "type": "object",
+  "required": ["trains", "restitution"],
+  "additionalProperties": true,
+  "properties": {
+    "trains": {
+      "type": "object",
+      "required": ["slow", "fast"],
+      "additionalProperties": false,
+      "properties": {
+        "slow": { "$ref": "#/$defs/train" },
+        "fast": { "$ref": "#/$defs/train" }
+      }
+    },
+    "restitution": {
+      "type": "object",
+      "required": [
+        "delta_peak_mv",
+        "delta_apd80_ms",
+        "delta_apd90_ms",
+        "fast_shortens_apd90",
+        "fast_reduces_peak",
+        "fast_alternates",
+        "opposite_train_adaptation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "delta_peak_mv": { "type": "number" },
+        "delta_apd80_ms": { "type": "number" },
+        "delta_apd90_ms": { "type": "number" },
+        "fast_shortens_apd90": { "type": "boolean" },
+        "fast_reduces_peak": { "type": "boolean" },
+        "fast_alternates": { "type": "boolean" },
+        "opposite_train_adaptation": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "train": {
+      "type": "object",
+      "required": ["beat_apd90_ms", "beat4", "apd90_beat4_minus_beat1_ms"],
+      "additionalProperties": false,
+      "properties": {
+        "beat_apd90_ms": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number" }
+        },
+        "beat4": {
+          "type": "object",
+          "required": [
+            "baseline_mv",
+            "peak_mv",
+            "amplitude_mv",
+            "onset_ms",
+            "apd80_ms",
+            "apd90_ms"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "baseline_mv": { "type": "number" },
+            "peak_mv": { "type": "number" },
+            "amplitude_mv": { "type": "number" },
+            "onset_ms": { "type": "number" },
+            "apd80_ms": { "type": "number" },
+            "apd90_ms": { "type": "number" }
+          }
+        },
+        "apd90_beat4_minus_beat1_ms": { "type": "number" }
+      }
+    }
+  }
+}

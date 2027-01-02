@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CA-39 Block 2 Tissue Convergence Answer Contract",
+  "type": "object",
+  "required": ["runs", "convergence"],
+  "additionalProperties": true,
+  "properties": {
+    "runs": {
+      "type": "object",
+      "required": ["coarse", "fine"],
+      "additionalProperties": false,
+      "properties": {
+        "coarse": { "$ref": "#/$defs/run" },
+        "fine": { "$ref": "#/$defs/run" }
+      }
+    },
+    "convergence": {
+      "type": "object",
+      "required": [
+        "delta_t_last_fine_minus_coarse_ms",
+        "abs_delta_t_last_ms",
+        "relative_cv_change",
+        "all_nodes_activated_both"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "delta_t_last_fine_minus_coarse_ms": { "type": "number" },
+        "abs_delta_t_last_ms": { "type": "number" },
+        "relative_cv_change": { "type": "number" },
+        "all_nodes_activated_both": { "type": "boolean" }
+      }
+    }
+  },
+  "$defs": {
+    "run": {
+      "type": "object",
+      "required": [
+        "dt_us",
+        "total_nodes",
+        "activated_nodes",
+        "t_first_ms",
+        "t_last_ms",
+        "span_ms",
+        "apparent_cv_m_per_s"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "dt_us": { "type": "number" },
+        "total_nodes": { "type": "integer" },
+        "activated_nodes": { "type": "integer" },
+        "t_first_ms": { "type": "number" },
+        "t_last_ms": { "type": "number" },
+        "span_ms": { "type": "number" },
+        "apparent_cv_m_per_s": { "type": "number" }
+      }
+    }
+  }
+}
