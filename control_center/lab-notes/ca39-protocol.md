@@ -1,6 +1,6 @@
 # CA-39 · Mistral development protocol
 
-CA-39 starts with one lab-hosted Mistral 5 Flash profile on one serial lane. It compares three configurations on four previously exposed workflows. The twelve planned attempts form two six-attempt blocks. Exact profile, host and package pins remain pending independent review. [CA-38 interpretation](ca38-interpretation.md)
+CA-39 starts with one lab-hosted Mistral 5 Flash profile on one serial lane. It compares three configurations on four previously exposed workflows. The twelve planned attempts form two six-attempt blocks. Block 1 is frozen for the Mac serial lane. Block 2 remains a proposal. [CA-38 interpretation](ca38-interpretation.md)
 
 ## Arms and common inputs
 
@@ -34,3 +34,9 @@ For each slot record the first verified simulation route, exact execution and pr
 Report candidate versus native and candidate versus incumbent separately by workflow and block. Retain all assigned attempts, including timeouts, nonuse and incomplete submissions. Report actor seconds, tool calls, first-request exposure and complete input plus output tokens with arm and paired coverage. Show cache fields separately when recorded. Give eligible time and token contrasts for all matched pairs and for joint passes, with missing totals left blank.
 
 The four exposed workflows support development diagnosis. A fresh independent cohort is needed to evaluate a release claim.
+
+## Block 1 offline verification
+
+The pinned model listing matched Mistral 5 Flash. The official Mac preflight passed all six assignments under frozen plan `15af598b23fec9ad819b21391e7b15a2192390231a10fe5bbf0e8c00723473bd` and preflight `a0a4ba80bf03450e591fd60c4f2c52bc092e84d6d8df92accfac25ac6acf95d7`. Independent review matched all six startup receipts and replayed all six complete attempts through scripted Pi responses, with 18 real simulations and 66 matching required file hashes. All six answers passed independent grading.
+
+The reviewer found a timeout cleanup error after the Pi root had already exited. The corrected supervisor retained terminal evidence in all nine cutoff controls, including timely delivery before timeout. The reporting check leaves whole-attempt tokens blank when active turns lack provider accounting. No scored requests were issued. [Offline product demo](../stages/ca-39/product-offline.html)

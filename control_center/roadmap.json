@@ -976,7 +976,7 @@
       "title": "Repair Tier 2 and Tier 3 execution and task contracts",
       "status": "in_progress",
       "area": "Scientific benchmark and plugin reliability",
-      "summary": "Benchmark and product repairs are underway in parallel. The first development comparison is planned on lab-hosted Mistral 5 Flash after independent offline review.",
+      "summary": "The task and product repairs passed independent offline review. The six-slot Mistral 5 Flash Block 1 plan is frozen and independently preflighted on Mac. Scored attempts await release.",
       "depends_on": [
         "CA-38"
       ],
@@ -990,7 +990,7 @@
         "The CA-38 follow-up found at least one undisclosed answer label in each of 12 task contracts. All 139 isolated label changes failed independent grading with provenance intact.",
         "On Mac, 20 installed execution attempts produced no simulator receipt. A separate focused offline control reproduced 12 raw file hashes from four real bench runs and passed both exposed CA-32 oracles.",
         "Frozen CA-38 grades remain in lab-notes/ca38-results.md.",
-        "The CA-39 product offline demonstration at stages/ca-39/product-offline.html uses the installed wheel and pinned Mac bench broker. CLI and MCP produced identical source-verified pacing deliveries accepted by the public CA-32 oracle. Four exact native voltage-clamp steps matched all 16 broker-bound raw file hashes and passed the public delivery validator. Independent production-profile review is pending."
+        "The CA-39 product offline demonstration at stages/ca-39/product-offline.html uses the installed wheel and pinned Mac bench broker. CLI and MCP produced identical source-verified pacing deliveries accepted by the public CA-32 oracle. Four exact native voltage-clamp steps matched all 16 broker-bound raw file hashes and passed the public delivery validator. The frozen Mac preflight and six independent end-to-end scripted attempts passed, with 18 real simulations and 66 matching required file hashes. All nine timeout and tool-cutoff controls preserved terminal evidence after the supervisor correction. See lab-notes/ca39-protocol.md."
       ]
     }
   ]
